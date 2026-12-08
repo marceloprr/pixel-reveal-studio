@@ -1,0 +1,26 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    ports:
+      - "3847:3847"
+    environment:
+      PIXEL_REVEAL_DATA: /data
+      FFMPEG_PATH: ffmpeg
+      FFPROBE_PATH: ffprobe
+    volumes:
+      - pixel-reveal-data:/data
+    command: ["java", "-jar", "app.jar"]
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    ports:
+      - "5174:80"
+    depends_on:
+      - backend
+
+volumes:
+  pixel-reveal-data:
