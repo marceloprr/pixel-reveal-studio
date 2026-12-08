@@ -1,0 +1,33 @@
+# Builds / deps
+**/node_modules/
+**/dist/
+**/build/
+**/target/
+**/.vite/
+
+# Data / renders
+**/data/
+backend/data/
+*.wav
+# Keep demo sample videos
+*.mp4
+!samples/**/*.mp4
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Env / logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# Test / temp
+**/coverage/
+**/test-results/
+**/playwright-report/
+**/tmp/

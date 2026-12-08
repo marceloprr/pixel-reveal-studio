@@ -1,0 +1,36 @@
+server:
+  port: ${SERVER_PORT:3847}
+  address: ${SERVER_ADDRESS:127.0.0.1}
+
+spring:
+  application:
+    name: pixel-reveal-studio
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 30MB
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+pixelreveal:
+  storage:
+    root: ${PIXEL_REVEAL_DATA:./data}
+  ffmpeg:
+    path: ${FFMPEG_PATH:ffmpeg}
+    ffprobe-path: ${FFPROBE_PATH:ffprobe}
+  rendering:
+    max-concurrent-jobs: 1
+    timeout-minutes: 30
+    default-fps: 30
+  limits:
+    max-grid-size: 128
+    min-grid-size: 8
+    max-colors: 32
+    max-challenges: 20
+    max-duration-seconds: 600
+    max-image-dimension: 4096
+
+logging:
+  level:
+    com.pixelreveal: INFO

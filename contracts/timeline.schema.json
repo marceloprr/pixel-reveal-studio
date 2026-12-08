@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PixelRevealTimeline",
+  "type": "object",
+  "required": ["id", "projectId", "language", "durationMs", "fps", "events"],
+  "properties": {
+    "id": { "type": "string" },
+    "projectId": { "type": "string" },
+    "language": { "type": "string" },
+    "schemaVersion": { "type": "integer" },
+    "durationMs": { "type": "integer" },
+    "fps": { "type": "integer" },
+    "width": { "type": "integer" },
+    "height": { "type": "integer" },
+    "randomSeed": { "type": "integer" },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "timestampMs"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "challengeId": { "type": ["string", "null"] },
+          "timestampMs": { "type": "integer" },
+          "durationMs": { "type": "integer" },
+          "row": { "type": ["integer", "null"] },
+          "col": { "type": ["integer", "null"] },
+          "colorId": { "type": ["string", "null"] },
+          "hexColor": { "type": ["string", "null"] },
+          "soundId": { "type": ["string", "null"] },
+          "text": { "type": ["string", "null"] },
+          "language": { "type": ["string", "null"] },
+          "layer": { "type": "integer" }
+        }
+      }
+    }
+  }
+}
