@@ -38,6 +38,7 @@ public class StorageService {
         Files.createDirectories(rendersDir());
         Files.createDirectories(tempDir());
         Files.createDirectories(assetsDir());
+        Files.createDirectories(batchesDir());
     }
 
     public Path root() { return root; }
@@ -47,6 +48,7 @@ public class StorageService {
     public Path rendersDir() { return root.resolve("renders"); }
     public Path tempDir() { return root.resolve("tmp"); }
     public Path assetsDir() { return root.resolve("assets"); }
+    public Path batchesDir() { return root.resolve("batches"); }
 
     public Path projectDir(String projectId) {
         return safeResolve(projectsDir(), projectId);
@@ -73,12 +75,17 @@ public class StorageService {
 
     public void writeAtomicJson(Path target, Object value) throws IOException {
         Files.createDirectories(target.getParent());
-        Path tmp = target.resolveSibling(target.getFileName() + ".tmp");
-        mapper.writerWithDefaultPrettyPrinter().writeValue(tmp.toFile(), value);
+        // Unique temp name — concurrent saves must not share project.json.tmp on Windows.
+        Path tmp = target.resolveSibling(target.getFileName() + "." + java.util.UUID.randomUUID() + ".tmp");
         try {
-            Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-        } catch (AtomicMoveNotSupportedException e) {
-            Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING);
+            mapper.writerWithDefaultPrettyPrinter().writeValue(tmp.toFile(), value);
+            try {
+                Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            } catch (AtomicMoveNotSupportedException e) {
+                Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } finally {
+            Files.deleteIfExists(tmp);
         }
     }
 

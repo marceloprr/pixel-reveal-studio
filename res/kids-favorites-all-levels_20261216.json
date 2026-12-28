@@ -1,0 +1,627 @@
+{
+  "schemaVersion": 1,
+  "manifestType": "pixel-reveal-batch",
+  "name": "Kids Favorites — All Levels by Language (EN + PT-BR)",
+  "baseDirectory": ".",
+  "outputRoot": ".",
+  "defaults": {
+    "audience": "made-for-kids",
+    "category": "guess-the-animal",
+    "channelProfiles": {
+      "en-US": "Pixel Reveal",
+      "pt-BR": "Pixel Reveal Brasil"
+    },
+    "video": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "aspectRatio": "9:16"
+    },
+    "imageProcessing": {
+      "maxColors": 14,
+      "grid": {
+        "columns": 64,
+        "rows": 112
+      },
+      "preserveAspectRatio": true,
+      "dithering": false
+    },
+    "animation": {
+      "style": "pop",
+      "paintingOrder": "engagement-reveal",
+      "unpaintedCellColor": "#FFFFFF",
+      "randomSeed": 42
+    },
+    "palette": {
+      "maxVisibleSwatches": 6
+    },
+    "quiz": {
+      "enabled": true,
+      "countdownSeconds": 2
+    },
+    "finalReveal": {
+      "imageSource": "original",
+      "transition": "magical-reveal",
+      "transitionDurationSeconds": 1.0,
+      "displayDurationSeconds": 4.0,
+      "hidePalette": true,
+      "hideProgressBar": true,
+      "enlargeArtwork": true,
+      "sparkles": true,
+      "celebrationSound": true
+    },
+    "celebration": {
+      "confetti": true
+    },
+    "engagement": {
+      "enabled": true,
+      "allowCommentRequests": false
+    },
+    "audio": {
+      "soundtrack": {
+        "enabled": true,
+        "filePath": "audio/music/pixel-reveal-theme-2.wav",
+        "volume": 0.2,
+        "loop": true,
+        "fadeInSeconds": 0.3,
+        "fadeOutSeconds": 0.5,
+        "source": "local"
+      },
+      "painting": {
+        "sound": "bubble-pop",
+        "volume": 0.65,
+        "pitchVariation": true,
+        "throttleOverlappingEvents": true
+      },
+      "quiz": {
+        "filePath": "audio/sfx/quiz-clue.mp3",
+        "volume": 0.5
+      },
+      "colorCompletion": {
+        "enabled": true,
+        "filePath": "audio/sfx/color-completion.mp3"
+      },
+      "colorSelection": {
+        "filePath": "audio/sfx/color-selection.mp3",
+        "volume": 0.45
+      },
+      "countdown": {
+        "filePath": "audio/sfx/countdown.mp3",
+        "volume": 0.55
+      },
+      "celebration": {
+        "filePath": "audio/sfx/celebration.mp3",
+        "volume": 0.6
+      },
+      "finalReveal": {
+        "filePath": "audio/sfx/final-reveal.mp3",
+        "volume": 0.65
+      },
+      "confetti": {
+        "filePath": "audio/sfx/confetti.mp3",
+        "volume": 0.55
+      },
+      "transition": {
+        "filePath": "audio/sfx/transition.mp3",
+        "volume": 0.5
+      },
+      "sfx": {
+        "painting": "bubble-pop",
+        "bubblePop": "bubble-pop",
+        "jellyPop": "jelly-pop",
+        "magicalPop": "magical-pop",
+        "paintDrop": "paint-drop",
+        "waterDrop": "water-drop",
+        "quizClue": "audio/sfx/quiz-clue.mp3",
+        "colorCompletion": "audio/sfx/color-completion.mp3",
+        "colorSelection": "audio/sfx/color-selection.mp3",
+        "countdown": "audio/sfx/countdown.mp3",
+        "celebration": "audio/sfx/celebration.mp3",
+        "finalReveal": "audio/sfx/final-reveal.mp3",
+        "confetti": "audio/sfx/confetti.mp3",
+        "transition": "audio/sfx/transition.mp3"
+      },
+      "narration": {
+        "enabled": true,
+        "source": "local",
+        "filePath": "audio/narration/pixel-reveal-{locale}.mp3"
+      },
+      "preventClipping": true
+    },
+    "export": {
+      "filenamePattern": "{projectId}",
+      "thumbnail": true,
+      "publishingMetadata": true,
+      "contactSheet": true,
+      "overwriteExisting": false
+    }
+  },
+  "projects": [
+    {
+      "id": "dinosaur-easy-en-US",
+      "name": "Dinosaur Challenge — Easy (EN)",
+      "imagePath": "Dinossauro Fofo na Selva Colorida-1.png",
+      "outputDirectory": "en-US/dinosaur/easy",
+      "languages": ["en-US"],
+      "difficulty": "easy",
+      "video": { "durationSeconds": 25 },
+      "animation": { "revealMode": "color-by-number" },
+      "recognition": { "analysisFile": "recognition/dinosaur.json" },
+      "quiz": { "clueMilestonesPercent": [28, 48] },
+      "audio": { "narration": { "projectKey": "dinosaur" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Dinosaur",
+          "question": "Can you guess the animal?",
+          "clues": ["Look at its colorful back!", "It lived millions of years ago."],
+          "narration": {
+            "clues": ["[curious] Look at its colorful back!", "[playful] It lived millions of years ago!"],
+            "reveal": "[excited] It's a dinosaur!"
+          },
+          "congratulations": "Great job!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Guess the Animal — Easy Level | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "dinosaur-medium-en-US",
+      "name": "Dinosaur Challenge — Medium (EN)",
+      "imagePath": "Dinossauro Fofo na Selva Colorida-1.png",
+      "outputDirectory": "en-US/dinosaur/medium",
+      "languages": ["en-US"],
+      "difficulty": "medium",
+      "video": { "durationSeconds": 30 },
+      "animation": { "revealMode": "hidden-grid" },
+      "recognition": { "analysisFile": "recognition/dinosaur.json" },
+      "quiz": { "clueMilestonesPercent": [25, 50] },
+      "audio": { "narration": { "projectKey": "dinosaur" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Dinosaur",
+          "question": "Can you guess the animal?",
+          "clues": ["Look at its colorful back!", "It lived millions of years ago."],
+          "narration": {
+            "clues": ["[curious] Look at its colorful back!", "[playful] It lived millions of years ago!"],
+            "reveal": "[excited] It's a dinosaur!"
+          },
+          "congratulations": "Great job!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Guess the Animal — Medium Level | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "dinosaur-hard-en-US",
+      "name": "Dinosaur Challenge — Hard (EN)",
+      "imagePath": "Dinossauro Fofo na Selva Colorida-1.png",
+      "outputDirectory": "en-US/dinosaur/hard",
+      "languages": ["en-US"],
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35 },
+      "animation": { "revealMode": "mystery-reveal" },
+      "recognition": { "analysisFile": "recognition/dinosaur.json" },
+      "quiz": { "clueMilestonesPercent": [35, 60] },
+      "audio": { "narration": { "projectKey": "dinosaur" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Dinosaur",
+          "question": "Can you guess the animal?",
+          "clues": ["Look at its colorful back!", "It lived millions of years ago."],
+          "narration": {
+            "clues": ["[curious] Look at its colorful back!", "[playful] It lived millions of years ago!"],
+            "reveal": "[excited] It's a dinosaur!"
+          },
+          "congratulations": "Great job!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Guess the Animal — Hard Level | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "lion-easy-en-US",
+      "name": "Lion Challenge — Easy (EN)",
+      "imagePath": "Leão Feliz na Savana Colorida-2.png",
+      "outputDirectory": "en-US/lion/easy",
+      "languages": ["en-US"],
+      "difficulty": "easy",
+      "video": { "durationSeconds": 25 },
+      "animation": { "revealMode": "color-by-number" },
+      "recognition": { "analysisFile": "recognition/lion.json" },
+      "quiz": { "clueMilestonesPercent": [28, 48] },
+      "audio": { "narration": { "projectKey": "lion" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Lion",
+          "question": "Can you guess the animal?",
+          "clues": ["It has a mighty roar.", "Look at its fluffy mane!"],
+          "narration": {
+            "clues": ["[curious] It has a mighty roar!", "[playful] Look at its fluffy mane!"],
+            "reveal": "[excited] It's a lion!"
+          },
+          "congratulations": "Great job!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Guess the Animal — Easy Level | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "lion-medium-en-US",
+      "name": "Lion Challenge — Medium (EN)",
+      "imagePath": "Leão Feliz na Savana Colorida-2.png",
+      "outputDirectory": "en-US/lion/medium",
+      "languages": ["en-US"],
+      "difficulty": "medium",
+      "video": { "durationSeconds": 30 },
+      "animation": { "revealMode": "hidden-grid" },
+      "recognition": { "analysisFile": "recognition/lion.json" },
+      "quiz": { "clueMilestonesPercent": [25, 50] },
+      "audio": { "narration": { "projectKey": "lion" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Lion",
+          "question": "Can you guess the animal?",
+          "clues": ["It has a mighty roar.", "Look at its fluffy mane!"],
+          "narration": {
+            "clues": ["[curious] It has a mighty roar!", "[playful] Look at its fluffy mane!"],
+            "reveal": "[excited] It's a lion!"
+          },
+          "congratulations": "Great job!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Guess the Animal — Medium Level | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "lion-hard-en-US",
+      "name": "Lion Challenge — Hard (EN)",
+      "imagePath": "Leão Feliz na Savana Colorida-2.png",
+      "outputDirectory": "en-US/lion/hard",
+      "languages": ["en-US"],
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35 },
+      "animation": { "revealMode": "mystery-reveal" },
+      "recognition": { "analysisFile": "recognition/lion.json" },
+      "quiz": { "clueMilestonesPercent": [35, 60] },
+      "audio": { "narration": { "projectKey": "lion" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Lion",
+          "question": "Can you guess the animal?",
+          "clues": ["It has a mighty roar.", "Look at its fluffy mane!"],
+          "narration": {
+            "clues": ["[curious] It has a mighty roar!", "[playful] Look at its fluffy mane!"],
+            "reveal": "[excited] It's a lion!"
+          },
+          "congratulations": "Great job!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Guess the Animal — Hard Level | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "turtle-easy-en-US",
+      "name": "Turtle Challenge — Easy (EN)",
+      "imagePath": "Tartaruga Feliz na Praia Colorida-4.png",
+      "outputDirectory": "en-US/turtle/easy",
+      "languages": ["en-US"],
+      "difficulty": "easy",
+      "video": { "durationSeconds": 25 },
+      "animation": { "revealMode": "color-by-number" },
+      "recognition": { "analysisFile": "recognition/turtle.json" },
+      "quiz": { "clueMilestonesPercent": [28, 48] },
+      "audio": { "narration": { "projectKey": "turtle" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Turtle",
+          "question": "Can you guess the animal?",
+          "clues": ["It carries its home on its back.", "It has a hard shell."],
+          "narration": {
+            "clues": ["[curious] It carries its home on its back!", "[playful] It has a hard shell!"],
+            "reveal": "[excited] It's a turtle!"
+          },
+          "congratulations": "Great job!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Guess the Animal — Easy Level | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "turtle-medium-en-US",
+      "name": "Turtle Challenge — Medium (EN)",
+      "imagePath": "Tartaruga Feliz na Praia Colorida-4.png",
+      "outputDirectory": "en-US/turtle/medium",
+      "languages": ["en-US"],
+      "difficulty": "medium",
+      "video": { "durationSeconds": 30 },
+      "animation": { "revealMode": "hidden-grid" },
+      "recognition": { "analysisFile": "recognition/turtle.json" },
+      "quiz": { "clueMilestonesPercent": [25, 50] },
+      "audio": { "narration": { "projectKey": "turtle" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Turtle",
+          "question": "Can you guess the animal?",
+          "clues": ["It carries its home on its back.", "It has a hard shell."],
+          "narration": {
+            "clues": ["[curious] It carries its home on its back!", "[playful] It has a hard shell!"],
+            "reveal": "[excited] It's a turtle!"
+          },
+          "congratulations": "Great job!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Guess the Animal — Medium Level | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "turtle-hard-en-US",
+      "name": "Turtle Challenge — Hard (EN)",
+      "imagePath": "Tartaruga Feliz na Praia Colorida-4.png",
+      "outputDirectory": "en-US/turtle/hard",
+      "languages": ["en-US"],
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35 },
+      "animation": { "revealMode": "mystery-reveal" },
+      "recognition": { "analysisFile": "recognition/turtle.json" },
+      "quiz": { "clueMilestonesPercent": [35, 60] },
+      "audio": { "narration": { "projectKey": "turtle" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Turtle",
+          "question": "Can you guess the animal?",
+          "clues": ["It carries its home on its back.", "It has a hard shell."],
+          "narration": {
+            "clues": ["[curious] It carries its home on its back!", "[playful] It has a hard shell!"],
+            "reveal": "[excited] It's a turtle!"
+          },
+          "congratulations": "Great job!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Guess the Animal — Hard Level | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "dinosaur-easy-pt-BR",
+      "name": "Dinosaur Challenge — Easy (PT)",
+      "imagePath": "Dinossauro Fofo na Selva Colorida-1.png",
+      "outputDirectory": "pt-BR/dinosaur/easy",
+      "languages": ["pt-BR"],
+      "difficulty": "easy",
+      "video": { "durationSeconds": 25 },
+      "animation": { "revealMode": "color-by-number" },
+      "recognition": { "analysisFile": "recognition/dinosaur.json" },
+      "quiz": { "clueMilestonesPercent": [28, 48] },
+      "audio": { "narration": { "projectKey": "dinosaur" } },
+      "localizations": {
+        "pt-BR": {
+          "answer": "Dinossauro",
+          "question": "Você consegue adivinhar o animal?",
+          "clues": ["Olha as cores nas costas!", "Viveu há milhões de anos!"],
+          "narration": {
+            "clues": ["[curious] Olha as cores nas costas!", "[playful] Viveu há milhões de anos!"],
+            "reveal": "[excited] É um dinossauro!"
+          },
+          "congratulations": "Parabéns!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Adivinhe o Animal — Nível Fácil | Pixel Reveal Brasil"
+        }
+      }
+    },
+    {
+      "id": "dinosaur-medium-pt-BR",
+      "name": "Dinosaur Challenge — Medium (PT)",
+      "imagePath": "Dinossauro Fofo na Selva Colorida-1.png",
+      "outputDirectory": "pt-BR/dinosaur/medium",
+      "languages": ["pt-BR"],
+      "difficulty": "medium",
+      "video": { "durationSeconds": 30 },
+      "animation": { "revealMode": "hidden-grid" },
+      "recognition": { "analysisFile": "recognition/dinosaur.json" },
+      "quiz": { "clueMilestonesPercent": [25, 50] },
+      "audio": { "narration": { "projectKey": "dinosaur" } },
+      "localizations": {
+        "pt-BR": {
+          "answer": "Dinossauro",
+          "question": "Você consegue adivinhar o animal?",
+          "clues": ["Olha as cores nas costas!", "Viveu há milhões de anos!"],
+          "narration": {
+            "clues": ["[curious] Olha as cores nas costas!", "[playful] Viveu há milhões de anos!"],
+            "reveal": "[excited] É um dinossauro!"
+          },
+          "congratulations": "Parabéns!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Adivinhe o Animal — Nível Médio | Pixel Reveal Brasil"
+        }
+      }
+    },
+    {
+      "id": "dinosaur-hard-pt-BR",
+      "name": "Dinosaur Challenge — Hard (PT)",
+      "imagePath": "Dinossauro Fofo na Selva Colorida-1.png",
+      "outputDirectory": "pt-BR/dinosaur/hard",
+      "languages": ["pt-BR"],
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35 },
+      "animation": { "revealMode": "mystery-reveal" },
+      "recognition": { "analysisFile": "recognition/dinosaur.json" },
+      "quiz": { "clueMilestonesPercent": [35, 60] },
+      "audio": { "narration": { "projectKey": "dinosaur" } },
+      "localizations": {
+        "pt-BR": {
+          "answer": "Dinossauro",
+          "question": "Você consegue adivinhar o animal?",
+          "clues": ["Olha as cores nas costas!", "Viveu há milhões de anos!"],
+          "narration": {
+            "clues": ["[curious] Olha as cores nas costas!", "[playful] Viveu há milhões de anos!"],
+            "reveal": "[excited] É um dinossauro!"
+          },
+          "congratulations": "Parabéns!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Adivinhe o Animal — Nível Difícil | Pixel Reveal Brasil"
+        }
+      }
+    },
+    {
+      "id": "lion-easy-pt-BR",
+      "name": "Lion Challenge — Easy (PT)",
+      "imagePath": "Leão Feliz na Savana Colorida-2.png",
+      "outputDirectory": "pt-BR/lion/easy",
+      "languages": ["pt-BR"],
+      "difficulty": "easy",
+      "video": { "durationSeconds": 25 },
+      "animation": { "revealMode": "color-by-number" },
+      "recognition": { "analysisFile": "recognition/lion.json" },
+      "quiz": { "clueMilestonesPercent": [28, 48] },
+      "audio": { "narration": { "projectKey": "lion" } },
+      "localizations": {
+        "pt-BR": {
+          "answer": "Leão",
+          "question": "Você consegue adivinhar o animal?",
+          "clues": ["Tem um rugido poderoso!", "Olha sua juba!"],
+          "narration": {
+            "clues": ["[curious] Tem um rugido poderoso!", "[playful] Olha sua juba!"],
+            "reveal": "[excited] É um leão!"
+          },
+          "congratulations": "Parabéns!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Adivinhe o Animal — Nível Fácil | Pixel Reveal Brasil"
+        }
+      }
+    },
+    {
+      "id": "lion-medium-pt-BR",
+      "name": "Lion Challenge — Medium (PT)",
+      "imagePath": "Leão Feliz na Savana Colorida-2.png",
+      "outputDirectory": "pt-BR/lion/medium",
+      "languages": ["pt-BR"],
+      "difficulty": "medium",
+      "video": { "durationSeconds": 30 },
+      "animation": { "revealMode": "hidden-grid" },
+      "recognition": { "analysisFile": "recognition/lion.json" },
+      "quiz": { "clueMilestonesPercent": [25, 50] },
+      "audio": { "narration": { "projectKey": "lion" } },
+      "localizations": {
+        "pt-BR": {
+          "answer": "Leão",
+          "question": "Você consegue adivinhar o animal?",
+          "clues": ["Tem um rugido poderoso!", "Olha sua juba!"],
+          "narration": {
+            "clues": ["[curious] Tem um rugido poderoso!", "[playful] Olha sua juba!"],
+            "reveal": "[excited] É um leão!"
+          },
+          "congratulations": "Parabéns!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Adivinhe o Animal — Nível Médio | Pixel Reveal Brasil"
+        }
+      }
+    },
+    {
+      "id": "lion-hard-pt-BR",
+      "name": "Lion Challenge — Hard (PT)",
+      "imagePath": "Leão Feliz na Savana Colorida-2.png",
+      "outputDirectory": "pt-BR/lion/hard",
+      "languages": ["pt-BR"],
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35 },
+      "animation": { "revealMode": "mystery-reveal" },
+      "recognition": { "analysisFile": "recognition/lion.json" },
+      "quiz": { "clueMilestonesPercent": [35, 60] },
+      "audio": { "narration": { "projectKey": "lion" } },
+      "localizations": {
+        "pt-BR": {
+          "answer": "Leão",
+          "question": "Você consegue adivinhar o animal?",
+          "clues": ["Tem um rugido poderoso!", "Olha sua juba!"],
+          "narration": {
+            "clues": ["[curious] Tem um rugido poderoso!", "[playful] Olha sua juba!"],
+            "reveal": "[excited] É um leão!"
+          },
+          "congratulations": "Parabéns!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Adivinhe o Animal — Nível Difícil | Pixel Reveal Brasil"
+        }
+      }
+    },
+    {
+      "id": "turtle-easy-pt-BR",
+      "name": "Turtle Challenge — Easy (PT)",
+      "imagePath": "Tartaruga Feliz na Praia Colorida-4.png",
+      "outputDirectory": "pt-BR/turtle/easy",
+      "languages": ["pt-BR"],
+      "difficulty": "easy",
+      "video": { "durationSeconds": 25 },
+      "animation": { "revealMode": "color-by-number" },
+      "recognition": { "analysisFile": "recognition/turtle.json" },
+      "quiz": { "clueMilestonesPercent": [28, 48] },
+      "audio": { "narration": { "projectKey": "turtle" } },
+      "localizations": {
+        "pt-BR": {
+          "answer": "Tartaruga",
+          "question": "Você consegue adivinhar o animal?",
+          "clues": ["Carrega a casa nas costas!", "Tem um casco duro!"],
+          "narration": {
+            "clues": ["[curious] Carrega a casa nas costas!", "[playful] Tem um casco duro!"],
+            "reveal": "[excited] É uma tartaruga!"
+          },
+          "congratulations": "Parabéns!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Adivinhe o Animal — Nível Fácil | Pixel Reveal Brasil"
+        }
+      }
+    },
+    {
+      "id": "turtle-medium-pt-BR",
+      "name": "Turtle Challenge — Medium (PT)",
+      "imagePath": "Tartaruga Feliz na Praia Colorida-4.png",
+      "outputDirectory": "pt-BR/turtle/medium",
+      "languages": ["pt-BR"],
+      "difficulty": "medium",
+      "video": { "durationSeconds": 30 },
+      "animation": { "revealMode": "hidden-grid" },
+      "recognition": { "analysisFile": "recognition/turtle.json" },
+      "quiz": { "clueMilestonesPercent": [25, 50] },
+      "audio": { "narration": { "projectKey": "turtle" } },
+      "localizations": {
+        "pt-BR": {
+          "answer": "Tartaruga",
+          "question": "Você consegue adivinhar o animal?",
+          "clues": ["Carrega a casa nas costas!", "Tem um casco duro!"],
+          "narration": {
+            "clues": ["[curious] Carrega a casa nas costas!", "[playful] Tem um casco duro!"],
+            "reveal": "[excited] É uma tartaruga!"
+          },
+          "congratulations": "Parabéns!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Adivinhe o Animal — Nível Médio | Pixel Reveal Brasil"
+        }
+      }
+    },
+    {
+      "id": "turtle-hard-pt-BR",
+      "name": "Turtle Challenge — Hard (PT)",
+      "imagePath": "Tartaruga Feliz na Praia Colorida-4.png",
+      "outputDirectory": "pt-BR/turtle/hard",
+      "languages": ["pt-BR"],
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35 },
+      "animation": { "revealMode": "mystery-reveal" },
+      "recognition": { "analysisFile": "recognition/turtle.json" },
+      "quiz": { "clueMilestonesPercent": [35, 60] },
+      "audio": { "narration": { "projectKey": "turtle" } },
+      "localizations": {
+        "pt-BR": {
+          "answer": "Tartaruga",
+          "question": "Você consegue adivinhar o animal?",
+          "clues": ["Carrega a casa nas costas!", "Tem um casco duro!"],
+          "narration": {
+            "clues": ["[curious] Carrega a casa nas costas!", "[playful] Tem um casco duro!"],
+            "reveal": "[excited] É uma tartaruga!"
+          },
+          "congratulations": "Parabéns!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Adivinhe o Animal — Nível Difícil | Pixel Reveal Brasil"
+        }
+      }
+    }
+  ]
+}

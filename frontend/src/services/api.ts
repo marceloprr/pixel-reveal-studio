@@ -1,103 +1,96 @@
-import type { ChannelProfile, Project, RenderJob, Timeline, VideoPreset } from '../types/models'
+import type {
+  AudioGenerationResult,
+  BatchJobState,
+  BatchPreview,
+  ManifestSummary,
+  RunBatchRequest,
+  RunBatchResult,
+} from '../types/models'
 
-async function request<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, {
+const API = '/api/v1'
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`${API}${path}`, {
     ...init,
     headers: {
-      ...(init?.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
-      ...init?.headers,
+      ...(init?.body && !(init.body instanceof FormData) ? { 'Content-Type': 'application/json' } : {}),
+      ...(init?.headers ?? {}),
     },
   })
   if (!res.ok) {
-    let detail = res.statusText
+    let message = `HTTP ${res.status}`
     try {
-      const problem = await res.json()
-      detail = problem.detail || problem.message || detail
+      const data = await res.json()
+      message = data.message || data.error || message
     } catch {
-      /* ignore */
+      // keep status text
     }
-    throw new Error(detail)
+    throw new Error(message)
   }
-  if (res.status === 204) return undefined as T
-  return res.json() as Promise<T>
+  const text = await res.text()
+  return (text ? JSON.parse(text) : undefined) as T
 }
 
 export const api = {
-  listProjects: () => request<Project[]>('/api/v1/projects'),
-  getProject: (id: string) => request<Project>(`/api/v1/projects/${id}`),
-  createProject: (body: Record<string, unknown>) =>
-    request<Project>('/api/v1/projects', { method: 'POST', body: JSON.stringify(body) }),
-  updateProject: (id: string, project: Project) =>
-    request<Project>(`/api/v1/projects/${id}`, { method: 'PUT', body: JSON.stringify(project) }),
-  duplicateProject: (id: string) =>
-    request<Project>(`/api/v1/projects/${id}/duplicate`, { method: 'POST', body: '{}' }),
-  deleteProject: (id: string) =>
-    request<void>(`/api/v1/projects/${id}?confirm=true`, { method: 'DELETE' }),
-  renameProject: (id: string, name: string) =>
-    request<Project>(`/api/v1/projects/${id}/rename`, { method: 'POST', body: JSON.stringify({ name }) }),
-  uploadImage: async (projectId: string, challengeId: string, file: File) => {
-    const form = new FormData()
-    form.append('file', file)
-    return request<Project>(`/api/v1/projects/${projectId}/challenges/${challengeId}/image`, {
+  listManifests: () => request<ManifestSummary[]>('/batch/manifests'),
+
+  previewManifestByPath: (manifestPath: string) =>
+    request<BatchPreview>('/batch/preview', {
       method: 'POST',
-      body: form,
-    })
+      body: JSON.stringify({ manifestPath }),
+    }),
+
+  previewManifestByUploadId: (uploadId: string) =>
+    request<BatchPreview>('/batch/preview', {
+      method: 'POST',
+      body: JSON.stringify({ uploadId }),
+    }),
+
+  previewManifestFile: (file: File) => {
+    const fd = new FormData()
+    fd.append('file', file)
+    return request<BatchPreview>('/batch/preview', { method: 'POST', body: fd })
   },
-  processGrid: (projectId: string, challengeId: string, width: number, height: number, maxColors: number) =>
-    request<Project>(`/api/v1/projects/${projectId}/challenges/${challengeId}/process`, {
+
+  runBatch: (body: RunBatchRequest) =>
+    request<RunBatchResult>('/batch/run', {
       method: 'POST',
-      body: JSON.stringify({ width, height, maxColors }),
+      body: JSON.stringify(body),
     }),
-  updatePixel: (projectId: string, challengeId: string, row: number, col: number, colorId: string) =>
-    request<Project>(`/api/v1/projects/${projectId}/challenges/${challengeId}/pixels`, {
-      method: 'PUT',
-      body: JSON.stringify({ row, col, colorId }),
-    }),
-  addChallenge: (projectId: string, name?: string) =>
-    request(`/api/v1/projects/${projectId}/challenges`, { method: 'POST', body: JSON.stringify({ name }) }),
-  removeChallenge: (projectId: string, challengeId: string) =>
-    request<void>(`/api/v1/projects/${projectId}/challenges/${challengeId}`, { method: 'DELETE' }),
-  duplicateChallenge: (projectId: string, challengeId: string) =>
-    request(`/api/v1/projects/${projectId}/challenges/${challengeId}/duplicate`, { method: 'POST', body: '{}' }),
-  reorderChallenges: (projectId: string, challengeIds: string[]) =>
-    request<Project>(`/api/v1/projects/${projectId}/challenges/order`, {
-      method: 'PUT',
-      body: JSON.stringify(challengeIds),
-    }),
-  timeline: (projectId: string, language: string) =>
-    request<Timeline>(`/api/v1/projects/${projectId}/timeline?language=${encodeURIComponent(language)}`),
-  listProfiles: () => request<ChannelProfile[]>('/api/v1/profiles'),
-  listPresets: () => request<VideoPreset[]>('/api/v1/presets'),
-  listLanguages: () => request<string[]>('/api/v1/languages'),
-  languageDefaults: () => request<Record<string, Record<string, string>>>('/api/v1/languages/defaults'),
-  listSounds: () => request<string[]>('/api/v1/audio/sounds'),
-  listSamples: () => request<string[]>('/api/v1/samples'),
-  startRender: (projectId: string, languages: string[]) =>
-    request<RenderJob>('/api/v1/renders', {
+
+  generateMissingAudio: (body: { manifestPath?: string | null; uploadId?: string | null; confirmPaidAudio: boolean }) =>
+    request<AudioGenerationResult>('/batch/generate-audio', {
       method: 'POST',
-      body: JSON.stringify({ projectId, languages }),
+      body: JSON.stringify(body),
     }),
-  getRender: (id: string) => request<RenderJob>(`/api/v1/renders/${id}`),
-  cancelRender: (id: string) => request<RenderJob>(`/api/v1/renders/${id}/cancel`, { method: 'POST', body: '{}' }),
-  listRenders: () => request<RenderJob[]>('/api/v1/renders'),
-}
 
-export function soundPreviewUrl(type: string, pitch = 1, volume = 0.7) {
-  return `/api/v1/audio/sounds/${type}/preview?pitch=${pitch}&volume=${volume}`
-}
+  listBatches: () => request<BatchJobState[]>('/batch'),
 
-export function sampleUrl(name: string) {
-  return `/api/v1/samples/${name}`
-}
+  getBatch: (batchId: string) => request<BatchJobState>(`/batch/${encodeURIComponent(batchId)}`),
 
-export function renderVideoUrl(jobId: string) {
-  return `/api/v1/renders/${jobId}/video`
-}
+  cancelBatch: (batchId: string) =>
+    request<BatchJobState>(`/batch/${encodeURIComponent(batchId)}/cancel`, { method: 'POST' }),
 
-export function renderThumbUrl(jobId: string) {
-  return `/api/v1/renders/${jobId}/thumbnail`
-}
+  retryFailedBatch: (batchId: string) =>
+    request<BatchJobState>(`/batch/${encodeURIComponent(batchId)}/retry-failed`, { method: 'POST' }),
 
-export function renderMetaUrl(jobId: string) {
-  return `/api/v1/renders/${jobId}/metadata`
+  retryBatchJob: (batchId: string, jobId: string) =>
+    request<BatchJobState>(
+      `/batch/${encodeURIComponent(batchId)}/jobs/${encodeURIComponent(jobId)}/retry`,
+      { method: 'POST' },
+    ),
+
+  openOutputDirectory: (batchId: string) =>
+    request<{ opened: boolean; path: string; message: string }>(
+      `/batch/${encodeURIComponent(batchId)}/open-output`,
+      { method: 'POST' },
+    ),
+
+  artworkUrl: (relativePath?: string | null) =>
+    relativePath ? `${API}/batch/artwork?path=${encodeURIComponent(relativePath)}` : null,
+
+  batchEventsUrl: (batchId: string) => `${API}/batch/${encodeURIComponent(batchId)}/events`,
+
+  jobVideoUrl: (batchId: string, jobId: string) =>
+    `${API}/batch/${encodeURIComponent(batchId)}/jobs/${encodeURIComponent(jobId)}/video`,
 }

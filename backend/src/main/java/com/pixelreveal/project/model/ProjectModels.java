@@ -16,14 +16,22 @@ public final class ProjectModels {
     public enum MysteryMode { STANDARD, HIDDEN_SILHOUETTE, FULL_MYSTERY_GRID, PROGRESSIVE_SILHOUETTE }
     public enum PaintSequence {
         COLOR_BY_COLOR, RANDOM_CELL, LEFT_TO_RIGHT, RIGHT_TO_LEFT, TOP_TO_BOTTOM, BOTTOM_TO_TOP,
-        SPIRAL, CENTER_OUT, OUTSIDE_IN, LARGEST_FIRST, SMALLEST_FIRST, CUSTOM_COLOR_ORDER
+        SPIRAL, CENTER_OUT, OUTSIDE_IN, LARGEST_FIRST, SMALLEST_FIRST, CUSTOM_COLOR_ORDER,
+        /** Kids retention: environment/body early, distinctive face details last. */
+        ENGAGEMENT_REVEAL
     }
     public enum AnimationStyle {
         INSTANT, SMOOTH_FILL, POP, SCALE_BOUNCE, RIPPLE, GLOW, FADE_IN, PAINT_SPLASH, WAVE
     }
+    /** Initial presentation of the canvas (what an unpainted cell looks like). */
+    public enum RevealMode { COLOR_BY_NUMBER, HIDDEN_GRID, MYSTERY_REVEAL }
+    /** How {@link PaintSequence#ENGAGEMENT_REVEAL} schedules recognizable features; null keeps the classic color order. */
+    public enum RevealBias { FEATURES_EARLY, BALANCED, FEATURES_LATE }
+    public enum FinalRevealTransition { INSTANT, CROSSFADE, MAGICAL_REVEAL }
     public enum SoundType {
         BUBBLE_POP, SOFT_CLICK, WATER_DROP, WOODEN_TAP, SOFT_PLUCK, DIGITAL_BLIP,
-        PAINTING, SOFT_PERCUSSION, CRYSTAL_CHIME, COLOR_COMPLETE, CELEBRATION
+        PAINTING, SOFT_PERCUSSION, CRYSTAL_CHIME, COLOR_COMPLETE, CELEBRATION, KIDS_BGM,
+        MAGIC_SPARKLE, VICTORY_FANFARE, CLOCK_TICK
     }
     public enum AspectRatio { VERTICAL_9_16, HORIZONTAL_16_9, SQUARE_1_1 }
     public enum CelebrationEffect { CONFETTI, STARS, SPARKLES, FIREWORKS, BOUNCE, ZOOM, BACKGROUND_TRANSITION }
@@ -47,6 +55,16 @@ public final class ProjectModels {
         public ThumbnailSettings thumbnail = new ThumbnailSettings();
         public List<ExportRecord> exportHistory = new ArrayList<>();
         public String presetId;
+        /**
+         * Seasonal scene theme wire name ({@code default}, {@code christmas}, {@code winter}, {@code summer}).
+         * Existing projects omit this and keep the classic look.
+         */
+        public String sceneTheme = "default";
+        /** Batch import metadata (null for hand-made projects). */
+        public String batchId;
+        public String externalId;
+        public String outputDirectory;
+        public String sourceImagePath;
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -56,15 +74,15 @@ public final class ProjectModels {
         public AspectRatio aspectRatio = AspectRatio.VERTICAL_9_16;
         public int fps = 30;
         public int durationSeconds = 30;
-        public String backgroundColor = "#0F172A";
+        public String backgroundColor = "#28C7FA";
         public String backgroundGradient;
         public boolean showGrid = true;
         public boolean showNumbers = true;
-        public String uncoloredBackground = "#1E293B";
-        public String numberColor = "#94A3B8";
-        public String gridBorderColor = "#334155";
+        public String uncoloredBackground = "#F8FAFC";
+        public String numberColor = "#475569";
+        public String gridBorderColor = "#0F172A";
         public int gridBorderWidth = 1;
-        public double gridScale = 0.72;
+        public double gridScale = 0.90;
         public boolean showProgressBar = true;
         public boolean showPalette = true;
         public boolean showWatermark = true;
@@ -77,18 +95,59 @@ public final class ProjectModels {
         public String category = "Guess the Animal";
         public Difficulty difficulty = Difficulty.EASY;
         public String imageAssetId;
-        public int gridWidth = 24;
-        public int gridHeight = 24;
+        public int gridWidth = 48;
+        public int gridHeight = 48;
         public int maxColors = 8;
+        /** Max palette swatches drawn in the video; 0 = show all. */
+        public int maxVisibleSwatches = 0;
         public PixelGrid grid;
         public ColorPalette palette;
         public AnimationSettings animation = new AnimationSettings();
         public AudioSettings audio = new AudioSettings();
         public QuizSettings quiz = new QuizSettings();
         public MysteryMode mysteryMode = MysteryMode.STANDARD;
+        /** Null = classic numbered worksheet (pre-difficulty-preset projects). */
+        public RevealMode revealMode;
+        /** Opacity (0..1) of each unpainted cell's final color in {@link RevealMode#COLOR_BY_NUMBER}; null/0 = plain paper. */
+        public Double silhouetteHint;
+        public RevealBias revealBias;
+        public boolean showDifficultyBadge = false;
+        /** Null = classic pixelated reveal scene. */
+        public FinalRevealSettings finalReveal;
+        public ArtworkPlacement artPlacement;
+        /** Paper border (cells) kept around the subject when pixelating; null = {@code CONTENT_MARGIN_CELLS}. */
+        public Integer contentMarginCells;
         public List<Integer> customColorOrder = new ArrayList<>();
         public Map<String, LocalizedChallengeContent> localized = new HashMap<>();
         public int orderIndex;
+        /**
+         * Optional semantic recognition hints (subject name + normalized regions). Used by engagement-reveal
+         * painting order; absent metadata falls back to local image heuristics.
+         */
+        public RecognitionSettings recognition;
+    }
+
+    /** Artwork-specific recognition guidance for mystery-preserving paint order (P0-C). */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class RecognitionSettings {
+        public String subject;
+        public List<RecognitionRegion> regions = new ArrayList<>();
+        /** Optional relative path under {@code res/} to a reusable analysis/regions JSON file. */
+        public String analysisFile;
+    }
+
+    /**
+     * A named region of the pixel grid. Coordinates are normalized 0..1 relative to grid width/height
+     * ({@code x}/{@code y} = top-left, {@code w}/{@code h} = size). Importance is 0..100.
+     */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class RecognitionRegion {
+        public String name;
+        public int importance = 50;
+        public Double x;
+        public Double y;
+        public Double w;
+        public Double h;
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -116,6 +175,7 @@ public final class ProjectModels {
         public String id;
         public int number;
         public String hex;
+        public String name;
         public int cellCount;
         public int priority; // higher = paint later for mystery
     }
@@ -139,18 +199,138 @@ public final class ProjectModels {
         public boolean adaptSpeedToDuration = true;
     }
 
+    /**
+     * Where the uploaded illustration sits on the pixel grid: the crop taken from the source image (pixels) and the
+     * rectangle it was contain-fitted into (grid cells, fractional). Lets the final reveal line the original up with
+     * the pixel art exactly.
+     */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class ArtworkPlacement {
+        public int sourceWidth;
+        public int sourceHeight;
+        public int cropX;
+        public int cropY;
+        public int cropW;
+        public int cropH;
+        public double x;
+        public double y;
+        public double w;
+        public double h;
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class FinalRevealSettings {
+        /** {@code original} (uploaded illustration) or {@code pixelated} (processed grid). */
+        public String imageSource = "original";
+        public FinalRevealTransition transition = FinalRevealTransition.MAGICAL_REVEAL;
+        public double transitionDurationSeconds = 1.0;
+        public double displayDurationSeconds = 4.0;
+        public boolean hidePalette = true;
+        public boolean hideProgressBar = true;
+        public boolean enlargeArtwork = true;
+        public boolean sparkles = true;
+        public boolean celebrationSound = true;
+        public boolean confetti = true;
+        /** Configurable reveal sequence (Requirement 6). */
+        public boolean askFinalGuess = false;
+        /** Optional like prompt with synchronized animated thumbs-up; disabled by default for young children. */
+        public boolean likePromptEnabled = false;
+        public boolean letsRevealEnabled = false;
+        /** Finish every paintable cell, then run the countdown, instead of overlapping the last painted cells. */
+        public boolean countdownAfterPaint = false;
+        /** Use separate countdown-3/2/1 clips synchronized to visual digits when available. */
+        public boolean separateCountdownClips = true;
+        /** Natural breathing pause between reveal sequence beats (ms). */
+        public int naturalPauseMs = 220;
+        public Double celebrationDurationSeconds;
+        public Double outroDurationSeconds;
+
+        public boolean useOriginal() {
+            return !"pixelated".equalsIgnoreCase(imageSource);
+        }
+    }
+
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class AudioSettings {
         public SoundType soundType = SoundType.BUBBLE_POP;
-        public double volume = 0.7;
+        /**
+         * Recorded paint-hit pack under {@code audio/sfx/painting/} (e.g. {@code magical-pop} →
+         * {@code magical-pop-01.mp3}…). When set, export mixes those files instead of procedural
+         * {@link #soundType} for {@code CELL_PAINTED}.
+         */
+        public String paintingSfxPack;
+        /** Optional multi-family painting sound variation pool (e.g. bubble-pop, jelly-pop, water-drop, paint-drop). */
+        public List<String> paintingSfxPacks = new ArrayList<>();
+        /** Avoid playing the exact same painting sound file twice in a row. */
+        public boolean avoidConsecutivePaintingSounds = true;
+        /** Subtle deterministic random pitch variation per paint hit (default ±6% = 0.06). */
+        public double paintingPitchRandomVariation = 0.06;
+        /** Subtle deterministic random volume variation per paint hit (default ±10% = 0.10). */
+        public double paintingVolumeRandomVariation = 0.10;
+        /** Absolute or resource-relative one-shot SFX files (see {@code audio/sfx/*.mp3}). */
+        public String sfxQuizClueFile;
+        public String sfxColorCompletionFile;
+        public String sfxColorSelectionFile;
+        public String sfxCountdownFile;
+        public String sfxCelebrationFile;
+        public String sfxFinalRevealFile;
+        public String sfxConfettiFile;
+        public String sfxTransitionFile;
+        public double volume = 0.35;
         public double pitch = 1.0;
-        public double pitchVariation = 0.12;
-        public double volumeVariation = 0.08;
+        /** Optional linear pitch rise across painting (added to {@link #pitch} from first → last cell). */
+        public double pitchVariation = 0.0;
+        public double volumeVariation = 0.10;
         public boolean muted = false;
-        public double backgroundMusicVolume = 0.2;
+        public double backgroundMusicVolume = 0.20;
         public String backgroundMusicAssetId;
-        public int throttleMs = 35;
+        /** Absolute path of a local WAV/MP3 soundtrack; null = use {@link #backgroundMusicAssetId}. */
+        public String backgroundMusicFile;
+        public boolean backgroundMusicLoop = true;
+        public double backgroundMusicFadeInSeconds = 0.4;
+        public double backgroundMusicFadeOutSeconds = 0.6;
+        public int throttleMs = 75;
         public boolean differentSoundsPerColor = false;
+        /** Narration enabled flag (local recorded library, ElevenLabs cached assets, or local TTS). */
+        public boolean narrationEnabled = false;
+        public double narrationVolume = 1.0;
+        /** {@code tts} = system speech; {@code local} = pre-recorded library; {@code elevenlabs} = cached ElevenLabs assets. */
+        public String narrationSource = "tts";
+        /** Absolute narration library root ({@code <root>/<locale>/...}); null = {@code <resources>/audio/narration}. */
+        public String narrationLibraryDir;
+        /** Folder for project clips ({@code clue-NN}, {@code answer}, {@code reveal}) inside each locale of the library. */
+        public String narrationProjectKey;
+        /** Recorded narration master the library clips were cut from (informational). */
+        public String narrationMasterFile;
+        /** Background music gain while narration plays (fraction of {@link #backgroundMusicVolume}; default 0.35 → 7% at 20% BGM). */
+        public double narrationDuckLevel = 0.35;
+        /** Painting/effect gain while narration plays (fraction of {@link #volume}; default 0.43 → ~15% at 35% paint). */
+        public double narrationEffectsDuckLevel = 0.43;
+        /** Smooth ducking attack / release ramps (ms). */
+        public int duckAttackMs = 100;
+        public int duckReleaseMs = 350;
+        public boolean colorCompletionSound = false;
+        public boolean colorSelectionSound = false;
+        public double quizSoundVolume = 0.45;
+        public double celebrationVolume = 0.55;
+        public double countdownVolume = 0.55;
+        public double finalRevealVolume = 0.65;
+        public double confettiVolume = 0.55;
+        public double transitionVolume = 0.50;
+        public double colorSelectionVolume = 0.45;
+        public double colorCompletionVolume = 0.55;
+        /**
+         * Optional seasonal SFX profile ({@code christmas}) used when one-shot files are missing —
+         * falls back to original procedural Christmas cues without changing non-seasonal projects.
+         */
+        public String seasonalSfxProfile;
+        /** Audio generation metadata (no API keys ever stored here). */
+        public String audioGenerationProvider = "local";
+        public boolean audioGenerationEnabled = false;
+        public String audioGenerationMode = "local-only";
+        public String elevenLabsNarrationModel;
+        public String elevenLabsSfxModel;
+        public Map<String, String> elevenLabsVoices = new HashMap<>();
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -159,7 +339,9 @@ public final class ProjectModels {
         public String category = "Guess the Animal";
         public List<QuizClue> clues = new ArrayList<>();
         public int countdownSeconds = 1;
-        public List<Integer> milestonePercents = new ArrayList<>(List.of(25, 50, 75, 90));
+        public List<Integer> milestonePercents = new ArrayList<>(List.of(25, 50, 75));
+        /** Clue i appears at this painted percentage; when set it replaces color-group clue timing and checkpoints. */
+        public List<Integer> clueMilestonesPercent = new ArrayList<>();
         public CelebrationEffect celebration = CelebrationEffect.CONFETTI;
         public int pauseDurationMs = 1500;
         public boolean paintDuringMessage = false;
@@ -184,6 +366,13 @@ public final class ProjectModels {
         public List<String> clueTexts = new ArrayList<>();
         public String congratulations;
         public String countdownMessage;
+        /** Spoken character-specific narration (separated from displayed text; may contain audio tags). */
+        public List<String> narrationClues = new ArrayList<>();
+        /** Complete localized reveal sentence, e.g. "[excited] It's a turtle!" / "[excited] É uma tartaruga!". */
+        public String narrationReveal;
+        public String narrationQuestion;
+        public String narrationCongratulations;
+        public String narrationOutro;
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -208,6 +397,12 @@ public final class ProjectModels {
         public boolean showScore = false;
         public CelebrationEffect celebration = CelebrationEffect.CONFETTI;
         public Map<String, String> messages = new HashMap<>();
+        /** 1-based clue number after which the subscribe CTA plays. 0 keeps the closing subscribe beat. */
+        public int subscribeAfterClue = 0;
+        /** 1-based clue number after which the like CTA plays. 0 keeps the early mid-paint like. */
+        public int likeAfterClue = 0;
+        /** End the video when confetti/celebration finishes, without a closing subscribe hold. */
+        public boolean endAfterCelebration = false;
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)

@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run",
+    "test": "node -r ./src/test/node20-zlib-shim.cjs ./node_modules/vitest/vitest.mjs run",
     "test:e2e": "playwright test"
   },
   "dependencies": {

@@ -1,255 +1,167 @@
-export type Audience = 'MADE_FOR_KIDS' | 'GENERAL'
-export type Difficulty = 'EASY' | 'MEDIUM' | 'HARD'
-
-export interface PaletteColor {
-  id: string
-  number: number
-  hex: string
-  cellCount: number
-  priority: number
+export interface ManifestSummary {
+  filename: string
+  path: string
+  name: string
+  projectCount: number
+  modifiedAt: string
 }
 
-export interface PixelCell {
-  id: string
-  row: number
-  col: number
-  colorId: string | null
-  colorNumber: number
-  finalColor: string
-  paintable: boolean
-  sequenceIndex: number
-}
-
-export interface PixelGrid {
-  width: number
-  height: number
-  cells: PixelCell[]
-  backgroundColor: string
-}
-
-export interface ColorPalette {
-  colors: PaletteColor[]
-}
-
-export interface AnimationSettings {
-  style: string
-  sequence: string
-  cellsPerSecond: number
-  cellDurationMs: number
-  delayBetweenCellsMs: number
-  delayBetweenColorGroupsMs: number
-  batchSize: number
-  randomSeed: number
-  randomWithinColorGroup: boolean
-  adaptSpeedToDuration: boolean
-}
-
-export interface AudioSettings {
-  soundType: string
-  volume: number
-  pitch: number
-  pitchVariation: number
-  volumeVariation: number
-  muted: boolean
-  backgroundMusicVolume: number
-  throttleMs: number
-  differentSoundsPerColor: boolean
-}
-
-export interface QuizClue {
-  id: string
-  afterColorsCompleted: number
-  afterCellsPainted?: number
-  atPercent?: number
-  atTimestampMs?: number
-  text: Record<string, string>
-}
-
-export interface QuizSettings {
-  enabled: boolean
+export interface PlannedAudioAsset {
+  relativePath: string
   category: string
-  clues: QuizClue[]
-  countdownSeconds: number
-  milestonePercents: number[]
-  celebration: string
-  pauseDurationMs: number
-  paintDuringMessage: boolean
-  messagePosition: string
+  locale?: string | null
+  cue?: string | null
+  characterKey?: string | null
+  textOrPrompt?: string | null
+  voiceId?: string | null
+  modelId?: string | null
+  status: 'REUSE' | 'MISSING' | 'OUTDATED'
 }
 
-export interface LocalizedChallengeContent {
-  question: string
-  answer: string
+export interface AudioReadinessReport {
+  ready: boolean
+  apiKeyConfigured: boolean
+  provider: string
+  mode: string
+  totalAssets: number
+  existingCount: number
+  missingCount: number
+  outdatedCount: number
+  estimatedApiRequests: number
+  estimatedCharacters: number
+  maxRequestsLimit: number
+  costEstimateNote: string
+  missingAssets: PlannedAudioAsset[]
+  outdatedAssets: PlannedAudioAsset[]
+  warnings: string[]
+}
+
+export interface AudioGenerationResult {
+  reused: number
+  generated: number
+  skipped: number
+  failed: number
+  totalApiRequests: number
+  totalCharacters: number
+  generatedPaths: string[]
+  errors: string[]
+}
+
+export interface PlannedVideo {
+  projectId: string
+  projectName: string
   characterName: string
-  clueTexts: string[]
-  congratulations: string
-  countdownMessage: string
-}
-
-export interface Challenge {
-  id: string
-  name: string
-  category: string
-  difficulty: Difficulty
-  imageAssetId?: string
-  gridWidth: number
-  gridHeight: number
-  maxColors: number
-  grid?: PixelGrid
-  palette?: ColorPalette
-  animation: AnimationSettings
-  audio: AudioSettings
-  quiz: QuizSettings
-  mysteryMode: string
-  customColorOrder: number[]
-  localized: Record<string, LocalizedChallengeContent>
-  orderIndex: number
-}
-
-export interface LocalizedContent {
-  title: string
-  subtitle: string
-  intro?: string
-  outro?: string
-  engagementMessage?: string
-  description?: string
-  tags: string[]
-  hashtags: string[]
-}
-
-export interface VideoSettings {
-  width: number
-  height: number
-  aspectRatio: string
-  fps: number
-  durationSeconds: number
-  backgroundColor: string
-  showGrid: boolean
-  showNumbers: boolean
-  uncoloredBackground: string
-  numberColor: string
-  gridBorderColor: string
-  gridScale: number
-  showProgressBar: boolean
-  showPalette: boolean
-  showWatermark: boolean
-}
-
-export interface EngagementSettings {
-  enabled: boolean
-  thumbsUp: boolean
-  subscribeAnimation: boolean
-  commentPrompt: boolean
-  showScore: boolean
-  celebration: string
-  messages: Record<string, string>
-}
-
-export interface Project {
-  id: string
-  name: string
-  schemaVersion: number
-  createdAt: string
-  updatedAt: string
-  video: VideoSettings
-  outputLanguages: string[]
-  channelProfileId?: string
-  languageChannelProfileIds: Record<string, string>
-  challenges: Challenge[]
-  audience: Audience
-  engagement: EngagementSettings
-  localized: Record<string, LocalizedContent>
-  thumbnail: {
-    revealPercent: number
-    showQuestionMark: boolean
-    showDifficulty: boolean
-    showLogo: boolean
-    backgroundColor: string
-    textColor: string
-    format: string
-  }
-  exportHistory: Array<{
-    id: string
-    createdAt: string
-    language: string
-    videoPath: string
-    thumbnailPath: string
-    status: string
-  }>
-  presetId?: string
-}
-
-export interface ChannelProfile {
-  id: string
-  name: string
-  handle: string
-  defaultLanguage: string
-  primaryColor: string
-  secondaryColor: string
-  fontFamily: string
-  audience: Audience
-}
-
-export interface VideoPreset {
-  id: string
-  name: string
-  description: string
-  durationSeconds: number
-  challengeCount: number
-  quizEnabled: boolean
-  multiLanguage: boolean
-  animationStyle: string
-  sequence: string
-  soundType: string
-  cellsPerSecond: number
-  languages: string[]
-  builtin: boolean
-}
-
-export interface TimelineEvent {
-  id: string
-  type: string
-  challengeId?: string
-  timestampMs: number
-  durationMs: number
-  row?: number
-  col?: number
-  colorId?: string
-  colorNumber?: number
-  hexColor?: string
-  soundId?: string
-  text?: string
-  language?: string
-  layer: number
-  visual?: Record<string, unknown>
-  audio?: Record<string, unknown>
-  animation?: Record<string, unknown>
-}
-
-export interface Timeline {
-  id: string
-  projectId: string
   language: string
-  durationMs: number
-  fps: number
-  width: number
-  height: number
-  randomSeed: number
-  events: TimelineEvent[]
+  difficulty: string
+  imagePath?: string | null
+  imageReadable: boolean
+  expectedFilename: string
+  videoOutputDirectory?: string | null
+  outputExists: boolean
+  durationSeconds?: number | null
+  audioStatus: 'READY' | 'MISSING_LOCAL' | 'NEEDS_GENERATION' | string
+  missingAudioCount: number
+  missingAudioLabels: string[]
+  valid: boolean
+  errors: string[]
+  warnings: string[]
 }
 
-export interface RenderJob {
+export interface BatchPreview {
+  valid: boolean
+  name: string
+  manifestPath?: string | null
+  uploadId?: string | null
+  schemaVersion: number
+  manifestType: string
+  trustedRoot?: string | null
+  characterCount: number
+  languages: string[]
+  difficulties: string[]
+  totalVideos: number
+  outputDirectory?: string | null
+  soundtrackPath?: string | null
+  soundtrackEnabled: boolean
+  soundtrackExists: boolean
+  audioProvider: string
+  audioGenerationEnabled: boolean
+  audioGenerationMode: string
+  elevenLabsConfigured: boolean
+  audioReadiness?: AudioReadinessReport | null
+  plannedVideos: PlannedVideo[]
+  errors: string[]
+  warnings: string[]
+}
+
+export type BatchStatus = 'QUEUED' | 'RUNNING' | 'COMPLETED' | 'FAILED' | 'CANCELLED'
+export type ChildStatus = 'QUEUED' | 'RUNNING' | 'COMPLETED' | 'FAILED' | 'CANCELLED'
+
+export interface BatchLogEntry {
+  timestamp: string
+  level: 'INFO' | 'WARN' | 'ERROR' | string
+  message: string
+}
+
+export interface BatchChildJob {
   id: string
-  parentId?: string
   projectId: string
-  language?: string
-  status: 'QUEUED' | 'RUNNING' | 'COMPLETED' | 'FAILED' | 'CANCELLED'
-  stage: string
+  projectName: string
+  characterName?: string | null
+  difficulty?: string | null
+  imagePath?: string | null
+  expectedFilename?: string | null
+  audioStatus?: string | null
+  missingAudioCount?: number
+  language: string
+  status: ChildStatus
   progress: number
-  message?: string
-  error?: string
-  outputVideoPath?: string
-  outputThumbnailPath?: string
-  metadataPath?: string
-  childJobIds: string[]
+  stage?: string | null
+  message?: string | null
+  error?: string | null
+  skipped: boolean
+  attempts?: number
+  outputDirectory?: string | null
+  videoOutputDirectory?: string | null
+  filenameBase?: string | null
+  videoPath?: string | null
+  thumbnailPath?: string | null
+  startedAt?: string | null
+  completedAt?: string | null
+}
+
+export interface BatchJobState {
+  id: string
+  name: string
+  manifestPath?: string | null
+  videoOutputRoot?: string | null
+  audioGenerationSummary?: string | null
+  status: BatchStatus
+  progress: number
+  createdAt: string
+  updatedAt?: string
+  completedAt?: string | null
+  warnings?: string[]
+  counts: Record<string, number>
+  jobs: BatchChildJob[]
+  logs?: BatchLogEntry[]
+}
+
+export interface RunBatchRequest {
+  manifestPath?: string | null
+  uploadId?: string | null
+  skipUnchanged: boolean
+  generateMissingAudio: boolean
+  confirmPaidAudio: boolean
+  videoOutputRoot?: string
+}
+
+export interface RunBatchResult {
+  started: boolean
+  requiresConfirmation: boolean
+  message: string
+  audioReadiness?: AudioReadinessReport | null
+  audioGeneration?: AudioGenerationResult | null
+  batch?: BatchJobState | null
+  errors: string[]
+  warnings: string[]
 }

@@ -98,14 +98,46 @@ public class ProjectService {
     }
 
     public Project save(Project project) {
-        project.updatedAt = Instant.now();
-        try {
-            Files.createDirectories(storage.projectAssets(project.id));
-            storage.writeAtomicJson(storage.projectJson(project.id), project);
-            return project;
-        } catch (IOException e) {
-            throw new ApiException(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to save project");
+        Object lock = lockFor(project.id);
+        synchronized (lock) {
+            project.updatedAt = Instant.now();
+            try {
+                Files.createDirectories(storage.projectAssets(project.id));
+                storage.writeAtomicJson(storage.projectJson(project.id), project);
+                return project;
+            } catch (IOException e) {
+                throw new ApiException(HttpStatus.INTERNAL_SERVER_ERROR,
+                        "Failed to save project: " + e.getMessage());
+            }
         }
+    }
+
+    /** Reload + merge export history safely under the project lock (parallel EN/PT renders). */
+    public Project appendExportRecord(String projectId, ExportRecord record) {
+        Object lock = lockFor(projectId);
+        synchronized (lock) {
+            Project project = get(projectId);
+            if (project.exportHistory == null) {
+                project.exportHistory = new java.util.ArrayList<>();
+            }
+            project.exportHistory.add(record);
+            project.updatedAt = Instant.now();
+            try {
+                Files.createDirectories(storage.projectAssets(project.id));
+                storage.writeAtomicJson(storage.projectJson(project.id), project);
+                return project;
+            } catch (IOException e) {
+                throw new ApiException(HttpStatus.INTERNAL_SERVER_ERROR,
+                        "Failed to save project: " + e.getMessage());
+            }
+        }
+    }
+
+    private final java.util.concurrent.ConcurrentHashMap<String, Object> projectLocks =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    private Object lockFor(String projectId) {
+        return projectLocks.computeIfAbsent(projectId, id -> new Object());
     }
 
     public Project update(String id, Project patch) {
@@ -228,10 +260,12 @@ public class ProjectService {
         try (InputStream in = file.getInputStream()) {
             Files.copy(in, dest);
             BufferedImage image = images.readImage(Files.newInputStream(dest));
-            var result = images.generatePixelArt(image, challenge.gridWidth, challenge.gridHeight, challenge.maxColors, new Color(15, 23, 42));
+            Color paper = worksheetPaper(p);
+            var result = images.generatePixelArt(image, challenge.gridWidth, challenge.gridHeight, challenge.maxColors, paper);
             challenge.imageAssetId = assetId;
             challenge.grid = result.grid();
             challenge.palette = result.palette();
+            challenge.artPlacement = result.placement();
             // mystery: boost priority for rarer/detail colors (later paint)
             for (PaletteColor pc : challenge.palette.colors) {
                 pc.priority = pc.cellCount; // larger groups earlier by default via sequence; lower cell count -> later if we invert later
@@ -258,9 +292,11 @@ public class ProjectService {
             challenge.gridWidth = width;
             challenge.gridHeight = height;
             challenge.maxColors = maxColors;
-            var result = images.generatePixelArt(image, width, height, maxColors, new Color(15, 23, 42));
+            var result = images.generatePixelArt(image, width, height, maxColors, worksheetPaper(p),
+                    challenge.contentMarginCells != null ? challenge.contentMarginCells : com.pixelreveal.image.ImageProcessingService.CONTENT_MARGIN_CELLS);
             challenge.grid = result.grid();
             challenge.palette = result.palette();
+            challenge.artPlacement = result.placement();
             return save(p);
         } catch (IOException e) {
             throw new ApiException(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to reprocess image");
@@ -342,6 +378,23 @@ public class ProjectService {
         }
     }
 
+    /** The uploaded/imported illustration itself (not the generated {@code -preview-} images sharing its id). */
+    public java.util.Optional<Path> findOriginalImage(String projectId, String assetId) {
+        if (assetId == null || assetId.isBlank()) return java.util.Optional.empty();
+        Path dir = storage.projectAssets(projectId);
+        if (!Files.isDirectory(dir)) return java.util.Optional.empty();
+        try (Stream<Path> files = Files.list(dir)) {
+            return files.filter(f -> {
+                        String n = f.getFileName().toString();
+                        return n.startsWith(assetId + "-") && !n.startsWith(assetId + "-preview-");
+                    })
+                    .sorted()
+                    .findFirst();
+        } catch (IOException e) {
+            return java.util.Optional.empty();
+        }
+    }
+
     private Challenge findChallenge(Project p, String challengeId) {
         return p.challenges.stream().filter(c -> c.id.equals(challengeId)).findFirst()
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Challenge not found"));
@@ -381,6 +434,23 @@ public class ProjectService {
                     localization.msg(lang, "quiz.anotherClue")
             );
             c.localized.put(lang, lc);
+        }
+    }
+
+    /** Worksheet paper used for empty board margins (white / project uncolored color). */
+    private Color worksheetPaper(Project project) {
+        String hex = project != null && project.video != null ? project.video.uncoloredBackground : null;
+        if (hex == null || hex.isBlank()) {
+            return Color.WHITE;
+        }
+        try {
+            String value = hex.startsWith("#") ? hex : "#" + hex;
+            if (value.length() >= 7) {
+                return Color.decode(value.substring(0, 7));
+            }
+            return Color.decode(value);
+        } catch (Exception e) {
+            return Color.WHITE;
         }
     }
 

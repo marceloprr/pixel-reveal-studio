@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "manifestType": "pixel-reveal-batch",
+  "name": "Dinosaur — Medium",
+  "baseDirectory": ".",
+  "outputRoot": ".",
+  "defaults": {
+    "languages": ["en-US", "pt-BR"],
+    "audience": "made-for-kids",
+    "category": "guess-the-animal",
+    "channelProfiles": {
+      "en-US": "Pixel Reveal",
+      "pt-BR": "Pixel Reveal Brasil"
+    },
+    "video": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "aspectRatio": "9:16"
+    },
+    "imageProcessing": {
+      "maxColors": 14,
+      "grid": { "columns": 64, "rows": 112 },
+      "preserveAspectRatio": true,
+      "dithering": false
+    },
+    "animation": {
+      "style": "pop",
+      "paintingOrder": "engagement-reveal",
+      "unpaintedCellColor": "#FFFFFF",
+      "randomSeed": 42
+    },
+    "palette": { "maxVisibleSwatches": 6 },
+    "quiz": { "enabled": true, "countdownSeconds": 2 },
+    "finalReveal": {
+      "imageSource": "original",
+      "transition": "magical-reveal",
+      "transitionDurationSeconds": 1,
+      "displayDurationSeconds": 4,
+      "hidePalette": true,
+      "hideProgressBar": true,
+      "enlargeArtwork": true,
+      "sparkles": true,
+      "celebrationSound": true,
+      "askFinalGuess": false,
+      "likePromptEnabled": false,
+      "letsRevealEnabled": false,
+      "separateCountdownClips": false
+    },
+    "celebration": { "confetti": true },
+    "engagement": {
+      "enabled": true,
+      "allowCommentRequests": false,
+      "likePromptEnabled": true
+    },
+    "audio": {
+      "soundtrack": {
+        "enabled": true,
+        "filePath": "audio/music/pixel-reveal-theme-2.wav",
+        "volume": 0.2,
+        "loop": true,
+        "fadeInSeconds": 0.3,
+        "fadeOutSeconds": 0.5,
+        "source": "local"
+      },
+      "painting": {
+        "sound": "bubble-pop",
+        "volume": 0.65,
+        "pitchVariation": true,
+        "throttleOverlappingEvents": true
+      },
+      "quiz": { "filePath": "audio/sfx/quiz-clue.mp3", "volume": 0.5 },
+      "colorCompletion": {
+        "enabled": false,
+        "filePath": "audio/sfx/color-completion.mp3"
+      },
+      "colorSelection": {
+        "enabled": false,
+        "filePath": "audio/sfx/color-selection.mp3",
+        "volume": 0.45
+      },
+      "countdown": { "filePath": "audio/sfx/countdown.mp3", "volume": 0.55 },
+      "celebration": { "filePath": "audio/sfx/celebration.mp3", "volume": 0.6 },
+      "finalReveal": { "filePath": "audio/sfx/final-reveal.mp3", "volume": 0.65 },
+      "confetti": { "filePath": "audio/sfx/confetti.mp3", "volume": 0.55 },
+      "transition": { "filePath": "audio/sfx/transition.mp3", "volume": 0.5 },
+      "sfx": {
+        "painting": "bubble-pop",
+        "bubblePop": "bubble-pop",
+        "jellyPop": "jelly-pop",
+        "magicalPop": "magical-pop",
+        "paintDrop": "paint-drop",
+        "waterDrop": "water-drop",
+        "quizClue": "audio/sfx/quiz-clue.mp3",
+        "colorCompletion": "audio/sfx/color-completion.mp3",
+        "colorSelection": "audio/sfx/color-selection.mp3",
+        "countdown": "audio/sfx/countdown.mp3",
+        "celebration": "audio/sfx/celebration.mp3",
+        "finalReveal": "audio/sfx/final-reveal.mp3",
+        "confetti": "audio/sfx/confetti.mp3",
+        "transition": "audio/sfx/transition.mp3"
+      },
+      "narration": {
+        "enabled": true,
+        "source": "local",
+        "filePath": "audio/narration/pixel-reveal-{locale}.mp3"
+      },
+      "generation": {
+        "provider": "elevenlabs",
+        "enabled": false,
+        "mode": "manual",
+        "generateMissingOnly": true,
+        "cacheLocalAssets": true,
+        "narrationModel": "eleven_v4",
+        "sfxModel": "eleven_text_to_sound_v2",
+        "voices": {
+          "en-US": "cgSgspJ2msm6clMCkdW9",
+          "pt-BR": "cgSgspJ2msm6clMCkdW9"
+        },
+        "voiceSettings": {
+          "stability": 0.5,
+          "similarityBoost": 0.75,
+          "style": 0.4,
+          "useSpeakerBoost": true
+        }
+      },
+      "preventClipping": true
+    },
+    "export": {
+      "filenamePattern": "{projectId}-{locale}",
+      "thumbnail": true,
+      "publishingMetadata": true,
+      "contactSheet": true,
+      "overwriteExisting": true
+    }
+  },
+  "projects": [
+    {
+      "id": "dinosaur-medium",
+      "name": "Dinosaur Challenge — Medium",
+      "imagePath": "Dinossauro Fofo na Selva Colorida-1.png",
+      "outputDirectory": "dinosaur/medium",
+      "difficulty": "medium",
+      "video": { "durationSeconds": 30 },
+      "animation": { "revealMode": "hidden-grid" },
+      "recognition": { "analysisFile": "recognition/dinosaur.json" },
+      "quiz": { "clueMilestonesPercent": [32, 68] },
+      "audio": {
+        "narration": { "projectKey": "dinosaur" }
+      },
+      "localizations": {
+        "en-US": {
+          "answer": "Dinosaur",
+          "question": "Can you guess the animal?",
+          "clues": [
+            "This animal lived a VERY long time ago!",
+            "Some were bigger than a school bus!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] This animal lived a VERY long time ago!",
+              "[excited] Some were bigger than a school bus!"
+            ],
+            "reveal": "[playful] [joyfully] It's a DINOSAUR!",
+            "congratulations": "[playful] [excited] WOW! AMAZING! Great job!"
+          },
+          "congratulations": "Great job!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Guess the Animal — Medium Level | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Dinossauro",
+          "question": "Você consegue adivinhar o animal?",
+          "clues": [
+            "Esse animal viveu há MUITO tempo!",
+            "Alguns eram maiores que um ônibus!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Esse animal viveu há MUITO tempo!",
+              "[excited] Alguns eram maiores que um ônibus!"
+            ],
+            "reveal": "[playful] [joyfully] É um DINOSSAURO!",
+            "congratulations": "[playful] [excited] UAU! INCRÍVEL! Parabéns!"
+          },
+          "congratulations": "Parabéns!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Adivinhe o Animal — Nível Médio | Pixel Reveal Brasil"
+        }
+      }
+    }
+  ]
+}

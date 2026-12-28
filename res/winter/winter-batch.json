@@ -1,0 +1,647 @@
+{
+  "schemaVersion": 1,
+  "manifestType": "pixel-reveal-batch",
+  "name": "Winter Wonderland Collection — 6 Mysteries",
+  "description": "Winter Wonderland campaign: one difficulty per illustration, en-US + pt-BR Shorts.",
+  "baseDirectory": "..",
+  "outputRoot": "..",
+  "defaults": {
+    "theme": "winter",
+    "languages": ["en-US", "pt-BR"],
+    "audience": "made-for-kids",
+    "category": "Winter Mystery",
+    "channelProfiles": {
+      "en-US": "Pixel Reveal",
+      "pt-BR": "Pixel Reveal Brasil"
+    },
+    "video": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "aspectRatio": "9:16",
+      "videoCodec": "h264",
+      "audioCodec": "aac",
+      "showDifficultyBadge": false
+    },
+    "imageProcessing": {
+      "maxColors": 14,
+      "grid": { "columns": 60, "rows": 104 },
+      "preserveAspectRatio": true,
+      "dithering": false
+    },
+    "animation": {
+      "style": "pop",
+      "paintingOrder": "engagement-reveal",
+      "revealMode": "mystery-reveal",
+      "revealBias": "features-late",
+      "unpaintedCellColor": "#FFFFFF",
+      "randomSeed": 42
+    },
+    "palette": {
+      "maxVisibleSwatches": 6
+    },
+    "quiz": {
+      "enabled": true,
+      "countdownSeconds": 2,
+      "clueMilestonesPercent": [25, 50, 75]
+    },
+    "finalReveal": {
+      "imageSource": "original",
+      "transition": "magical-reveal",
+      "transitionDurationSeconds": 1,
+      "displayDurationSeconds": 4,
+      "hidePalette": true,
+      "hideProgressBar": true,
+      "enlargeArtwork": true,
+      "sparkles": true,
+      "celebrationSound": true,
+      "askFinalGuess": false,
+      "likePromptEnabled": false,
+      "letsRevealEnabled": false,
+      "countdownAfterPaint": false,
+      "separateCountdownClips": false
+    },
+    "celebration": {
+      "confetti": true
+    },
+    "engagement": {
+      "enabled": true,
+      "allowCommentRequests": false,
+      "likePromptEnabled": true
+    },
+    "audio": {
+      "soundtrack": {
+        "enabled": true,
+        "filePath": "audio/music/pixel-reveal-theme-2.wav",
+        "volume": 0.2,
+        "loop": true,
+        "fadeInSeconds": 0.3,
+        "fadeOutSeconds": 0.5,
+        "source": "local"
+      },
+      "painting": {
+        "sound": "soft-drop",
+        "volume": 0.18,
+        "pitchVariation": false,
+        "pitchVariationPercent": 0,
+        "volumeVariationPercent": 0,
+        "avoidConsecutiveRepeats": false,
+        "throttleOverlappingEvents": true,
+        "throttleMs": 150
+      },
+      "quiz": {
+        "filePath": "audio/sfx/quiz-clue.mp3",
+        "volume": 0.5
+      },
+      "colorCompletion": {
+        "enabled": true
+      },
+      "countdown": {
+        "filePath": "audio/sfx/countdown.mp3",
+        "volume": 0.55
+      },
+      "celebration": {
+        "filePath": "audio/sfx/celebration.mp3",
+        "volume": 0.6
+      },
+      "finalReveal": {
+        "filePath": "audio/sfx/final-reveal.mp3",
+        "volume": 0.65
+      },
+      "confetti": {
+        "filePath": "audio/sfx/confetti.mp3",
+        "volume": 0.55
+      },
+      "narration": {
+        "enabled": true,
+        "source": "elevenlabs",
+        "libraryPath": "audio/narration"
+      },
+      "generation": {
+        "provider": "elevenlabs",
+        "enabled": true,
+        "mode": "auto-missing",
+        "generateMissingOnly": true,
+        "cacheLocalAssets": true,
+        "maxRequests": 80,
+        "narrationModel": "eleven_v4",
+        "sfxModel": "eleven_text_to_sound_v2",
+        "voices": {
+          "en-US": "cgSgspJ2msm6clMCkdW9",
+          "pt-BR": "cgSgspJ2msm6clMCkdW9"
+        },
+        "voiceSettings": {
+          "stability": 0.5,
+          "similarityBoost": 0.75,
+          "style": 0.4,
+          "useSpeakerBoost": true
+        }
+      },
+      "mixing": {
+        "narrationVolume": 1.0,
+        "musicVolume": 0.20,
+        "musicDuringNarration": 0.07,
+        "paintingVolume": 0.35,
+        "paintingDuringNarration": 0.15,
+        "quizVolume": 0.45,
+        "celebrationVolume": 0.55,
+        "duckAttackMs": 100,
+        "duckReleaseMs": 350
+      },
+      "preventClipping": true
+    },
+    "export": {
+      "filenamePattern": "{projectId}-{locale}",
+      "thumbnail": true,
+      "publishingMetadata": true,
+      "contactSheet": true,
+      "overwriteExisting": true
+    }
+  },
+  "projects": [
+    {
+      "id": "winter-penguin",
+      "name": "Winter Mystery — Penguin",
+      "imagePath": "winter/1.png",
+      "outputDirectory": "winter/penguin",
+      "difficulty": "easy",
+      "video": { "durationSeconds": 30, "showDifficultyBadge": false },
+      "imageProcessing": {
+        "maxColors": 12,
+        "grid": { "columns": 48, "rows": 84 }
+      },
+      "animation": {
+        "revealMode": "mystery-reveal",
+        "paintingOrder": "engagement-reveal",
+        "revealBias": "features-late",
+        "randomSeed": 201
+      },
+      "quiz": { "clueMilestonesPercent": [25, 50, 75] },
+      "recognition": {
+        "subject": "Penguin",
+        "regions": [
+          { "name": "sky and clouds", "importance": 6, "x": 0.00, "y": 0.00, "w": 1.00, "h": 0.18 },
+          { "name": "snowy mountains", "importance": 8, "x": 0.00, "y": 0.12, "w": 1.00, "h": 0.28 },
+          { "name": "arctic water and icebergs", "importance": 10, "x": 0.00, "y": 0.36, "w": 1.00, "h": 0.46 },
+          { "name": "snowy foreground", "importance": 8, "x": 0.00, "y": 0.82, "w": 1.00, "h": 0.18 },
+          { "name": "left ice crystals", "importance": 10, "x": 0.00, "y": 0.88, "w": 0.28, "h": 0.12 },
+          { "name": "right ice crystals", "importance": 10, "x": 0.78, "y": 0.88, "w": 0.22, "h": 0.12 },
+          { "name": "distant penguins", "importance": 92, "x": 0.72, "y": 0.22, "w": 0.28, "h": 0.16 },
+          { "name": "striped winter hat", "importance": 70, "x": 0.12, "y": 0.13, "w": 0.56, "h": 0.28 },
+          { "name": "left flipper", "importance": 84, "x": 0.00, "y": 0.38, "w": 0.24, "h": 0.28 },
+          { "name": "right flipper", "importance": 84, "x": 0.70, "y": 0.38, "w": 0.30, "h": 0.26 },
+          { "name": "striped scarf", "importance": 78, "x": 0.22, "y": 0.46, "w": 0.56, "h": 0.28 },
+          { "name": "penguin face", "importance": 100, "x": 0.22, "y": 0.30, "w": 0.52, "h": 0.22 },
+          { "name": "orange beak", "importance": 100, "x": 0.38, "y": 0.36, "w": 0.22, "h": 0.13 },
+          { "name": "black and white body", "importance": 96, "x": 0.08, "y": 0.50, "w": 0.76, "h": 0.38 },
+          { "name": "orange feet", "importance": 88, "x": 0.12, "y": 0.84, "w": 0.72, "h": 0.14 }
+        ]
+      },
+      "audio": { "narration": { "projectKey": "winter-penguin" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Penguin",
+          "question": "Can you guess this winter mystery?",
+          "clues": [
+            "I love cold places.",
+            "I am a bird, but I cannot fly.",
+            "I wear black and white feathers."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] I love cold places.",
+              "[playful] I am a bird, but I cannot fly.",
+              "[enthusiastic] [suspenseful] I wear black and white feathers."
+            ],
+            "reveal": "[excited] It's a penguin!",
+            "congratulations": "[excited] Amazing! You did it!"
+          },
+          "congratulations": "Amazing! You did it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Easy Winter Mystery | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Pinguim",
+          "question": "Você consegue adivinhar este mistério de inverno?",
+          "clues": [
+            "Eu adoro lugares gelados.",
+            "Sou uma ave, mas não consigo voar.",
+            "Minhas penas são pretas e brancas."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Eu adoro lugares gelados.",
+              "[playful] Sou uma ave, mas não consigo voar.",
+              "[enthusiastic] [suspenseful] Minhas penas são pretas e brancas."
+            ],
+            "reveal": "[excited] É um pinguim!",
+            "congratulations": "[excited] Incrível! Você conseguiu!"
+          },
+          "congratulations": "Incrível! Você conseguiu!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Mistério de Inverno Fácil | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "winter-polar-bear",
+      "name": "Winter Mystery — Polar Bear",
+      "imagePath": "winter/2.png",
+      "outputDirectory": "winter/polar-bear",
+      "difficulty": "easy",
+      "video": { "durationSeconds": 30, "showDifficultyBadge": false },
+      "imageProcessing": {
+        "maxColors": 12,
+        "grid": { "columns": 48, "rows": 84 }
+      },
+      "animation": {
+        "revealMode": "mystery-reveal",
+        "paintingOrder": "engagement-reveal",
+        "revealBias": "features-late",
+        "randomSeed": 202
+      },
+      "quiz": { "clueMilestonesPercent": [25, 50, 75] },
+      "recognition": {
+        "subject": "Polar Bear",
+        "regions": [
+          { "name": "sky and clouds", "importance": 6, "x": 0.00, "y": 0.00, "w": 1.00, "h": 0.16 },
+          { "name": "arctic mountains", "importance": 8, "x": 0.00, "y": 0.10, "w": 1.00, "h": 0.26 },
+          { "name": "arctic water", "importance": 10, "x": 0.62, "y": 0.28, "w": 0.38, "h": 0.50 },
+          { "name": "ice floes", "importance": 12, "x": 0.00, "y": 0.74, "w": 1.00, "h": 0.26 },
+          { "name": "adult polar bear body", "importance": 92, "x": 0.00, "y": 0.28, "w": 0.70, "h": 0.50 },
+          { "name": "adult polar bear head", "importance": 100, "x": 0.16, "y": 0.18, "w": 0.58, "h": 0.32 },
+          { "name": "adult polar bear ears", "importance": 98, "x": 0.18, "y": 0.18, "w": 0.54, "h": 0.16 },
+          { "name": "polar bear cub", "importance": 96, "x": 0.48, "y": 0.44, "w": 0.50, "h": 0.34 },
+          { "name": "cub face", "importance": 100, "x": 0.52, "y": 0.44, "w": 0.42, "h": 0.22 },
+          { "name": "paws on the ice", "importance": 72, "x": 0.00, "y": 0.62, "w": 0.96, "h": 0.16 }
+        ]
+      },
+      "audio": { "narration": { "projectKey": "winter-polar-bear" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Polar Bear",
+          "question": "Can you guess this winter mystery?",
+          "clues": [
+            "I live in a very cold place.",
+            "I have thick white fur.",
+            "I am a large bear that lives in the Arctic."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] I live in a very cold place.",
+              "[playful] I have thick white fur.",
+              "[enthusiastic] [suspenseful] I am a large bear that lives in the Arctic."
+            ],
+            "reveal": "[excited] It's a polar bear!",
+            "congratulations": "[excited] Amazing! You did it!"
+          },
+          "congratulations": "Amazing! You did it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Easy Winter Mystery | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Urso Polar",
+          "question": "Você consegue adivinhar este mistério de inverno?",
+          "clues": [
+            "Eu moro em um lugar muito gelado.",
+            "Tenho uma pelagem branca e grossa.",
+            "Sou um grande urso que vive no Ártico."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Eu moro em um lugar muito gelado.",
+              "[playful] Tenho uma pelagem branca e grossa.",
+              "[enthusiastic] [suspenseful] Sou um grande urso que vive no Ártico."
+            ],
+            "reveal": "[excited] É um urso polar!",
+            "congratulations": "[excited] Incrível! Você conseguiu!"
+          },
+          "congratulations": "Incrível! Você conseguiu!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Mistério de Inverno Fácil | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "winter-ice-skating",
+      "name": "Winter Mystery — Ice Skating",
+      "imagePath": "winter/3.png",
+      "outputDirectory": "winter/ice-skating",
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35, "showDifficultyBadge": false },
+      "imageProcessing": {
+        "maxColors": 16,
+        "grid": { "columns": 72, "rows": 124 }
+      },
+      "animation": {
+        "revealMode": "mystery-reveal",
+        "paintingOrder": "engagement-reveal",
+        "revealBias": "features-late",
+        "randomSeed": 203
+      },
+      "quiz": { "clueMilestonesPercent": [25, 50, 75] },
+      "recognition": {
+        "subject": "Ice Skating",
+        "regions": [
+          { "name": "sky and clouds", "importance": 6, "x": 0.00, "y": 0.00, "w": 1.00, "h": 0.16 },
+          { "name": "snowy mountains", "importance": 8, "x": 0.20, "y": 0.08, "w": 0.80, "h": 0.22 },
+          { "name": "pine trees", "importance": 12, "x": 0.00, "y": 0.04, "w": 1.00, "h": 0.32 },
+          { "name": "wooden fence", "importance": 12, "x": 0.00, "y": 0.24, "w": 1.00, "h": 0.08 },
+          { "name": "frozen pond", "importance": 10, "x": 0.00, "y": 0.30, "w": 1.00, "h": 0.60 },
+          { "name": "foreground snow", "importance": 8, "x": 0.00, "y": 0.90, "w": 1.00, "h": 0.10 },
+          { "name": "left skating child", "importance": 74, "x": 0.00, "y": 0.20, "w": 0.38, "h": 0.36 },
+          { "name": "right skating child", "importance": 74, "x": 0.66, "y": 0.20, "w": 0.34, "h": 0.34 },
+          { "name": "center skating girl", "importance": 82, "x": 0.04, "y": 0.30, "w": 0.82, "h": 0.42 },
+          { "name": "girl face", "importance": 90, "x": 0.42, "y": 0.32, "w": 0.32, "h": 0.20 },
+          { "name": "left ice skate and blade", "importance": 100, "x": 0.00, "y": 0.42, "w": 0.20, "h": 0.16 },
+          { "name": "right ice skate and blade", "importance": 100, "x": 0.84, "y": 0.42, "w": 0.16, "h": 0.16 },
+          { "name": "girl ice skates and blades", "importance": 100, "x": 0.02, "y": 0.64, "w": 0.52, "h": 0.28 }
+        ]
+      },
+      "audio": { "narration": { "projectKey": "winter-ice-skating" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Ice Skating",
+          "question": "Can you guess this winter mystery?",
+          "clues": [
+            "Balance is very important here.",
+            "The surface beneath my feet is frozen.",
+            "Special blades help me glide and spin."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Balance is very important here.",
+              "[playful] The surface beneath my feet is frozen.",
+              "[enthusiastic] [suspenseful] Special blades help me glide and spin."
+            ],
+            "reveal": "[excited] It's ice skating!",
+            "congratulations": "[excited] Amazing! You did it!"
+          },
+          "congratulations": "Amazing! You did it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Hard Winter Mystery | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Patinação no Gelo",
+          "question": "Você consegue adivinhar este mistério de inverno?",
+          "clues": [
+            "Ter equilíbrio é muito importante.",
+            "A superfície sob meus pés está congelada.",
+            "Lâminas especiais me ajudam a deslizar e girar."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Ter equilíbrio é muito importante.",
+              "[playful] A superfície sob meus pés está congelada.",
+              "[enthusiastic] [suspenseful] Lâminas especiais me ajudam a deslizar e girar."
+            ],
+            "reveal": "[excited] É patinação no gelo!",
+            "congratulations": "[excited] Incrível! Você conseguiu!"
+          },
+          "congratulations": "Incrível! Você conseguiu!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Mistério de Inverno Difícil | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "winter-snow-sledding",
+      "name": "Winter Mystery — Snow Sledding",
+      "imagePath": "winter/4.png",
+      "outputDirectory": "winter/snow-sledding",
+      "difficulty": "medium",
+      "video": { "durationSeconds": 32, "showDifficultyBadge": false },
+      "imageProcessing": {
+        "maxColors": 14,
+        "grid": { "columns": 60, "rows": 104 }
+      },
+      "animation": {
+        "revealMode": "mystery-reveal",
+        "paintingOrder": "engagement-reveal",
+        "revealBias": "features-late",
+        "randomSeed": 204
+      },
+      "quiz": { "clueMilestonesPercent": [25, 50, 75] },
+      "recognition": {
+        "subject": "Snow Sledding",
+        "regions": [
+          { "name": "sky and clouds", "importance": 6, "x": 0.00, "y": 0.00, "w": 1.00, "h": 0.16 },
+          { "name": "left pine trees", "importance": 10, "x": 0.00, "y": 0.00, "w": 0.42, "h": 0.32 },
+          { "name": "snowy mountain", "importance": 8, "x": 0.38, "y": 0.08, "w": 0.62, "h": 0.28 },
+          { "name": "right pine trees", "importance": 10, "x": 0.68, "y": 0.22, "w": 0.32, "h": 0.28 },
+          { "name": "snowy hill", "importance": 10, "x": 0.00, "y": 0.32, "w": 1.00, "h": 0.68 },
+          { "name": "girl on the sled", "importance": 74, "x": 0.00, "y": 0.18, "w": 0.52, "h": 0.48 },
+          { "name": "girl face", "importance": 88, "x": 0.16, "y": 0.26, "w": 0.32, "h": 0.18 },
+          { "name": "boy on the sled", "importance": 80, "x": 0.42, "y": 0.24, "w": 0.48, "h": 0.52 },
+          { "name": "boy face", "importance": 90, "x": 0.52, "y": 0.30, "w": 0.32, "h": 0.20 },
+          { "name": "red sled and runners", "importance": 100, "x": 0.04, "y": 0.50, "w": 0.94, "h": 0.40 }
+        ]
+      },
+      "audio": { "narration": { "projectKey": "winter-snow-sledding" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Snow Sledding",
+          "question": "Can you guess this winter mystery?",
+          "clues": [
+            "A snowy hill makes this adventure possible.",
+            "Gravity helps me move faster.",
+            "I sit down and slide through the snow."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] A snowy hill makes this adventure possible.",
+              "[playful] Gravity helps me move faster.",
+              "[enthusiastic] [suspenseful] I sit down and slide through the snow."
+            ],
+            "reveal": "[excited] It's snow sledding!",
+            "congratulations": "[excited] Amazing! You did it!"
+          },
+          "congratulations": "Amazing! You did it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Medium Winter Mystery | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Trenó na Neve",
+          "question": "Você consegue adivinhar este mistério de inverno?",
+          "clues": [
+            "Uma montanha de neve torna essa aventura possível.",
+            "A gravidade me ajuda a ganhar velocidade.",
+            "Eu me sento e deslizo pela neve."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Uma montanha de neve torna essa aventura possível.",
+              "[playful] A gravidade me ajuda a ganhar velocidade.",
+              "[enthusiastic] [suspenseful] Eu me sento e deslizo pela neve."
+            ],
+            "reveal": "[excited] É trenó na neve!",
+            "congratulations": "[excited] Incrível! Você conseguiu!"
+          },
+          "congratulations": "Incrível! Você conseguiu!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Mistério de Inverno Médio | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "winter-igloo",
+      "name": "Winter Mystery — Igloo",
+      "imagePath": "winter/5.png",
+      "outputDirectory": "winter/igloo",
+      "difficulty": "medium",
+      "video": { "durationSeconds": 32, "showDifficultyBadge": false },
+      "imageProcessing": {
+        "maxColors": 14,
+        "grid": { "columns": 60, "rows": 104 }
+      },
+      "animation": {
+        "revealMode": "mystery-reveal",
+        "paintingOrder": "engagement-reveal",
+        "revealBias": "features-late",
+        "randomSeed": 205
+      },
+      "quiz": { "clueMilestonesPercent": [25, 50, 75] },
+      "recognition": {
+        "subject": "Igloo",
+        "regions": [
+          { "name": "sky and clouds", "importance": 6, "x": 0.00, "y": 0.00, "w": 1.00, "h": 0.16 },
+          { "name": "left pine tree", "importance": 10, "x": 0.00, "y": 0.10, "w": 0.32, "h": 0.40 },
+          { "name": "arctic mountains", "importance": 8, "x": 0.20, "y": 0.08, "w": 0.80, "h": 0.26 },
+          { "name": "right pine trees", "importance": 10, "x": 0.70, "y": 0.20, "w": 0.30, "h": 0.30 },
+          { "name": "snowy foreground", "importance": 8, "x": 0.00, "y": 0.68, "w": 1.00, "h": 0.32 },
+          { "name": "husky companion", "importance": 42, "x": 0.00, "y": 0.54, "w": 0.40, "h": 0.34 },
+          { "name": "snowman companion", "importance": 44, "x": 0.64, "y": 0.54, "w": 0.36, "h": 0.38 },
+          { "name": "rounded igloo structure", "importance": 92, "x": 0.02, "y": 0.28, "w": 0.98, "h": 0.44 },
+          { "name": "igloo snow blocks", "importance": 96, "x": 0.04, "y": 0.32, "w": 0.94, "h": 0.36 },
+          { "name": "igloo entrance", "importance": 100, "x": 0.36, "y": 0.46, "w": 0.42, "h": 0.26 }
+        ]
+      },
+      "audio": { "narration": { "projectKey": "winter-igloo" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Igloo",
+          "question": "Can you guess this winter mystery?",
+          "clues": [
+            "I am a shelter in a very cold place.",
+            "My walls are made from blocks of snow.",
+            "I have a rounded roof and a small entrance."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] I am a shelter in a very cold place.",
+              "[playful] My walls are made from blocks of snow.",
+              "[enthusiastic] [suspenseful] I have a rounded roof and a small entrance."
+            ],
+            "reveal": "[excited] It's an igloo!",
+            "congratulations": "[excited] Amazing! You did it!"
+          },
+          "congratulations": "Amazing! You did it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Medium Winter Mystery | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Iglu",
+          "question": "Você consegue adivinhar este mistério de inverno?",
+          "clues": [
+            "Sou um abrigo em um lugar muito gelado.",
+            "Minhas paredes são feitas de blocos de neve.",
+            "Tenho um teto arredondado e uma pequena entrada."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Sou um abrigo em um lugar muito gelado.",
+              "[playful] Minhas paredes são feitas de blocos de neve.",
+              "[enthusiastic] [suspenseful] Tenho um teto arredondado e uma pequena entrada."
+            ],
+            "reveal": "[excited] É um iglu!",
+            "congratulations": "[excited] Incrível! Você conseguiu!"
+          },
+          "congratulations": "Incrível! Você conseguiu!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Mistério de Inverno Médio | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "winter-skiing",
+      "name": "Winter Mystery — Skiing",
+      "imagePath": "winter/6.png",
+      "outputDirectory": "winter/skiing",
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35, "showDifficultyBadge": false },
+      "imageProcessing": {
+        "maxColors": 16,
+        "grid": { "columns": 72, "rows": 124 }
+      },
+      "animation": {
+        "revealMode": "mystery-reveal",
+        "paintingOrder": "engagement-reveal",
+        "revealBias": "features-late",
+        "randomSeed": 206
+      },
+      "quiz": { "clueMilestonesPercent": [25, 50, 75] },
+      "recognition": {
+        "subject": "Skiing",
+        "regions": [
+          { "name": "sky and clouds", "importance": 6, "x": 0.00, "y": 0.00, "w": 1.00, "h": 0.16 },
+          { "name": "left pine trees", "importance": 10, "x": 0.00, "y": 0.10, "w": 0.32, "h": 0.28 },
+          { "name": "snowy mountain", "importance": 8, "x": 0.22, "y": 0.08, "w": 0.78, "h": 0.28 },
+          { "name": "right pine trees", "importance": 10, "x": 0.76, "y": 0.20, "w": 0.24, "h": 0.32 },
+          { "name": "snowy slope", "importance": 10, "x": 0.00, "y": 0.36, "w": 1.00, "h": 0.64 },
+          { "name": "skier body", "importance": 80, "x": 0.08, "y": 0.18, "w": 0.82, "h": 0.58 },
+          { "name": "helmet and goggles", "importance": 90, "x": 0.30, "y": 0.18, "w": 0.52, "h": 0.18 },
+          { "name": "skier face", "importance": 94, "x": 0.38, "y": 0.30, "w": 0.38, "h": 0.20 },
+          { "name": "left ski pole", "importance": 98, "x": 0.00, "y": 0.48, "w": 0.28, "h": 0.28 },
+          { "name": "right ski pole", "importance": 98, "x": 0.78, "y": 0.54, "w": 0.22, "h": 0.30 },
+          { "name": "ski boots", "importance": 92, "x": 0.22, "y": 0.64, "w": 0.50, "h": 0.16 },
+          { "name": "skis", "importance": 100, "x": 0.04, "y": 0.72, "w": 0.96, "h": 0.22 }
+        ]
+      },
+      "audio": { "narration": { "projectKey": "winter-skiing" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Skiing",
+          "question": "Can you guess this winter mystery?",
+          "clues": [
+            "This adventure requires balance and coordination.",
+            "Snowy mountain slopes are perfect for it.",
+            "Two long boards help me glide downhill."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] This adventure requires balance and coordination.",
+              "[playful] Snowy mountain slopes are perfect for it.",
+              "[enthusiastic] [suspenseful] Two long boards help me glide downhill."
+            ],
+            "reveal": "[excited] It's skiing!",
+            "congratulations": "[excited] Amazing! You did it!"
+          },
+          "congratulations": "Amazing! You did it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Hard Winter Mystery | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Esqui na Neve",
+          "question": "Você consegue adivinhar este mistério de inverno?",
+          "clues": [
+            "Essa aventura exige equilíbrio e coordenação.",
+            "Montanhas cobertas de neve são perfeitas para ela.",
+            "Duas pranchas compridas me ajudam a deslizar montanha abaixo."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Essa aventura exige equilíbrio e coordenação.",
+              "[playful] Montanhas cobertas de neve são perfeitas para ela.",
+              "[enthusiastic] [suspenseful] Duas pranchas compridas me ajudam a deslizar montanha abaixo."
+            ],
+            "reveal": "[excited] É esqui na neve!",
+            "congratulations": "[excited] Incrível! Você conseguiu!"
+          },
+          "congratulations": "Incrível! Você conseguiu!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Mistério de Inverno Difícil | Pixel Reveal"
+        }
+      }
+    }
+  ]
+}

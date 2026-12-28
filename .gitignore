@@ -8,7 +8,13 @@
 # Data / renders
 **/data/
 backend/data/
+videos/
 *.wav
+# Keep the reusable production audio library
+!res/audio/music/*.wav
+!res/audio/narration/**/*.wav
+!res/audio/sfx/*.wav
+!res/audio/sfx/**/*.wav
 # Keep demo sample videos
 *.mp4
 !samples/**/*.mp4
@@ -31,3 +37,7 @@ npm-debug.log*
 **/test-results/
 **/playwright-report/
 **/tmp/
+
+# leftover nested path (safe to delete manually)
+pixel-reveal-studio/
+

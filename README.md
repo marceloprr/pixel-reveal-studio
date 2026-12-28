@@ -40,12 +40,21 @@ Open the Vite URL shown in the terminal (default `http://127.0.0.1:5174`).
 
 The dinosaur sample project is created automatically on first backend boot.
 
-### Generate the first videos
+### Official batch production (recommended)
 
-1. Open **Dinosaur Challenge** in the studio.
+```bat
+render_videos.cmd -jsonfile kids-favorites-levels_20261212.json
+```
+
+MP4s are written under `videos/` (created automatically). A matching playlist is written to
+`videos/kids-favorites-levels_20261212.m3u8`. This is the standard production and regression
+validation workflow; the studio UI remains available for interactive preview only.
+
+### Studio UI preview
+
+1. Open a project in the studio.
 2. Preview English and Brazilian Portuguese.
-3. Open **Export** → **Render all selected languages**.
-4. Download MP4s, thumbnails, and metadata when complete.
+3. Optional: **Export** → **Render all selected languages** for ad-hoc downloads.
 
 ## Docker Compose
 

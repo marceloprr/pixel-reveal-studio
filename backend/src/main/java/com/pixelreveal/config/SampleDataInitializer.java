@@ -21,6 +21,8 @@ import java.util.Map;
 @Component
 public class SampleDataInitializer implements ApplicationRunner {
     private static final Logger log = LoggerFactory.getLogger(SampleDataInitializer.class);
+    private static final String SAMPLE_ART_VERSION = "v6-crop-margin3";
+
     private final SampleArtGenerator artGenerator;
     private final StorageService storage;
     private final ProjectService projects;
@@ -41,50 +43,111 @@ public class SampleDataInitializer implements ApplicationRunner {
         Map<String, BufferedImage> arts = artGenerator.generateAll();
         for (var e : arts.entrySet()) {
             Path out = samples.resolve(e.getKey() + ".png");
-            if (!Files.exists(out)) {
-                ImageIO.write(e.getValue(), "PNG", out.toFile());
-            }
+            // Always refresh procedural samples so artwork upgrades ship with the app.
+            ImageIO.write(e.getValue(), "PNG", out.toFile());
         }
-        boolean hasDinosaur = projects.list().stream().anyMatch(p -> p.name.toLowerCase().contains("dinosaur"));
-        if (!hasDinosaur) {
+
+        Project dinosaur = projects.list().stream()
+                .filter(p -> p.name.toLowerCase().contains("dinosaur"))
+                .findFirst()
+                .orElse(null);
+        if (dinosaur == null) {
             CreateProjectRequest req = new CreateProjectRequest();
             req.name = "Dinosaur Challenge";
-            req.presetId = "multi-language-shorts";
+            req.presetId = "kids-shorts-25s";
             req.channelProfileId = "pixel-reveal-en";
             req.languages = java.util.List.of("en-US", "pt-BR");
-            Project project = projects.create(req);
-            project.languageChannelProfileIds.put("en-US", "pixel-reveal-en");
-            project.languageChannelProfileIds.put("pt-BR", "pixel-reveal-br");
-            project.audience = Audience.GENERAL;
-            Challenge challenge = project.challenges.getFirst();
-            challenge.name = "Guess the Dinosaur";
-            challenge.category = "Guess the Animal";
-            challenge.gridWidth = 24;
-            challenge.gridHeight = 24;
-            challenge.maxColors = 8;
-            challenge.animation.style = AnimationStyle.POP;
-            challenge.animation.sequence = PaintSequence.COLOR_BY_COLOR;
-            challenge.animation.cellsPerSecond = 12;
-            challenge.audio.soundType = SoundType.BUBBLE_POP;
-            challenge.audio.pitchVariation = 0.12;
+            dinosaur = projects.create(req);
+            dinosaur.languageChannelProfileIds.put("en-US", "pixel-reveal-en");
+            dinosaur.languageChannelProfileIds.put("pt-BR", "pixel-reveal-br");
+        }
+
+        dinosaur.audience = Audience.MADE_FOR_KIDS;
+        dinosaur.presetId = "kids-shorts-25s";
+        dinosaur.video.gridScale = 0.94;
+        dinosaur.video.backgroundColor = "#28C7FA";
+        dinosaur.video.uncoloredBackground = "#F8FAFC";
+        dinosaur.video.numberColor = "#475569";
+        dinosaur.video.gridBorderColor = "#94A3B8";
+        dinosaur.video.durationSeconds = 25;
+        dinosaur.video.width = 1080;
+        dinosaur.video.height = 1920;
+        dinosaur.video.fps = 30;
+        dinosaur.video.showPalette = true;
+        dinosaur.video.showProgressBar = true;
+        dinosaur.video.showNumbers = true;
+        dinosaur.video.showGrid = true;
+        ensureProjectLocalized(dinosaur, "en-US").intro = "Let's Play!";
+        ensureProjectLocalized(dinosaur, "pt-BR").intro = "Vamos Brincar!";
+        ensureProjectLocalized(dinosaur, "en-US").engagementMessage = "Did you get it right?";
+        ensureProjectLocalized(dinosaur, "pt-BR").engagementMessage = "Você acertou?";
+        ensureProjectLocalized(dinosaur, "en-US").title = "Can You Guess the Animal? Dinosaur Pixel Art Challenge";
+        ensureProjectLocalized(dinosaur, "pt-BR").title = "Você Consegue Adivinhar o Animal? Desafio Pixel Art de Dinossauro";
+        dinosaur.engagement.enabled = true;
+
+        Challenge challenge = dinosaur.challenges.getFirst();
+        challenge.name = "Guess the Dinosaur";
+        challenge.category = "Guess the Animal";
+        challenge.gridWidth = 48;
+        challenge.gridHeight = 48;
+        challenge.maxColors = 8;
+        challenge.animation.style = AnimationStyle.POP;
+        challenge.animation.sequence = PaintSequence.ENGAGEMENT_REVEAL;
+        challenge.animation.cellsPerSecond = 28;
+        challenge.animation.adaptSpeedToDuration = true;
+        challenge.animation.cellDurationMs = 140;
+        challenge.animation.randomWithinColorGroup = true;
+        challenge.audio.soundType = SoundType.BUBBLE_POP;
+        challenge.audio.pitchVariation = 0.14;
+        challenge.audio.volumeVariation = 0.06;
+        challenge.audio.backgroundMusicAssetId = "procedural-kids";
+        challenge.audio.backgroundMusicVolume = 0.14;
+        challenge.audio.volume = 0.42;
+        challenge.audio.narrationEnabled = true;
+        challenge.audio.throttleMs = 85;
+        challenge.quiz.enabled = true;
+        challenge.quiz.paintDuringMessage = false;
+        challenge.quiz.pauseDurationMs = 1100;
+        challenge.quiz.countdownSeconds = 2;
+        challenge.quiz.milestonePercents = java.util.List.of(25, 50, 75);
+        LocalizedChallengeContent en = ensureChallengeLocalized(challenge, "en-US");
+        en.question = "What animal is hiding?";
+        en.answer = "It's a dinosaur!";
+        en.congratulations = "Great Job!";
+        en.countdownMessage = "Last chance!";
+        en.clueTexts = java.util.List.of("Any guesses?", "Look closely!", "Almost there!");
+        LocalizedChallengeContent pt = ensureChallengeLocalized(challenge, "pt-BR");
+        pt.question = "Que animal está escondido?";
+        pt.answer = "É um dinossauro!";
+        pt.congratulations = "Parabéns!";
+        pt.countdownMessage = "Última chance!";
+        pt.clueTexts = java.util.List.of("Algum palpite?", "Olhe com atenção!", "Está quase pronto!");
+
+        String artMarker = "sample-dinosaur-" + SAMPLE_ART_VERSION;
+        boolean needsRefresh = !artMarker.equals(challenge.imageAssetId)
+                || challenge.grid == null
+                || challenge.palette == null
+                || challenge.grid.cells.stream().noneMatch(c -> !c.paintable);
+        if (needsRefresh) {
             BufferedImage dino = arts.get("dinosaur");
-            Path asset = storage.projectAssets(project.id).resolve("sample-dinosaur.png");
+            Path asset = storage.projectAssets(dinosaur.id).resolve("sample-dinosaur.png");
+            Files.createDirectories(asset.getParent());
             ImageIO.write(dino, "PNG", asset.toFile());
-            var result = images.generatePixelArt(dino, 24, 24, 8, new Color(15, 23, 42));
-            challenge.imageAssetId = "sample-dinosaur";
+            var result = images.generatePixelArt(dino, 48, 48, 8, new Color(255, 251, 235));
+            challenge.imageAssetId = artMarker;
             challenge.grid = result.grid();
             challenge.palette = result.palette();
-            // Prefer painting large body colors first, detail later
-            challenge.palette.colors.sort((a, b) -> Integer.compare(b.cellCount, a.cellCount));
-            for (int i = 0; i < challenge.palette.colors.size(); i++) {
-                challenge.palette.colors.get(i).priority = i;
-            }
-            project.localized.get("en-US").title = "Can You Guess the Animal? Dinosaur Pixel Art Challenge";
-            project.localized.get("en-US").engagementMessage = "Like if you got it right!";
-            project.localized.get("pt-BR").title = "Você Consegue Adivinhar o Animal? Desafio Pixel Art de Dinossauro";
-            project.localized.get("pt-BR").engagementMessage = "Curta se você acertou!";
-            projects.save(project);
-            log.info("Seeded dinosaur sample project {}", project.id);
+            log.info("Refreshed dinosaur sample project {} with kids-quality artwork ({})", dinosaur.id, SAMPLE_ART_VERSION);
         }
+
+        projects.save(dinosaur);
+    }
+
+    private LocalizedContent ensureProjectLocalized(Project project, String language) {
+        return project.localized.computeIfAbsent(language, lang -> new LocalizedContent());
+    }
+
+    private LocalizedChallengeContent ensureChallengeLocalized(Challenge challenge, String language) {
+        return challenge.localized.computeIfAbsent(language, lang -> new LocalizedChallengeContent());
     }
 }

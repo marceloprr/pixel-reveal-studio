@@ -1,0 +1,657 @@
+{
+  "locale" : "pt-BR",
+  "master" : "pixel-reveal-pt-BR.mp3",
+  "masterSha256" : "25528497432409518ce2d7755be9fa0792a2ac750d31817fdf4c9a3aca63ddd9",
+  "verification" : "Phrase order follows the recording script; every text was confirmed against a whisper transcript of the cut clip (recognition slips such as \"Jino Sauru\" corrected). dinosaur/clue-02 and lion/clue-02 are heard as \"Olha\" while the screen shows \"Olhe\", so they stay silent until someone listens and confirms; change the text here once verified. Edit startSec/endSec to correct a boundary, or add an entry with \"source\": \"supplementary\" for a separately recorded clip.",
+  "phrases" : [ {
+    "file" : "common/question.wav",
+    "text" : "Você consegue adivinhar este mistério de inverno?",
+    "startSec" : 0.0,
+    "endSec" : 2.11,
+    "source" : "elevenlabs"
+  }, {
+    "file" : "common/start-painting.wav",
+    "text" : "Vamos começar a colorir!",
+    "startSec" : 3.227,
+    "endSec" : 4.915,
+    "source" : "master"
+  }, {
+    "file" : "common/color-progress.wav",
+    "text" : "Olha só quantas cores!",
+    "startSec" : 5.765,
+    "endSec" : 8.272,
+    "source" : "master"
+  }, {
+    "file" : "common/keep-guessing.wav",
+    "text" : "Continue tentando!",
+    "startSec" : 8.686,
+    "endSec" : 10.216,
+    "source" : "master"
+  }, {
+    "file" : "common/clue-announcement.wav",
+    "text" : "Aqui vai uma dica.",
+    "startSec" : 10.872,
+    "endSec" : 12.369,
+    "source" : "master"
+  }, {
+    "file" : "common/almost-there.wav",
+    "text" : "Estamos quase lá!",
+    "startSec" : 13.068,
+    "endSec" : 14.889,
+    "source" : "master"
+  }, {
+    "file" : "common/suspense.wav",
+    "text" : "O que será?",
+    "startSec" : 15.471,
+    "endSec" : 16.636,
+    "source" : "master"
+  }, {
+    "file" : "common/countdown.wav",
+    "text" : "3, 2, 1!",
+    "startSec" : 17.434,
+    "endSec" : 20.009,
+    "source" : "master"
+  }, {
+    "file" : "common/surprise.wav",
+    "text" : "Surpresa!",
+    "startSec" : 20.503,
+    "endSec" : 21.951,
+    "source" : "master"
+  }, {
+    "file" : "common/amazing.wav",
+    "text" : "Incrível! Você conseguiu!",
+    "startSec" : 22.416,
+    "endSec" : 25.013,
+    "source" : "master"
+  }, {
+    "file" : "common/congratulations.wav",
+    "text" : "Incrível! Você conseguiu!",
+    "startSec" : 25.368,
+    "endSec" : 26.78,
+    "source" : "elevenlabs"
+  }, {
+    "file" : "common/outro.wav",
+    "text" : "Você acertou?",
+    "startSec" : 27.17,
+    "endSec" : 28.252,
+    "source" : "master"
+  }, {
+    "file" : "common/next-challenge.wav",
+    "text" : "Pronto para o outro desafio?",
+    "startSec" : 29.057,
+    "endSec" : 30.9,
+    "source" : "master"
+  }, {
+    "file" : "dinosaur/clue-01.wav",
+    "text" : "Esse animal viveu há MUITO tempo!",
+    "startSec" : 31.605,
+    "endSec" : 33.956,
+    "source" : "elevenlabs"
+  }, {
+    "file" : "dinosaur/clue-02.wav",
+    "text" : "Alguns eram maiores que um ônibus!",
+    "startSec" : 34.495,
+    "endSec" : 36.36,
+    "source" : "elevenlabs"
+  }, {
+    "file" : "dinosaur/answer.wav",
+    "text" : "Dinossauro!",
+    "startSec" : 36.869,
+    "endSec" : 38.339,
+    "source" : "master"
+  }, {
+    "file" : "elephant/clue-01.wav",
+    "text" : "Tem orelhas bem grandes!",
+    "startSec" : 38.805,
+    "endSec" : 40.896,
+    "source" : "master"
+  }, {
+    "file" : "elephant/clue-02.wav",
+    "text" : "Tem uma tromba comprida!",
+    "startSec" : 41.371,
+    "endSec" : 43.532,
+    "source" : "master"
+  }, {
+    "file" : "elephant/answer.wav",
+    "text" : "Elefante!",
+    "startSec" : 43.862,
+    "endSec" : 45.277,
+    "source" : "master"
+  }, {
+    "file" : "turtle/clue-01.wav",
+    "text" : "Esse animal pode viver por MUITOS anos!",
+    "startSec" : 45.753,
+    "endSec" : 47.926,
+    "source" : "elevenlabs"
+  }, {
+    "file" : "turtle/clue-02.wav",
+    "text" : "Ele não precisa sair correndo para se proteger!",
+    "startSec" : 48.309,
+    "endSec" : 49.993,
+    "source" : "elevenlabs"
+  }, {
+    "file" : "turtle/answer.wav",
+    "text" : "Tartaruga!",
+    "startSec" : 50.327,
+    "endSec" : 51.605,
+    "source" : "master"
+  }, {
+    "file" : "lion/clue-01.wav",
+    "text" : "Esse animal vive em grupos na natureza!",
+    "startSec" : 51.978,
+    "endSec" : 54.226,
+    "source" : "elevenlabs"
+  }, {
+    "file" : "lion/clue-02.wav",
+    "text" : "Seu som pode ser ouvido de muito longe!",
+    "startSec" : 54.529,
+    "endSec" : 55.831,
+    "source" : "elevenlabs"
+  }, {
+    "file" : "lion/answer.wav",
+    "text" : "Leão!",
+    "startSec" : 56.203,
+    "endSec" : 57.156,
+    "source" : "master"
+  }, {
+    "file" : "common/like-if-right.wav",
+    "text" : "Deixe seu like se você acertou!",
+    "source" : "master"
+  }, {
+    "file" : "common/subscribe.wav",
+    "text" : "Não esqueça de se inscrever!",
+    "source" : "supplementary"
+  }, {
+    "file" : "common/difficulty-easy.wav",
+    "text" : "FÁCIL",
+    "source" : "supplementary"
+  }, {
+    "file" : "common/difficulty-medium.wav",
+    "text" : "MÉDIO",
+    "source" : "supplementary"
+  }, {
+    "file" : "common/difficulty-hard.wav",
+    "text" : "DIFÍCIL",
+    "source" : "supplementary"
+  }, {
+    "file" : "common/final-guess.wav",
+    "text" : "Qual é o seu palpite final?",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "common/lets-reveal.wav",
+    "text" : "Vamos revelar!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "common/countdown-3.wav",
+    "text" : "Três!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "common/countdown-2.wav",
+    "text" : "Dois!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "common/countdown-1.wav",
+    "text" : "UM!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "dinosaur/reveal.wav",
+    "text" : "É um DINOSSAURO!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "lion/reveal.wav",
+    "text" : "É um LEÃO!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "turtle/reveal.wav",
+    "text" : "É uma TARTARUGA!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santa/clue-01.wav",
+    "text" : "Ele entrega presentes numa noite especial!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santa/clue-02.wav",
+    "text" : "Tem uma barba branca bem grandona e um terno vermelho!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santa/reveal.wav",
+    "text" : "É o Papai Noel!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-tree/clue-01.wav",
+    "text" : "Fica bem altinha e usa enfeites brilhantes!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-tree/clue-02.wav",
+    "text" : "Tem uma estrelinha brilhando bem no topo!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-tree/reveal.wav",
+    "text" : "É uma árvore de Natal!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "reindeer/clue-01.wav",
+    "text" : "Tem chifres e adora a neve!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "reindeer/clue-02.wav",
+    "text" : "O nariz vermelhinho brilha pra iluminar o caminho!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "reindeer/reveal.wav",
+    "text" : "É uma rena!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "snowman/clue-01.wav",
+    "text" : "É feito de bolinhas de neve fofinhas!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "snowman/clue-02.wav",
+    "text" : "Usa um chapéu alto e uma cenoura no nariz!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "snowman/reveal.wav",
+    "text" : "É um boneco de neve!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "gingerbread/clue-01.wav",
+    "text" : "Cheira a bolacha quentinha saindo do forno!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "gingerbread/clue-02.wav",
+    "text" : "Tem botões de doce e glacê bem docinho!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "gingerbread/reveal.wav",
+    "text" : "É o homem de biscoito!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "presents/clue-01.wav",
+    "text" : "Ficam escondidos debaixo da árvore no Natal!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "presents/clue-02.wav",
+    "text" : "Vêm embrulhados com laços e fitas!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "presents/reveal.wav",
+    "text" : "São os presentes de Natal!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "elf/clue-01.wav",
+    "text" : "Esse ajudantezinho faz brinquedos o ano inteiro!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "elf/clue-02.wav",
+    "text" : "Orelhinhas pontudas e um chapéu com sininho!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "elf/reveal.wav",
+    "text" : "É um duende de Natal!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "candy-cane/clue-01.wav",
+    "text" : "É docinha e tem formato de gancho!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "candy-cane/clue-02.wav",
+    "text" : "Tem listrinhas vermelhas e brancas gostosas!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "candy-cane/reveal.wav",
+    "text" : "É uma bengala doce!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "sleigh/clue-01.wav",
+    "text" : "Ele voa pela noite com um saco bem cheio!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "sleigh/clue-02.wav",
+    "text" : "Desliza na neve com corredores dourados!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "sleigh/reveal.wav",
+    "text" : "É o trenó do Papai Noel!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-train/clue-01.wav",
+    "text" : "Ele anda nos trilhos com rodas e uma chaminé fumegante!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-train/clue-02.wav",
+    "text" : "Leva presentes coloridos pela noite nevada!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-train/reveal.wav",
+    "text" : "É um trem de Natal!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "snowman-night/clue-01.wav",
+    "text" : "Ele sorri debaixo da lua brilhante!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "snowman-night/clue-02.wav",
+    "text" : "Nariz de cenoura e cachecol com floco de neve!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "snowman-night/reveal.wav",
+    "text" : "É um boneco de neve!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santa-friends/clue-01.wav",
+    "text" : "Um amigo bem animado acena com presentes na neve!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santa-friends/clue-02.wav",
+    "text" : "Um amiguinho de nariz vermelho e um pinguim entram na festa!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santa-friends/reveal.wav",
+    "text" : "É o Papai Noel!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-village/clue-01.wav",
+    "text" : "Tem algo mágico brilhando nesta noite de neve!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-village/clue-02.wav",
+    "text" : "Janelinhas iluminadas acendem as casinhas!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-village/clue-03.wav",
+    "text" : "Veja a árvore enfeitada e a torre!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-village/reveal.wav",
+    "text" : "É uma vila de Natal!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santas-workshop/clue-01.wav",
+    "text" : "É um lugar animado e cheio de surpresas de Natal!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santas-workshop/clue-02.wav",
+    "text" : "Ajudantes fazem brinquedos e presentes!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santas-workshop/clue-03.wav",
+    "text" : "Presentes coloridos na bancada!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santas-workshop/reveal.wav",
+    "text" : "É a oficina do Papai Noel!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-stocking/clue-01.wav",
+    "text" : "Eu escondo pequenas surpresas.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-stocking/clue-02.wav",
+    "text" : "Eu fico pendurada perto da lareira.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-stocking/clue-03.wav",
+    "text" : "O Papai Noel me enche de doces na noite de Natal.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-stocking/reveal.wav",
+    "text" : "É uma meia de Natal!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-family-dinner/clue-01.wav",
+    "text" : "Todos se reúnem para este momento especial.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-family-dinner/clue-02.wav",
+    "text" : "A mesa está cheia de comidas deliciosas.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-family-dinner/clue-03.wav",
+    "text" : "As famílias compartilham esta refeição no Natal.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-family-dinner/reveal.wav",
+    "text" : "É a ceia de Natal!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-chimney/clue-01.wav",
+    "text" : "Você pode me encontrar bem no alto.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-chimney/clue-02.wav",
+    "text" : "Eu ajudo a fumaça a sair da casa.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-chimney/clue-03.wav",
+    "text" : "O Papai Noel me usa para entrar na noite de Natal.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-chimney/reveal.wav",
+    "text" : "É uma chaminé de Natal!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-kids-opening-presents/clue-01.wav",
+    "text" : "Todos estavam esperando por este momento.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-kids-opening-presents/clue-02.wav",
+    "text" : "Há papéis coloridos e laços por toda parte.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-kids-opening-presents/clue-03.wav",
+    "text" : "As crianças descobrem suas surpresas de Natal.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-kids-opening-presents/reveal.wav",
+    "text" : "São crianças abrindo presentes de Natal!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-santas-delivery/clue-01.wav",
+    "text" : "Algo mágico acontece enquanto todos dormem.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-santas-delivery/clue-02.wav",
+    "text" : "Um ajudante trabalha perto da árvore de Natal.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-santas-delivery/clue-03.wav",
+    "text" : "Surpresas chegam antes da manhã de Natal.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-santas-delivery/reveal.wav",
+    "text" : "É a entrega de presentes do Papai Noel!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-penguin/clue-01.wav",
+    "text" : "Eu adoro lugares gelados.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-penguin/clue-02.wav",
+    "text" : "Sou uma ave, mas não consigo voar.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-penguin/clue-03.wav",
+    "text" : "Minhas penas são pretas e brancas.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-penguin/reveal.wav",
+    "text" : "É um pinguim!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-polar-bear/clue-01.wav",
+    "text" : "Eu moro em um lugar muito gelado.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-polar-bear/clue-02.wav",
+    "text" : "Tenho uma pelagem branca e grossa.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-polar-bear/clue-03.wav",
+    "text" : "Sou um grande urso que vive no Ártico.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-polar-bear/reveal.wav",
+    "text" : "É um urso polar!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-ice-skating/clue-01.wav",
+    "text" : "Ter equilíbrio é muito importante.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-ice-skating/clue-02.wav",
+    "text" : "A superfície sob meus pés está congelada.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-ice-skating/clue-03.wav",
+    "text" : "Lâminas especiais me ajudam a deslizar e girar.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-ice-skating/reveal.wav",
+    "text" : "É patinação no gelo!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-snow-sledding/clue-01.wav",
+    "text" : "Uma montanha de neve torna essa aventura possível.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-snow-sledding/clue-02.wav",
+    "text" : "A gravidade me ajuda a ganhar velocidade.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-snow-sledding/clue-03.wav",
+    "text" : "Eu me sento e deslizo pela neve.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-snow-sledding/reveal.wav",
+    "text" : "É trenó na neve!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-igloo/clue-01.wav",
+    "text" : "Sou um abrigo em um lugar muito gelado.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-igloo/clue-02.wav",
+    "text" : "Minhas paredes são feitas de blocos de neve.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-igloo/clue-03.wav",
+    "text" : "Tenho um teto arredondado e uma pequena entrada.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-igloo/reveal.wav",
+    "text" : "É um iglu!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-skiing/clue-01.wav",
+    "text" : "Essa aventura exige equilíbrio e coordenação.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-skiing/clue-02.wav",
+    "text" : "Montanhas cobertas de neve são perfeitas para ela.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-skiing/clue-03.wav",
+    "text" : "Duas pranchas compridas me ajudam a deslizar montanha abaixo.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-skiing/reveal.wav",
+    "text" : "É esqui na neve!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-dolphin/clue-01.wav",
+    "text" : "Eu adoro nadar no oceano.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-dolphin/clue-02.wav",
+    "text" : "Sou brincalhão e muito inteligente.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-dolphin/clue-03.wav",
+    "text" : "Salto sobre as ondas e respiro fora da água.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-dolphin/reveal.wav",
+    "text" : "É um golfinho!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-sea-turtle/clue-01.wav",
+    "text" : "Eu viajo pelos oceanos.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-sea-turtle/clue-02.wav",
+    "text" : "Carrego um casco que me protege.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-sea-turtle/clue-03.wav",
+    "text" : "Uso minhas nadadeiras para nadar.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-sea-turtle/reveal.wav",
+    "text" : "É uma tartaruga marinha!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-surfing/clue-01.wav",
+    "text" : "Essa aventura exige equilíbrio.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-surfing/clue-02.wav",
+    "text" : "O oceano me ajuda a seguir em frente.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-surfing/clue-03.wav",
+    "text" : "Deslizo sobre as ondas usando uma prancha.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-surfing/reveal.wav",
+    "text" : "É surfe!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-sandcastle/clue-01.wav",
+    "text" : "Você pode me construir na praia.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-sandcastle/clue-02.wav",
+    "text" : "Um balde e uma pá podem ajudar.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-sandcastle/clue-03.wav",
+    "text" : "Minhas torres são feitas de areia.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-sandcastle/reveal.wav",
+    "text" : "É um castelo de areia!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-ice-cream/clue-01.wav",
+    "text" : "Sou perfeito para um dia quente de verão.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-ice-cream/clue-02.wav",
+    "text" : "Tenho muitos sabores deliciosos.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-ice-cream/clue-03.wav",
+    "text" : "Derreto rapidinho no sol.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-ice-cream/reveal.wav",
+    "text" : "É um sorvete!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-water-park/clue-01.wav",
+    "text" : "Este lugar é cheio de diversão no verão.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-water-park/clue-02.wav",
+    "text" : "Aqui você encontra piscinas e boias coloridas.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-water-park/clue-03.wav",
+    "text" : "Tobogãs gigantes tornam essa aventura emocionante.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "summer-water-park/reveal.wav",
+    "text" : "É um parque aquático!",
+    "source" : "elevenlabs"
+  } ]
+}

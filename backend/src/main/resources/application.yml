@@ -16,6 +16,8 @@ spring:
 pixelreveal:
   storage:
     root: ${PIXEL_REVEAL_DATA:./data}
+  resources:
+    root: ${PIXEL_REVEAL_RESOURCES:../res}
   ffmpeg:
     path: ${FFMPEG_PATH:ffmpeg}
     ffprobe-path: ${FFPROBE_PATH:ffprobe}
@@ -30,6 +32,20 @@ pixelreveal:
     max-challenges: 20
     max-duration-seconds: 600
     max-image-dimension: 4096
+  elevenlabs:
+    base-url: ${ELEVENLABS_BASE_URL:https://api.elevenlabs.io}
+    api-key: ${ELEVENLABS_API_KEY:}
+    connect-timeout-seconds: 10
+    read-timeout-seconds: 45
+    max-retries: 3
+    max-requests-per-batch: 50
+    default-tts-model: ${ELEVENLABS_TTS_MODEL:eleven_v4}
+    default-sfx-model: ${ELEVENLABS_SFX_MODEL:eleven_text_to_sound_v2}
+    default-output-format: mp3_44100_128
+    default-voices:
+      # Jessica for both en-US and pt-BR
+      en-US: ${ELEVENLABS_VOICE_EN_US:cgSgspJ2msm6clMCkdW9}
+      pt-BR: ${ELEVENLABS_VOICE_PT_BR:cgSgspJ2msm6clMCkdW9}
 
 logging:
   level:

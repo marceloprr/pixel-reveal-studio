@@ -15,6 +15,9 @@
 - `GET /projects/{id}/export` — ZIP
 - `POST /projects/import` — ZIP
 
+- `GET /projects/{id}/challenges/{challengeId}/original` — original artwork cropped to the grid content box (PNG), used by the final-reveal preview
+- `GET /projects/{id}/soundtrack` — the local soundtrack WAV configured for the project (only files inside the trusted resource root)
+
 ## Profiles / presets / languages / audio / samples
 
 - `/profiles`, `/presets`, `/languages`, `/audio/sounds`, `/samples`

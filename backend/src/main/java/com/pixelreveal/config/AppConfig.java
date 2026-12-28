@@ -2,6 +2,7 @@ package com.pixelreveal.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.pixelreveal.elevenlabs.ElevenLabsProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,7 +14,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import java.util.concurrent.Executor;
 
 @Configuration
-@EnableConfigurationProperties(AppProperties.class)
+@EnableConfigurationProperties({AppProperties.class, ElevenLabsProperties.class})
 public class AppConfig {
 
     @Bean
@@ -42,10 +43,9 @@ public class AppConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/api/**")
-                        .allowedOrigins(
-                                "http://127.0.0.1:5173", "http://localhost:5173",
-                                "http://127.0.0.1:5174", "http://localhost:5174",
-                                "http://127.0.0.1:3847", "http://localhost:3847")
+                        .allowedOriginPatterns(
+                                "http://127.0.0.1:*",
+                                "http://localhost:*")
                         .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
                         .allowedHeaders("*")
                         .allowCredentials(true);

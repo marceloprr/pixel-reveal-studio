@@ -1,0 +1,647 @@
+{
+  "schemaVersion": 1,
+  "manifestType": "pixel-reveal-batch",
+  "name": "Summer Adventures Collection — 6 Mysteries",
+  "description": "Summer Adventures campaign for Pixel Reveal Brasil: one difficulty per illustration. English answers and clues are preserved for a later en-US render; this production run is pt-BR only.",
+  "baseDirectory": "..",
+  "outputRoot": "..",
+  "defaults": {
+    "theme": "summer",
+    "languages": ["pt-BR"],
+    "audience": "made-for-kids",
+    "category": "Summer Mystery",
+    "channelProfiles": {
+      "en-US": "Pixel Reveal",
+      "pt-BR": "Pixel Reveal Brasil"
+    },
+    "video": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "aspectRatio": "9:16",
+      "videoCodec": "h264",
+      "audioCodec": "aac",
+      "showDifficultyBadge": false
+    },
+    "imageProcessing": {
+      "maxColors": 14,
+      "grid": { "columns": 60, "rows": 104 },
+      "preserveAspectRatio": true,
+      "dithering": false
+    },
+    "animation": {
+      "style": "pop",
+      "paintingOrder": "engagement-reveal",
+      "revealMode": "mystery-reveal",
+      "revealBias": "features-late",
+      "unpaintedCellColor": "#FFFFFF",
+      "randomSeed": 42
+    },
+    "palette": {
+      "maxVisibleSwatches": 6
+    },
+    "quiz": {
+      "enabled": true,
+      "countdownSeconds": 2,
+      "clueMilestonesPercent": [25, 50, 75]
+    },
+    "finalReveal": {
+      "imageSource": "original",
+      "transition": "magical-reveal",
+      "transitionDurationSeconds": 1,
+      "displayDurationSeconds": 4,
+      "hidePalette": true,
+      "hideProgressBar": true,
+      "enlargeArtwork": true,
+      "sparkles": true,
+      "celebrationSound": true,
+      "askFinalGuess": false,
+      "likePromptEnabled": false,
+      "letsRevealEnabled": false,
+      "countdownAfterPaint": false,
+      "separateCountdownClips": false
+    },
+    "celebration": {
+      "confetti": true
+    },
+    "engagement": {
+      "enabled": true,
+      "allowCommentRequests": false,
+      "likePromptEnabled": true
+    },
+    "audio": {
+      "soundtrack": {
+        "enabled": true,
+        "filePath": "audio/music/pixel-reveal-theme-2.wav",
+        "volume": 0.2,
+        "loop": true,
+        "fadeInSeconds": 0.3,
+        "fadeOutSeconds": 0.5,
+        "source": "local"
+      },
+      "painting": {
+        "sound": "soft-drop",
+        "volume": 0.18,
+        "pitchVariation": false,
+        "pitchVariationPercent": 0,
+        "volumeVariationPercent": 0,
+        "avoidConsecutiveRepeats": false,
+        "throttleOverlappingEvents": true,
+        "throttleMs": 150
+      },
+      "quiz": {
+        "filePath": "audio/sfx/quiz-clue.mp3",
+        "volume": 0.5
+      },
+      "colorCompletion": {
+        "enabled": true
+      },
+      "countdown": {
+        "filePath": "audio/sfx/countdown.mp3",
+        "volume": 0.55
+      },
+      "celebration": {
+        "filePath": "audio/sfx/celebration.mp3",
+        "volume": 0.6
+      },
+      "finalReveal": {
+        "filePath": "audio/sfx/final-reveal.mp3",
+        "volume": 0.65
+      },
+      "confetti": {
+        "filePath": "audio/sfx/confetti.mp3",
+        "volume": 0.55
+      },
+      "narration": {
+        "enabled": true,
+        "source": "elevenlabs",
+        "libraryPath": "audio/narration"
+      },
+      "generation": {
+        "provider": "elevenlabs",
+        "enabled": true,
+        "mode": "auto-missing",
+        "generateMissingOnly": true,
+        "cacheLocalAssets": true,
+        "maxRequests": 80,
+        "narrationModel": "eleven_v4",
+        "sfxModel": "eleven_text_to_sound_v2",
+        "voices": {
+          "en-US": "cgSgspJ2msm6clMCkdW9",
+          "pt-BR": "cgSgspJ2msm6clMCkdW9"
+        },
+        "voiceSettings": {
+          "stability": 0.5,
+          "similarityBoost": 0.75,
+          "style": 0.4,
+          "useSpeakerBoost": true
+        }
+      },
+      "mixing": {
+        "narrationVolume": 1.0,
+        "musicVolume": 0.20,
+        "musicDuringNarration": 0.07,
+        "paintingVolume": 0.35,
+        "paintingDuringNarration": 0.15,
+        "quizVolume": 0.45,
+        "celebrationVolume": 0.55,
+        "duckAttackMs": 100,
+        "duckReleaseMs": 350
+      },
+      "preventClipping": true
+    },
+    "export": {
+      "filenamePattern": "{projectId}-{locale}",
+      "thumbnail": true,
+      "publishingMetadata": true,
+      "contactSheet": true,
+      "overwriteExisting": true
+    }
+  },
+  "projects": [
+    {
+      "id": "summer-dolphin",
+      "name": "Summer Mystery — Dolphin",
+      "imagePath": "summer/1.png",
+      "outputDirectory": "summer/dolphin",
+      "difficulty": "easy",
+      "video": { "durationSeconds": 30, "showDifficultyBadge": false },
+      "imageProcessing": {
+        "maxColors": 12,
+        "grid": { "columns": 48, "rows": 84 }
+      },
+      "animation": {
+        "revealMode": "mystery-reveal",
+        "paintingOrder": "engagement-reveal",
+        "revealBias": "features-late",
+        "randomSeed": 301
+      },
+      "quiz": { "clueMilestonesPercent": [25, 50, 75] },
+      "recognition": {
+        "subject": "Dolphin",
+        "regions": [
+          { "name": "sky and clouds", "importance": 6, "x": 0.00, "y": 0.00, "w": 1.00, "h": 0.22 },
+          { "name": "sun", "importance": 8, "x": 0.62, "y": 0.00, "w": 0.38, "h": 0.24 },
+          { "name": "left water splashes", "importance": 16, "x": 0.00, "y": 0.26, "w": 0.28, "h": 0.52 },
+          { "name": "ocean water", "importance": 10, "x": 0.00, "y": 0.50, "w": 1.00, "h": 0.34 },
+          { "name": "tropical beach and palms", "importance": 10, "x": 0.62, "y": 0.34, "w": 0.38, "h": 0.24 },
+          { "name": "small tropical fish", "importance": 42, "x": 0.00, "y": 0.74, "w": 1.00, "h": 0.16 },
+          { "name": "coral reef foreground", "importance": 12, "x": 0.00, "y": 0.86, "w": 1.00, "h": 0.14 },
+          { "name": "dolphin tail", "importance": 88, "x": 0.02, "y": 0.54, "w": 0.32, "h": 0.22 },
+          { "name": "dorsal fin", "importance": 96, "x": 0.08, "y": 0.16, "w": 0.36, "h": 0.22 },
+          { "name": "dolphin body", "importance": 92, "x": 0.10, "y": 0.18, "w": 0.72, "h": 0.58 },
+          { "name": "dolphin eye and face", "importance": 100, "x": 0.48, "y": 0.18, "w": 0.28, "h": 0.20 },
+          { "name": "snout and smile", "importance": 100, "x": 0.52, "y": 0.16, "w": 0.46, "h": 0.22 }
+        ]
+      },
+      "audio": { "narration": { "projectKey": "summer-dolphin" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Dolphin",
+          "question": "Can you guess this summer mystery?",
+          "clues": [
+            "I love swimming in the ocean.",
+            "I am playful and very intelligent.",
+            "I jump above the waves and breathe air."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] I love swimming in the ocean.",
+              "[playful] I am playful and very intelligent.",
+              "[enthusiastic] [suspenseful] I jump above the waves and breathe air."
+            ],
+            "reveal": "[excited] It's a dolphin!",
+            "congratulations": "[excited] Amazing! You did it!"
+          },
+          "congratulations": "Amazing! You did it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Easy Summer Mystery | Guess the Picture"
+        },
+        "pt-BR": {
+          "answer": "Golfinho",
+          "question": "Você consegue adivinhar este mistério de verão?",
+          "clues": [
+            "Eu adoro nadar no oceano.",
+            "Sou brincalhão e muito inteligente.",
+            "Salto sobre as ondas e respiro fora da água."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Eu adoro nadar no oceano.",
+              "[playful] Sou brincalhão e muito inteligente.",
+              "[enthusiastic] [suspenseful] Salto sobre as ondas e respiro fora da água."
+            ],
+            "reveal": "[excited] É um golfinho!",
+            "congratulations": "[excited] Incrível! Você conseguiu!"
+          },
+          "congratulations": "Incrível! Você conseguiu!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Aventura de Verão Fácil | Adivinhe a Imagem"
+        }
+      }
+    },
+    {
+      "id": "summer-sea-turtle",
+      "name": "Summer Mystery — Sea Turtle",
+      "imagePath": "summer/2.png",
+      "outputDirectory": "summer/sea-turtle",
+      "difficulty": "easy",
+      "video": { "durationSeconds": 30, "showDifficultyBadge": false },
+      "imageProcessing": {
+        "maxColors": 12,
+        "grid": { "columns": 48, "rows": 84 }
+      },
+      "animation": {
+        "revealMode": "mystery-reveal",
+        "paintingOrder": "engagement-reveal",
+        "revealBias": "features-late",
+        "randomSeed": 302
+      },
+      "quiz": { "clueMilestonesPercent": [25, 50, 75] },
+      "recognition": {
+        "subject": "Sea Turtle",
+        "regions": [
+          { "name": "sunlit water and rays", "importance": 6, "x": 0.00, "y": 0.00, "w": 1.00, "h": 0.28 },
+          { "name": "bubbles", "importance": 8, "x": 0.00, "y": 0.08, "w": 1.00, "h": 0.50 },
+          { "name": "clownfish", "importance": 38, "x": 0.00, "y": 0.12, "w": 0.32, "h": 0.14 },
+          { "name": "blue fish", "importance": 38, "x": 0.68, "y": 0.08, "w": 0.32, "h": 0.16 },
+          { "name": "yellow striped fish", "importance": 40, "x": 0.52, "y": 0.50, "w": 0.40, "h": 0.16 },
+          { "name": "coral reef and sand", "importance": 12, "x": 0.00, "y": 0.58, "w": 1.00, "h": 0.42 },
+          { "name": "turtle rear flipper", "importance": 86, "x": 0.00, "y": 0.42, "w": 0.22, "h": 0.16 },
+          { "name": "turtle shell", "importance": 96, "x": 0.02, "y": 0.26, "w": 0.54, "h": 0.24 },
+          { "name": "front flippers", "importance": 94, "x": 0.16, "y": 0.42, "w": 0.80, "h": 0.24 },
+          { "name": "turtle head and face", "importance": 100, "x": 0.48, "y": 0.18, "w": 0.50, "h": 0.28 }
+        ]
+      },
+      "audio": { "narration": { "projectKey": "summer-sea-turtle" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Sea Turtle",
+          "question": "Can you guess this summer mystery?",
+          "clues": [
+            "I travel through the ocean.",
+            "I carry a protective shell.",
+            "I use my flippers to swim."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] I travel through the ocean.",
+              "[playful] I carry a protective shell.",
+              "[enthusiastic] [suspenseful] I use my flippers to swim."
+            ],
+            "reveal": "[excited] It's a sea turtle!",
+            "congratulations": "[excited] Amazing! You did it!"
+          },
+          "congratulations": "Amazing! You did it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Easy Summer Mystery | Guess the Picture"
+        },
+        "pt-BR": {
+          "answer": "Tartaruga Marinha",
+          "question": "Você consegue adivinhar este mistério de verão?",
+          "clues": [
+            "Eu viajo pelos oceanos.",
+            "Carrego um casco que me protege.",
+            "Uso minhas nadadeiras para nadar."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Eu viajo pelos oceanos.",
+              "[playful] Carrego um casco que me protege.",
+              "[enthusiastic] [suspenseful] Uso minhas nadadeiras para nadar."
+            ],
+            "reveal": "[excited] É uma tartaruga marinha!",
+            "congratulations": "[excited] Incrível! Você conseguiu!"
+          },
+          "congratulations": "Incrível! Você conseguiu!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Aventura de Verão Fácil | Adivinhe a Imagem"
+        }
+      }
+    },
+    {
+      "id": "summer-surfing",
+      "name": "Summer Mystery — Surfing",
+      "imagePath": "summer/3.png",
+      "outputDirectory": "summer/surfing",
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35, "showDifficultyBadge": false },
+      "imageProcessing": {
+        "maxColors": 16,
+        "grid": { "columns": 72, "rows": 124 }
+      },
+      "animation": {
+        "revealMode": "mystery-reveal",
+        "paintingOrder": "engagement-reveal",
+        "revealBias": "features-late",
+        "randomSeed": 303
+      },
+      "quiz": { "clueMilestonesPercent": [25, 50, 75] },
+      "recognition": {
+        "subject": "Surfing",
+        "regions": [
+          { "name": "sky clouds and sun", "importance": 6, "x": 0.00, "y": 0.00, "w": 1.00, "h": 0.22 },
+          { "name": "palm trees and beach", "importance": 10, "x": 0.62, "y": 0.24, "w": 0.38, "h": 0.22 },
+          { "name": "curling wave", "importance": 16, "x": 0.00, "y": 0.08, "w": 0.70, "h": 0.48 },
+          { "name": "ocean water", "importance": 10, "x": 0.00, "y": 0.42, "w": 1.00, "h": 0.58 },
+          { "name": "foam and splashes", "importance": 18, "x": 0.00, "y": 0.52, "w": 1.00, "h": 0.48 },
+          { "name": "surfer body and arms", "importance": 86, "x": 0.08, "y": 0.28, "w": 0.84, "h": 0.48 },
+          { "name": "surfer face", "importance": 96, "x": 0.28, "y": 0.26, "w": 0.36, "h": 0.22 },
+          { "name": "surfboard", "importance": 100, "x": 0.04, "y": 0.62, "w": 0.92, "h": 0.28 }
+        ]
+      },
+      "audio": { "narration": { "projectKey": "summer-surfing" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Surfing",
+          "question": "Can you guess this summer mystery?",
+          "clues": [
+            "This adventure requires balance.",
+            "The ocean helps me move forward.",
+            "I ride the waves on a special board."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] This adventure requires balance.",
+              "[playful] The ocean helps me move forward.",
+              "[enthusiastic] [suspenseful] I ride the waves on a special board."
+            ],
+            "reveal": "[excited] It's surfing!",
+            "congratulations": "[excited] Amazing! You did it!"
+          },
+          "congratulations": "Amazing! You did it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Hard Summer Mystery | Guess the Picture"
+        },
+        "pt-BR": {
+          "answer": "Surfe",
+          "question": "Você consegue adivinhar este mistério de verão?",
+          "clues": [
+            "Essa aventura exige equilíbrio.",
+            "O oceano me ajuda a seguir em frente.",
+            "Deslizo sobre as ondas usando uma prancha."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Essa aventura exige equilíbrio.",
+              "[playful] O oceano me ajuda a seguir em frente.",
+              "[enthusiastic] [suspenseful] Deslizo sobre as ondas usando uma prancha."
+            ],
+            "reveal": "[excited] É surfe!",
+            "congratulations": "[excited] Incrível! Você conseguiu!"
+          },
+          "congratulations": "Incrível! Você conseguiu!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Aventura de Verão Difícil | Adivinhe a Imagem"
+        }
+      }
+    },
+    {
+      "id": "summer-sandcastle",
+      "name": "Summer Mystery — Sandcastle",
+      "imagePath": "summer/4.png",
+      "outputDirectory": "summer/sandcastle",
+      "difficulty": "medium",
+      "video": { "durationSeconds": 32, "showDifficultyBadge": false },
+      "imageProcessing": {
+        "maxColors": 14,
+        "grid": { "columns": 60, "rows": 104 }
+      },
+      "animation": {
+        "revealMode": "mystery-reveal",
+        "paintingOrder": "engagement-reveal",
+        "revealBias": "features-late",
+        "randomSeed": 304
+      },
+      "quiz": { "clueMilestonesPercent": [25, 50, 75] },
+      "recognition": {
+        "subject": "Sandcastle",
+        "regions": [
+          { "name": "sky and sun", "importance": 6, "x": 0.00, "y": 0.00, "w": 1.00, "h": 0.20 },
+          { "name": "palm trees and bushes", "importance": 10, "x": 0.58, "y": 0.04, "w": 0.42, "h": 0.28 },
+          { "name": "ocean band", "importance": 10, "x": 0.00, "y": 0.22, "w": 1.00, "h": 0.12 },
+          { "name": "beach sand", "importance": 8, "x": 0.00, "y": 0.32, "w": 1.00, "h": 0.68 },
+          { "name": "beach umbrella", "importance": 22, "x": 0.00, "y": 0.12, "w": 0.32, "h": 0.32 },
+          { "name": "boy building", "importance": 52, "x": 0.00, "y": 0.28, "w": 0.36, "h": 0.40 },
+          { "name": "girl building", "importance": 52, "x": 0.64, "y": 0.26, "w": 0.36, "h": 0.40 },
+          { "name": "buckets shovel and shells", "importance": 36, "x": 0.00, "y": 0.70, "w": 1.00, "h": 0.30 },
+          { "name": "sandcastle moat", "importance": 70, "x": 0.08, "y": 0.62, "w": 0.78, "h": 0.18 },
+          { "name": "sandcastle towers", "importance": 96, "x": 0.16, "y": 0.22, "w": 0.62, "h": 0.56 },
+          { "name": "castle entrance", "importance": 100, "x": 0.36, "y": 0.58, "w": 0.32, "h": 0.20 }
+        ]
+      },
+      "audio": { "narration": { "projectKey": "summer-sandcastle" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Sandcastle",
+          "question": "Can you guess this summer mystery?",
+          "clues": [
+            "You can build me on the beach.",
+            "A bucket and shovel can help.",
+            "I have towers made of sand."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] You can build me on the beach.",
+              "[playful] A bucket and shovel can help.",
+              "[enthusiastic] [suspenseful] I have towers made of sand."
+            ],
+            "reveal": "[excited] It's a sandcastle!",
+            "congratulations": "[excited] Amazing! You did it!"
+          },
+          "congratulations": "Amazing! You did it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Medium Summer Mystery | Guess the Picture"
+        },
+        "pt-BR": {
+          "answer": "Castelo de Areia",
+          "question": "Você consegue adivinhar este mistério de verão?",
+          "clues": [
+            "Você pode me construir na praia.",
+            "Um balde e uma pá podem ajudar.",
+            "Minhas torres são feitas de areia."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Você pode me construir na praia.",
+              "[playful] Um balde e uma pá podem ajudar.",
+              "[enthusiastic] [suspenseful] Minhas torres são feitas de areia."
+            ],
+            "reveal": "[excited] É um castelo de areia!",
+            "congratulations": "[excited] Incrível! Você conseguiu!"
+          },
+          "congratulations": "Incrível! Você conseguiu!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Aventura de Verão Média | Adivinhe a Imagem"
+        }
+      }
+    },
+    {
+      "id": "summer-ice-cream",
+      "name": "Summer Mystery — Ice Cream",
+      "imagePath": "summer/5.png",
+      "outputDirectory": "summer/ice-cream",
+      "difficulty": "medium",
+      "video": { "durationSeconds": 32, "showDifficultyBadge": false },
+      "imageProcessing": {
+        "maxColors": 16,
+        "grid": { "columns": 60, "rows": 104 }
+      },
+      "animation": {
+        "revealMode": "mystery-reveal",
+        "paintingOrder": "engagement-reveal",
+        "revealBias": "features-late",
+        "randomSeed": 305
+      },
+      "quiz": { "clueMilestonesPercent": [25, 50, 75] },
+      "recognition": {
+        "subject": "Ice Cream",
+        "regions": [
+          { "name": "sky sun and palm leaves", "importance": 6, "x": 0.00, "y": 0.00, "w": 1.00, "h": 0.22 },
+          { "name": "star decorations", "importance": 20, "x": 0.00, "y": 0.12, "w": 1.00, "h": 0.50 },
+          { "name": "ocean and promenade", "importance": 10, "x": 0.00, "y": 0.62, "w": 1.00, "h": 0.22 },
+          { "name": "ice cream cart", "importance": 28, "x": 0.00, "y": 0.54, "w": 0.30, "h": 0.26 },
+          { "name": "hibiscus flowers", "importance": 16, "x": 0.00, "y": 0.82, "w": 1.00, "h": 0.18 },
+          { "name": "cherry on top", "importance": 90, "x": 0.38, "y": 0.04, "w": 0.32, "h": 0.18 },
+          { "name": "pink scoop", "importance": 100, "x": 0.18, "y": 0.14, "w": 0.62, "h": 0.24 },
+          { "name": "chocolate and vanilla scoops", "importance": 100, "x": 0.10, "y": 0.32, "w": 0.80, "h": 0.28 },
+          { "name": "waffle cone", "importance": 96, "x": 0.24, "y": 0.52, "w": 0.52, "h": 0.40 }
+        ]
+      },
+      "audio": { "narration": { "projectKey": "summer-ice-cream" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Ice Cream",
+          "question": "Can you guess this summer mystery?",
+          "clues": [
+            "I am perfect for a hot summer day.",
+            "I come in many delicious flavors.",
+            "I melt quickly in the sun."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] I am perfect for a hot summer day.",
+              "[playful] I come in many delicious flavors.",
+              "[enthusiastic] [suspenseful] I melt quickly in the sun."
+            ],
+            "reveal": "[excited] It's ice cream!",
+            "congratulations": "[excited] Amazing! You did it!"
+          },
+          "congratulations": "Amazing! You did it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Medium Summer Mystery | Guess the Picture"
+        },
+        "pt-BR": {
+          "answer": "Sorvete",
+          "question": "Você consegue adivinhar este mistério de verão?",
+          "clues": [
+            "Sou perfeito para um dia quente de verão.",
+            "Tenho muitos sabores deliciosos.",
+            "Derreto rapidinho no sol."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Sou perfeito para um dia quente de verão.",
+              "[playful] Tenho muitos sabores deliciosos.",
+              "[enthusiastic] [suspenseful] Derreto rapidinho no sol."
+            ],
+            "reveal": "[excited] É um sorvete!",
+            "congratulations": "[excited] Incrível! Você conseguiu!"
+          },
+          "congratulations": "Incrível! Você conseguiu!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Aventura de Verão Média | Adivinhe a Imagem"
+        }
+      }
+    },
+    {
+      "id": "summer-water-park",
+      "name": "Summer Mystery — Water Park",
+      "imagePath": "summer/6.png",
+      "outputDirectory": "summer/water-park",
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35, "showDifficultyBadge": false },
+      "imageProcessing": {
+        "maxColors": 16,
+        "grid": { "columns": 72, "rows": 124 }
+      },
+      "animation": {
+        "revealMode": "mystery-reveal",
+        "paintingOrder": "engagement-reveal",
+        "revealBias": "features-late",
+        "randomSeed": 306
+      },
+      "quiz": { "clueMilestonesPercent": [25, 50, 75] },
+      "recognition": {
+        "subject": "Water Park",
+        "regions": [
+          { "name": "sky and sun", "importance": 6, "x": 0.00, "y": 0.00, "w": 1.00, "h": 0.16 },
+          { "name": "left palm trees", "importance": 10, "x": 0.00, "y": 0.00, "w": 0.28, "h": 0.36 },
+          { "name": "right palm trees", "importance": 10, "x": 0.78, "y": 0.12, "w": 0.22, "h": 0.28 },
+          { "name": "umbrellas and loungers", "importance": 18, "x": 0.00, "y": 0.28, "w": 0.22, "h": 0.24 },
+          { "name": "pool water", "importance": 12, "x": 0.00, "y": 0.52, "w": 1.00, "h": 0.40 },
+          { "name": "children and colorful floats", "importance": 48, "x": 0.00, "y": 0.62, "w": 1.00, "h": 0.28 },
+          { "name": "slide tower", "importance": 94, "x": 0.28, "y": 0.04, "w": 0.48, "h": 0.28 },
+          { "name": "red water slide", "importance": 100, "x": 0.02, "y": 0.16, "w": 0.46, "h": 0.42 },
+          { "name": "yellow water slide", "importance": 100, "x": 0.36, "y": 0.18, "w": 0.32, "h": 0.42 },
+          { "name": "green water slide", "importance": 100, "x": 0.52, "y": 0.14, "w": 0.40, "h": 0.36 },
+          { "name": "purple water slide", "importance": 100, "x": 0.62, "y": 0.26, "w": 0.38, "h": 0.32 },
+          { "name": "mushroom fountain", "importance": 88, "x": 0.72, "y": 0.42, "w": 0.28, "h": 0.22 }
+        ]
+      },
+      "audio": { "narration": { "projectKey": "summer-water-park" } },
+      "engagement": {
+        "enabled": true,
+        "allowCommentRequests": false,
+        "likePromptEnabled": true,
+        "subscribeAfterClue": 1,
+        "likeAfterClue": 2,
+        "endAfterCelebration": true
+      },
+      "localizations": {
+        "en-US": {
+          "answer": "Water Park",
+          "question": "Can you guess this summer mystery?",
+          "clues": [
+            "This place is full of summer fun.",
+            "You can find pools and colorful floats here.",
+            "Giant water slides make this adventure exciting."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] This place is full of summer fun.",
+              "[playful] You can find pools and colorful floats here.",
+              "[enthusiastic] [suspenseful] Giant water slides make this adventure exciting."
+            ],
+            "reveal": "[excited] It's a water park!",
+            "congratulations": "[excited] Amazing! You did it!"
+          },
+          "congratulations": "Amazing! You did it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Hard Summer Mystery | Guess the Picture"
+        },
+        "pt-BR": {
+          "answer": "Parque Aquático",
+          "question": "Você consegue adivinhar este mistério de verão?",
+          "clues": [
+            "Este lugar é cheio de diversão no verão.",
+            "Aqui você encontra piscinas e boias coloridas.",
+            "Tobogãs gigantes tornam essa aventura emocionante."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Este lugar é cheio de diversão no verão.",
+              "[playful] Aqui você encontra piscinas e boias coloridas.",
+              "[enthusiastic] [suspenseful] Tobogãs gigantes tornam essa aventura emocionante."
+            ],
+            "reveal": "[excited] É um parque aquático!",
+            "congratulations": "[excited] Incrível! Você conseguiu!"
+          },
+          "congratulations": "Incrível! Você conseguiu!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Aventura de Verão Difícil | Adivinhe a Imagem"
+        }
+      }
+    }
+  ]
+}
