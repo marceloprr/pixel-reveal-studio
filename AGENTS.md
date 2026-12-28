@@ -35,7 +35,7 @@ npm run dev
 - `backend/src/main/java/com/pixelreveal/timeline/TimelineGenerator.java`
 - `backend/src/main/java/com/pixelreveal/rendering/RenderingService.java`
 - `backend/src/main/java/com/pixelreveal/batch/BatchImportService.java` (manifest validate/import) and `BatchRenderService.java` (queued batch MP4 renders, `/api/v1/batch`; manifests live in `res/`)
-- `frontend/src/pages/StudioPage.tsx`
+- `frontend/src/pages/DashboardPage.tsx`
 
 ## Official batch production / regression workflow
 

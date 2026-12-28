@@ -7,7 +7,7 @@ Transform images into progressive pixel-art quiz reveals with synchronized ASMR 
 ## Features (MVP)
 
 - Image upload → pixel art + numbered color-by-number grids
-- Deterministic painting timelines shared by browser preview and FFmpeg render
+- Deterministic painting timelines rendered to MP4 by the backend
 - Procedural satisfying sounds (bubble pop, chimes, etc.)
 - Quiz clues, countdown, reveal, and celebration
 - Multi-challenge videos and channel profiles
@@ -38,8 +38,6 @@ npm run dev
 
 Open the Vite URL shown in the terminal (default `http://127.0.0.1:5174`).
 
-The dinosaur sample project is created automatically on first backend boot.
-
 ### Official batch production (recommended)
 
 ```bat
@@ -48,13 +46,13 @@ render_videos.cmd -jsonfile kids-favorites-levels_20261212.json
 
 MP4s are written under `videos/` (created automatically). A matching playlist is written to
 `videos/kids-favorites-levels_20261212.m3u8`. This is the standard production and regression
-validation workflow; the studio UI remains available for interactive preview only.
+validation workflow.
 
-### Studio UI preview
+### Batch dashboard
 
-1. Open a project in the studio.
-2. Preview English and Brazilian Portuguese.
-3. Optional: **Export** → **Render all selected languages** for ad-hoc downloads.
+1. Open the Vite URL and pick a manifest from `res/`.
+2. Review the planned videos, then **Run Batch**.
+3. Preview completed MP4s from the production queue.
 
 ## Docker Compose
 

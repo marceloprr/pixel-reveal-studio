@@ -19,4 +19,4 @@ Used when a challenge has `revealMode` or `finalReveal`; other challenges keep t
 - Finale: palette and progress slide out → `FINAL_REVEAL_TRANSITION_STARTED` draws the original artwork (`OriginalArtworkService`, aligned through the stored `ArtworkPlacement`) as instant, crossfade, or a magical radial bloom with a glow ring, plus sparkles → the board grows into the freed space → answer, celebration and outro stay on the original artwork.
 - The contact sheet for these projects has 12 stages: initial, 10/25/50/75/100%, first clue, transformation, original, answer, celebration and outro.
 
-The React preview (`PreviewCanvas` + `studioScene.ts`) reads the same events and draws the same zones at 360×640. The original artwork comes from `GET /api/v1/projects/{id}/challenges/{challengeId}/original`, and the soundtrack from `GET /api/v1/projects/{id}/soundtrack`.
+The batch dashboard previews completed MP4s from the production queue. Frame layout and timing live in the backend renderer.

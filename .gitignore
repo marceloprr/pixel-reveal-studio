@@ -15,6 +15,37 @@ videos/
 !res/audio/narration/**/*.wav
 !res/audio/sfx/*.wav
 !res/audio/sfx/**/*.wav
+# Generated batch render artifacts
+/toPublish/
+/res/**/project.json
+/res/**/timeline.json
+/res/**/processed-artwork.png
+/res/**/contact-sheet*.png
+/res/**/qa-contact-sheet.png
+/res/**/*-thumbnail.png
+/res/**/*.fingerprint
+/res/**/publishing-*.json
+/res/**/publishing-*.txt
+/res/**/batch-render-summary*.json
+/res/christmas/
+/res/dinosaur/
+/res/dinosaur-2/
+/res/elephant/
+/res/elephant-2/
+/res/lion/
+/res/lion-2/
+/res/turtle/
+/res/turtle-2/
+/res/en-US/
+/res/pt-BR/
+/res/summer/*/
+/res/winter/*/
+/res/christimas/.*-before-*
+/res/audio/.archive/
+/res/audio/archive-stale/
+/res/audio/samples/
+/res/audio/asset-registry.json
+/res/audio/generation-history.json
 # Keep demo sample videos
 *.mp4
 !samples/**/*.mp4
