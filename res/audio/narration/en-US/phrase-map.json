@@ -1,0 +1,561 @@
+{
+  "locale" : "en-US",
+  "master" : "pixel-reveal-en-US.mp3",
+  "masterSha256" : "595e52ccc3561f30ddf054f8105d831c08a5141698403b7cf77b5ace238f8283",
+  "verification" : "Phrase order follows the recording script; every text was confirmed against a whisper transcript of the cut clip. Edit startSec/endSec to correct a boundary, or add an entry with \"source\": \"supplementary\" for a separately recorded clip.",
+  "phrases" : [ {
+    "file" : "common/question.wav",
+    "text" : "Can you guess this Christmas mystery?",
+    "startSec" : 0.0,
+    "endSec" : 1.649,
+    "source" : "elevenlabs"
+  }, {
+    "file" : "common/start-painting.wav",
+    "text" : "Let's start coloring!",
+    "startSec" : 2.607,
+    "endSec" : 4.255,
+    "source" : "master"
+  }, {
+    "file" : "common/color-progress.wav",
+    "text" : "Look at all those colors!",
+    "startSec" : 5.142,
+    "endSec" : 7.466,
+    "source" : "master"
+  }, {
+    "file" : "common/keep-guessing.wav",
+    "text" : "Keep guessing!",
+    "startSec" : 8.073,
+    "endSec" : 9.264,
+    "source" : "master"
+  }, {
+    "file" : "common/clue-announcement.wav",
+    "text" : "Here's a little clue.",
+    "startSec" : 10.204,
+    "endSec" : 11.671,
+    "source" : "master"
+  }, {
+    "file" : "common/almost-there.wav",
+    "text" : "We're almost there!",
+    "startSec" : 12.578,
+    "endSec" : 14.275,
+    "source" : "master"
+  }, {
+    "file" : "common/suspense.wav",
+    "text" : "What could it be?",
+    "startSec" : 15.027,
+    "endSec" : 16.374,
+    "source" : "master"
+  }, {
+    "file" : "common/countdown.wav",
+    "text" : "3, 2, 1!",
+    "startSec" : 17.414,
+    "endSec" : 19.766,
+    "source" : "master"
+  }, {
+    "file" : "common/surprise.wav",
+    "text" : "Surprise!",
+    "startSec" : 20.528,
+    "endSec" : 21.872,
+    "source" : "master"
+  }, {
+    "file" : "common/amazing.wav",
+    "text" : "Amazing! You did it!",
+    "startSec" : 22.564,
+    "endSec" : 25.033,
+    "source" : "master"
+  }, {
+    "file" : "common/congratulations.wav",
+    "text" : "Merry Christmas! You got it!",
+    "startSec" : 25.754,
+    "endSec" : 27.151,
+    "source" : "elevenlabs"
+  }, {
+    "file" : "common/outro.wav",
+    "text" : "Did you get it right?",
+    "startSec" : 27.958,
+    "endSec" : 29.097,
+    "source" : "master"
+  }, {
+    "file" : "common/next-challenge.wav",
+    "text" : "Ready for another challenge?",
+    "startSec" : 30.038,
+    "endSec" : 31.851,
+    "source" : "master"
+  }, {
+    "file" : "dinosaur/clue-01.wav",
+    "text" : "This animal lived a VERY long time ago!",
+    "startSec" : 32.603,
+    "endSec" : 35.054,
+    "source" : "elevenlabs"
+  }, {
+    "file" : "dinosaur/clue-02.wav",
+    "text" : "Some were bigger than a school bus!",
+    "startSec" : 35.861,
+    "endSec" : 37.99,
+    "source" : "elevenlabs"
+  }, {
+    "file" : "dinosaur/answer.wav",
+    "text" : "Dinosaur!",
+    "startSec" : 38.878,
+    "endSec" : 40.232,
+    "source" : "master"
+  }, {
+    "file" : "elephant/clue-01.wav",
+    "text" : "It has very big ears.",
+    "startSec" : 40.988,
+    "endSec" : 43.224,
+    "source" : "master"
+  }, {
+    "file" : "elephant/clue-02.wav",
+    "text" : "It has a long trunk.",
+    "startSec" : 43.992,
+    "endSec" : 46.02,
+    "source" : "master"
+  }, {
+    "file" : "elephant/answer.wav",
+    "text" : "Elephant.",
+    "startSec" : 46.792,
+    "endSec" : 47.994,
+    "source" : "master"
+  }, {
+    "file" : "turtle/clue-01.wav",
+    "text" : "This animal can live for many, MANY years!",
+    "startSec" : 48.794,
+    "endSec" : 51.113,
+    "source" : "elevenlabs"
+  }, {
+    "file" : "turtle/clue-02.wav",
+    "text" : "It doesn't need to run away to protect itself!",
+    "startSec" : 52.037,
+    "endSec" : 53.967,
+    "source" : "elevenlabs"
+  }, {
+    "file" : "turtle/answer.wav",
+    "text" : "Turtle!",
+    "startSec" : 54.589,
+    "endSec" : 55.586,
+    "source" : "master"
+  }, {
+    "file" : "lion/clue-01.wav",
+    "text" : "This animal lives in groups in the wild!",
+    "startSec" : 56.504,
+    "endSec" : 58.709,
+    "source" : "elevenlabs"
+  }, {
+    "file" : "lion/clue-02.wav",
+    "text" : "It can be heard from miles away!",
+    "startSec" : 59.509,
+    "endSec" : 61.588,
+    "source" : "elevenlabs"
+  }, {
+    "file" : "lion/answer.wav",
+    "text" : "Lion!",
+    "startSec" : 62.291,
+    "endSec" : 63.399,
+    "source" : "master"
+  }, {
+    "file" : "common/like-if-right.wav",
+    "text" : "Like this video if you got it right!",
+    "source" : "master"
+  }, {
+    "file" : "common/subscribe.wav",
+    "text" : "Don't forget to subscribe!",
+    "source" : "supplementary"
+  }, {
+    "file" : "common/difficulty-easy.wav",
+    "text" : "EASY",
+    "source" : "supplementary"
+  }, {
+    "file" : "common/difficulty-medium.wav",
+    "text" : "MEDIUM",
+    "source" : "supplementary"
+  }, {
+    "file" : "common/difficulty-hard.wav",
+    "text" : "HARD",
+    "source" : "supplementary"
+  }, {
+    "file" : "common/final-guess.wav",
+    "text" : "What's your final guess?",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "common/lets-reveal.wav",
+    "text" : "Let's reveal it!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "common/countdown-3.wav",
+    "text" : "Three!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "common/countdown-2.wav",
+    "text" : "Two!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "common/countdown-1.wav",
+    "text" : "ONE!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "dinosaur/reveal.wav",
+    "text" : "It's a DINOSAUR!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "lion/reveal.wav",
+    "text" : "It's a LION!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "turtle/reveal.wav",
+    "text" : "It's a TURTLE!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santa/clue-01.wav",
+    "text" : "He brings presents on a special night!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santa/clue-02.wav",
+    "text" : "He has a big white beard and a red suit!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santa/reveal.wav",
+    "text" : "It's Santa Claus!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-tree/clue-01.wav",
+    "text" : "It stands tall and wears shiny decorations!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-tree/clue-02.wav",
+    "text" : "A bright star sparkles right on top!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-tree/reveal.wav",
+    "text" : "It's a Christmas tree!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "reindeer/clue-01.wav",
+    "text" : "It has antlers and loves the snow!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "reindeer/clue-02.wav",
+    "text" : "Its shiny red nose helps light the way!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "reindeer/reveal.wav",
+    "text" : "It's a reindeer!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "snowman/clue-01.wav",
+    "text" : "It is built from fluffy white snowballs!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "snowman/clue-02.wav",
+    "text" : "It wears a tall hat and a carrot for a nose!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "snowman/reveal.wav",
+    "text" : "It's a snowman!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "gingerbread/clue-01.wav",
+    "text" : "It smells like warm cookies from the oven!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "gingerbread/clue-02.wav",
+    "text" : "It has candy buttons and sweet icing!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "gingerbread/reveal.wav",
+    "text" : "It's a gingerbread man!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "presents/clue-01.wav",
+    "text" : "They hide under the tree on Christmas morning!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "presents/clue-02.wav",
+    "text" : "They are wrapped with bows and ribbons!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "presents/reveal.wav",
+    "text" : "It's Christmas presents!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "elf/clue-01.wav",
+    "text" : "This little helper makes toys all year!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "elf/clue-02.wav",
+    "text" : "Pointy ears and a jingly hat give it away!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "elf/reveal.wav",
+    "text" : "It's a Christmas elf!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "candy-cane/clue-01.wav",
+    "text" : "It is sweet and shaped like a shepherd's hook!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "candy-cane/clue-02.wav",
+    "text" : "It has yummy red and white stripes!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "candy-cane/reveal.wav",
+    "text" : "It's a candy cane!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "sleigh/clue-01.wav",
+    "text" : "It flies through the night sky with a big sack!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "sleigh/clue-02.wav",
+    "text" : "It slides on golden runners over the snow!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "sleigh/reveal.wav",
+    "text" : "It's Santa's sleigh!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-train/clue-01.wav",
+    "text" : "It chugs along with wheels and a smoky chimney!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-train/clue-02.wav",
+    "text" : "It carries colorful gifts through the snowy night!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-train/reveal.wav",
+    "text" : "It's a Christmas train!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "snowman-night/clue-01.wav",
+    "text" : "It smiles under the glowing moon!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "snowman-night/clue-02.wav",
+    "text" : "A carrot nose and a snowflake scarf keep it cozy!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "snowman-night/reveal.wav",
+    "text" : "It's a snowman!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santa-friends/clue-01.wav",
+    "text" : "A jolly friend waves with gifts in the snow!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santa-friends/clue-02.wav",
+    "text" : "A red-nosed buddy and a little penguin join the fun!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santa-friends/reveal.wav",
+    "text" : "It's Santa Claus!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-village/clue-01.wav",
+    "text" : "Something magical is glowing in the snowy night!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-village/clue-02.wav",
+    "text" : "Warm windows light up little houses!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-village/clue-03.wav",
+    "text" : "Look for a decorated tree and a tall bell tower!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-village/reveal.wav",
+    "text" : "It's a Christmas village!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santas-workshop/clue-01.wav",
+    "text" : "It's a busy, cheerful place full of holiday surprises!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santas-workshop/clue-02.wav",
+    "text" : "Little helpers make toys and presents!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santas-workshop/clue-03.wav",
+    "text" : "Toys and gifts cover the wooden workbench!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "santas-workshop/reveal.wav",
+    "text" : "It's Santa's workshop!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-stocking/clue-01.wav",
+    "text" : "I hide little surprises inside.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-stocking/clue-02.wav",
+    "text" : "You might find me hanging near a fireplace.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-stocking/clue-03.wav",
+    "text" : "Santa fills me with treats on Christmas Eve.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-stocking/reveal.wav",
+    "text" : "It's a Christmas stocking!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-family-dinner/clue-01.wav",
+    "text" : "Everyone comes together for this special moment.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-family-dinner/clue-02.wav",
+    "text" : "The table is filled with delicious food.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-family-dinner/clue-03.wav",
+    "text" : "Families share this festive meal at Christmas.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-family-dinner/reveal.wav",
+    "text" : "It's a Christmas family dinner!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-chimney/clue-01.wav",
+    "text" : "You can find me high above the ground.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-chimney/clue-02.wav",
+    "text" : "I help smoke escape from the house.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-chimney/clue-03.wav",
+    "text" : "Santa uses me to enter on Christmas Eve.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-chimney/reveal.wav",
+    "text" : "It's a Christmas chimney!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-kids-opening-presents/clue-01.wav",
+    "text" : "Everyone has been waiting for this moment.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-kids-opening-presents/clue-02.wav",
+    "text" : "Colorful paper and ribbons are everywhere.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-kids-opening-presents/clue-03.wav",
+    "text" : "Children discover their Christmas surprises.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-kids-opening-presents/reveal.wav",
+    "text" : "It's kids opening Christmas presents!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-santas-delivery/clue-01.wav",
+    "text" : "Magic happens while everyone is asleep.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-santas-delivery/clue-02.wav",
+    "text" : "A little helper works by the Christmas tree.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-santas-delivery/clue-03.wav",
+    "text" : "Surprises are left before Christmas morning.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "christmas-santas-delivery/reveal.wav",
+    "text" : "It's Santa's Christmas delivery!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-penguin/clue-01.wav",
+    "text" : "I love cold places.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-penguin/clue-02.wav",
+    "text" : "I am a bird, but I cannot fly.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-penguin/clue-03.wav",
+    "text" : "I wear black and white feathers.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-penguin/reveal.wav",
+    "text" : "It's a penguin!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-polar-bear/clue-01.wav",
+    "text" : "I live in a very cold place.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-polar-bear/clue-02.wav",
+    "text" : "I have thick white fur.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-polar-bear/clue-03.wav",
+    "text" : "I am a large bear that lives in the Arctic.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-polar-bear/reveal.wav",
+    "text" : "It's a polar bear!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-ice-skating/clue-01.wav",
+    "text" : "Balance is very important here.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-ice-skating/clue-02.wav",
+    "text" : "The surface beneath my feet is frozen.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-ice-skating/clue-03.wav",
+    "text" : "Special blades help me glide and spin.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-ice-skating/reveal.wav",
+    "text" : "It's ice skating!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-snow-sledding/clue-01.wav",
+    "text" : "A snowy hill makes this adventure possible.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-snow-sledding/clue-02.wav",
+    "text" : "Gravity helps me move faster.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-snow-sledding/clue-03.wav",
+    "text" : "I sit down and slide through the snow.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-snow-sledding/reveal.wav",
+    "text" : "It's snow sledding!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-igloo/clue-01.wav",
+    "text" : "I am a shelter in a very cold place.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-igloo/clue-02.wav",
+    "text" : "My walls are made from blocks of snow.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-igloo/clue-03.wav",
+    "text" : "I have a rounded roof and a small entrance.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-igloo/reveal.wav",
+    "text" : "It's an igloo!",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-skiing/clue-01.wav",
+    "text" : "This adventure requires balance and coordination.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-skiing/clue-02.wav",
+    "text" : "Snowy mountain slopes are perfect for it.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-skiing/clue-03.wav",
+    "text" : "Two long boards help me glide downhill.",
+    "source" : "elevenlabs"
+  }, {
+    "file" : "winter-skiing/reveal.wav",
+    "text" : "It's skiing!",
+    "source" : "elevenlabs"
+  } ]
+}

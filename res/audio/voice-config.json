@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "description": "Canonical ElevenLabs narration voices for Pixel Reveal Studio batches",
+  "provider": "elevenlabs",
+  "narrationModel": "eleven_v4",
+  "sfxModel": "eleven_text_to_sound_v2",
+  "voices": {
+    "en-US": {
+      "name": "Jessica",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "notes": "Playful, bright, warm — English and Portuguese narrator"
+    },
+    "pt-BR": {
+      "name": "Jessica",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "notes": "Same Jessica voice for Brazilian Portuguese (eleven_v4 + language_code=pt)"
+    }
+  },
+  "voiceSettings": {
+    "stability": 0.50,
+    "similarityBoost": 0.75,
+    "style": 0.40,
+    "useSpeakerBoost": true
+  },
+  "expressiveAudioTags": true,
+  "preferredAudioTag": "playful"
+}

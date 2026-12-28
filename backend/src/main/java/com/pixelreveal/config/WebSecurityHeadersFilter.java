@@ -20,7 +20,11 @@ public class WebSecurityHeadersFilter extends OncePerRequestFilter {
         String method = request.getMethod();
         if (!"GET".equalsIgnoreCase(method) && !"HEAD".equalsIgnoreCase(method) && !"OPTIONS".equalsIgnoreCase(method)) {
             String site = request.getHeader("Sec-Fetch-Site");
-            if (site != null && !"same-origin".equalsIgnoreCase(site) && !"none".equalsIgnoreCase(site)) {
+            // same-site: Vite (e.g. :5174/:5175) → API (:3847) on 127.0.0.1/localhost
+            if (site != null
+                    && !"same-origin".equalsIgnoreCase(site)
+                    && !"same-site".equalsIgnoreCase(site)
+                    && !"none".equalsIgnoreCase(site)) {
                 response.sendError(HttpServletResponse.SC_FORBIDDEN, "Cross-site state-changing requests are not allowed");
                 return;
             }

@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "manifestType": "pixel-reveal-batch",
+  "name": "Dinosaur — English Easy Only",
+  "baseDirectory": ".",
+  "outputRoot": ".",
+  "defaults": {
+    "languages": [
+      "en-US"
+    ],
+    "audience": "made-for-kids",
+    "category": "guess-the-animal",
+    "channelProfiles": {
+      "en-US": "Pixel Reveal"
+    },
+    "video": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "aspectRatio": "9:16"
+    },
+    "imageProcessing": {
+      "maxColors": 14,
+      "grid": {
+        "columns": 64,
+        "rows": 112
+      },
+      "preserveAspectRatio": true,
+      "dithering": false
+    },
+    "animation": {
+      "style": "pop",
+      "paintingOrder": "engagement-reveal",
+      "unpaintedCellColor": "#FFFFFF",
+      "randomSeed": 42
+    },
+    "palette": {
+      "maxVisibleSwatches": 6
+    },
+    "quiz": {
+      "enabled": true,
+      "countdownSeconds": 2
+    },
+    "finalReveal": {
+      "imageSource": "original",
+      "transition": "magical-reveal",
+      "transitionDurationSeconds": 1.0,
+      "displayDurationSeconds": 4.0,
+      "hidePalette": true,
+      "hideProgressBar": true,
+      "enlargeArtwork": true,
+      "sparkles": true,
+      "celebrationSound": true
+    },
+    "celebration": {
+      "confetti": true
+    },
+    "engagement": {
+      "enabled": true,
+      "allowCommentRequests": false
+    },
+    "audio": {
+      "soundtrack": {
+        "enabled": true,
+        "filePath": "audio/music/pixel-reveal-theme-2.wav",
+        "volume": 0.2,
+        "loop": true,
+        "fadeInSeconds": 0.3,
+        "fadeOutSeconds": 0.5,
+        "source": "local"
+      },
+      "painting": {
+        "sound": "bubble-pop",
+        "volume": 0.65,
+        "pitchVariation": true,
+        "throttleOverlappingEvents": true
+      },
+      "quiz": {
+        "filePath": "audio/sfx/quiz-clue.mp3",
+        "volume": 0.5
+      },
+      "colorCompletion": {
+        "enabled": true,
+        "filePath": "audio/sfx/color-completion.mp3"
+      },
+      "colorSelection": {
+        "filePath": "audio/sfx/color-selection.mp3",
+        "volume": 0.45
+      },
+      "countdown": {
+        "filePath": "audio/sfx/countdown.mp3",
+        "volume": 0.55
+      },
+      "celebration": {
+        "filePath": "audio/sfx/celebration.mp3",
+        "volume": 0.6
+      },
+      "finalReveal": {
+        "filePath": "audio/sfx/final-reveal.mp3",
+        "volume": 0.65
+      },
+      "confetti": {
+        "filePath": "audio/sfx/confetti.mp3",
+        "volume": 0.55
+      },
+      "transition": {
+        "filePath": "audio/sfx/transition.mp3",
+        "volume": 0.5
+      },
+      "sfx": {
+        "painting": "bubble-pop",
+        "bubblePop": "bubble-pop",
+        "jellyPop": "jelly-pop",
+        "magicalPop": "magical-pop",
+        "paintDrop": "paint-drop",
+        "waterDrop": "water-drop",
+        "quizClue": "audio/sfx/quiz-clue.mp3",
+        "colorCompletion": "audio/sfx/color-completion.mp3",
+        "colorSelection": "audio/sfx/color-selection.mp3",
+        "countdown": "audio/sfx/countdown.mp3",
+        "celebration": "audio/sfx/celebration.mp3",
+        "finalReveal": "audio/sfx/final-reveal.mp3",
+        "confetti": "audio/sfx/confetti.mp3",
+        "transition": "audio/sfx/transition.mp3"
+      },
+      "narration": {
+        "enabled": true,
+        "source": "local",
+        "filePath": "audio/narration/pixel-reveal-en-US.mp3",
+        "projectKey": "dinosaur"
+      },
+      "preventClipping": true
+    },
+    "export": {
+      "filenamePattern": "{projectId}-{locale}",
+      "thumbnail": true,
+      "publishingMetadata": true,
+      "contactSheet": true,
+      "overwriteExisting": false
+    }
+  },
+  "projects": [
+    {
+      "id": "dinosaur-easy",
+      "name": "Dinosaur Challenge — Easy",
+      "imagePath": "Dinossauro Fofo na Selva Colorida-1.png",
+      "outputDirectory": "dinosaur/easy",
+      "difficulty": "easy",
+      "video": {
+        "durationSeconds": 25
+      },
+      "animation": {
+        "revealMode": "color-by-number"
+      },
+      "quiz": {
+        "clueMilestonesPercent": [
+          15,
+          40
+        ]
+      },
+      "localizations": {
+        "en-US": {
+          "answer": "Dinosaur",
+          "question": "Can you guess the animal?",
+          "clues": [
+            "It lived millions of years ago.",
+            "Look at its colorful back!"
+          ],
+          "congratulations": "Great job!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Guess the Animal — Easy Level | Pixel Reveal"
+        }
+      }
+    }
+  ]
+}

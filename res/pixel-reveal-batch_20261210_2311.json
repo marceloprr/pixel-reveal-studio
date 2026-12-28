@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "manifestType": "pixel-reveal-batch",
+  "name": "Animal Challenges",
+  "baseDirectory": ".",
+  "outputRoot": ".",
+  "defaults": {
+    "languages": [
+      "en-US",
+      "pt-BR"
+    ],
+    "audience": "made-for-kids",
+    "video": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "aspectRatio": "9:16",
+      "videoCodec": "h264",
+      "audioCodec": "aac"
+    },
+    "animation": {
+      "style": "pop",
+      "paintingOrder": "engagement-reveal",
+      "randomSeed": 42,
+      "unpaintedCellColor": "#FFFFFF",
+      "hideNumberAfterPainting": true,
+      "hideGridAtFinalReveal": true
+    },
+    "palette": {
+      "maxVisibleSwatches": 6,
+      "highlightActiveColor": true,
+      "markCompletedColors": true
+    },
+    "quiz": {
+      "enabled": true,
+      "clueEveryCompletedColors": 3,
+      "cycleGenericMessagesWhenCluesExhausted": true,
+      "countdownSeconds": 2
+    },
+    "celebration": {
+      "enabled": true,
+      "confetti": true,
+      "hidePalette": true,
+      "enlargeArtwork": true
+    },
+    "engagement": {
+      "enabled": true,
+      "allowCommentRequests": false
+    },
+    "audio": {
+      "soundtrack": {
+        "enabled": true,
+        "volume": 0.2,
+        "loop": true,
+        "fadeInSeconds": 0.3,
+        "fadeOutSeconds": 0.5
+      },
+      "painting": {
+        "sound": "bubble-pop",
+        "volume": 0.65,
+        "pitchVariation": true,
+        "throttleOverlappingEvents": true
+      },
+      "quiz": {
+        "sound": "magical-chime"
+      },
+      "colorCompletion": {
+        "sound": "reward-chime",
+        "enabled": true
+      },
+      "celebration": {
+        "sound": "victory-fanfare"
+      },
+      "narration": {
+        "enabled": true
+      },
+      "preventClipping": true
+    },
+    "channelProfiles": {
+      "en-US": "Pixel Reveal",
+      "pt-BR": "Pixel Reveal Brasil"
+    },
+    "export": {
+      "video": true,
+      "thumbnail": true,
+      "publishingMetadata": true,
+      "contactSheet": true,
+      "filenamePattern": "{projectId}-challenge-{locale}",
+      "overwriteExisting": false
+    }
+  },
+  "projects": [
+    {
+      "id": "dinosaur",
+      "name": "Dinosaur Challenge",
+      "imagePath": "Dinossauro Fofo na Selva Colorida-1.png",
+      "outputDirectory": "dinosaur",
+      "category": "guess-the-animal",
+      "difficulty": "medium",
+      "imageProcessing": {
+        "maxColors": 16,
+        "grid": {
+          "columns": 64,
+          "rows": 112
+        },
+        "preserveAspectRatio": true,
+        "dithering": false
+      },
+      "video": {
+        "durationSeconds": 32
+      },
+      "localizations": {
+        "en-US": {
+          "answer": "Dinosaur",
+          "question": "Can you guess the animal?",
+          "clues": [
+            "It lived millions of years ago!",
+            "Look at its colorful back!"
+          ],
+          "congratulations": "Great job!",
+          "outroMessage": "Did you get it right?",
+          "title": "Guess the Animal! | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Dinossauro",
+          "question": "Você consegue adivinhar o animal?",
+          "clues": [
+            "Viveu há milhões de anos!",
+            "Olhe as cores nas costas!"
+          ],
+          "congratulations": "Parabéns!",
+          "outroMessage": "Você acertou?",
+          "title": "Adivinhe o Animal! | Pixel Reveal Brasil"
+        }
+      }
+    },
+    {
+      "id": "elephant",
+      "name": "Elephant Challenge",
+      "imagePath": "Elefante Feliz no Prado Ensolarado-3.png",
+      "outputDirectory": "elephant",
+      "category": "guess-the-animal",
+      "difficulty": "medium",
+      "imageProcessing": {
+        "maxColors": 14,
+        "grid": {
+          "columns": 64,
+          "rows": 112
+        },
+        "preserveAspectRatio": true,
+        "dithering": false
+      },
+      "video": {
+        "durationSeconds": 30
+      },
+      "localizations": {
+        "en-US": {
+          "answer": "Elephant",
+          "question": "Can you guess the animal?",
+          "clues": [
+            "It has very big ears!",
+            "It has a long trunk!"
+          ],
+          "congratulations": "Great job!",
+          "outroMessage": "Did you get it right?",
+          "title": "Guess the Animal! | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Elefante",
+          "question": "Você consegue adivinhar o animal?",
+          "clues": [
+            "Tem orelhas bem grandes!",
+            "Tem uma tromba comprida!"
+          ],
+          "congratulations": "Parabéns!",
+          "outroMessage": "Você acertou?",
+          "title": "Adivinhe o Animal! | Pixel Reveal Brasil"
+        }
+      }
+    },
+    {
+      "id": "turtle",
+      "name": "Turtle Challenge",
+      "imagePath": "Tartaruga Feliz na Praia Colorida-4.png",
+      "outputDirectory": "turtle",
+      "category": "guess-the-animal",
+      "difficulty": "hard",
+      "imageProcessing": {
+        "maxColors": 18,
+        "grid": {
+          "columns": 64,
+          "rows": 112
+        },
+        "preserveAspectRatio": true,
+        "dithering": false
+      },
+      "video": {
+        "durationSeconds": 40
+      },
+      "localizations": {
+        "en-US": {
+          "answer": "Turtle",
+          "question": "Can you guess the animal?",
+          "clues": [
+            "It carries its home on its back!",
+            "It has a hard shell!"
+          ],
+          "congratulations": "Great job!",
+          "outroMessage": "Did you get it right?",
+          "title": "Guess the Animal! | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Tartaruga",
+          "question": "Você consegue adivinhar o animal?",
+          "clues": [
+            "Carrega a casa nas costas!",
+            "Tem um casco duro!"
+          ],
+          "congratulations": "Parabéns!",
+          "outroMessage": "Você acertou?",
+          "title": "Adivinhe o Animal! | Pixel Reveal Brasil"
+        }
+      }
+    },
+    {
+      "id": "lion",
+      "name": "Lion Challenge",
+      "imagePath": "Leão Feliz na Savana Colorida-2.png",
+      "outputDirectory": "lion",
+      "category": "guess-the-animal",
+      "difficulty": "medium",
+      "imageProcessing": {
+        "maxColors": 16,
+        "grid": {
+          "columns": 64,
+          "rows": 112
+        },
+        "preserveAspectRatio": true,
+        "dithering": false
+      },
+      "video": {
+        "durationSeconds": 32
+      },
+      "localizations": {
+        "en-US": {
+          "answer": "Lion",
+          "question": "Can you guess the animal?",
+          "clues": [
+            "It has a mighty roar!",
+            "Look at its fluffy mane!"
+          ],
+          "congratulations": "Great job!",
+          "outroMessage": "Did you get it right?",
+          "title": "Guess the Animal! | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Leão",
+          "question": "Você consegue adivinhar o animal?",
+          "clues": [
+            "Tem um rugido poderoso!",
+            "Olhe sua juba!"
+          ],
+          "congratulations": "Parabéns!",
+          "outroMessage": "Você acertou?",
+          "title": "Adivinhe o Animal! | Pixel Reveal Brasil"
+        }
+      }
+    }
+  ]
+}

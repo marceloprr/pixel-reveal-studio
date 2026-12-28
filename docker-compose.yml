@@ -7,10 +7,12 @@ services:
       - "3847:3847"
     environment:
       PIXEL_REVEAL_DATA: /data
+      PIXEL_REVEAL_RESOURCES: /res
       FFMPEG_PATH: ffmpeg
       FFPROBE_PATH: ffprobe
     volumes:
       - pixel-reveal-data:/data
+      - ./res:/res:rw
     command: ["java", "-jar", "app.jar"]
 
   frontend:

@@ -26,6 +26,9 @@ public class EngagementRules {
             }
             return custom;
         }
+        if (project.engagement.subscribeAnimation) {
+            return localization.msg(language, "engage.subscribeCta");
+        }
         if (project.audience == Audience.MADE_FOR_KIDS) {
             return localization.msg(language, "engage.kids.positive");
         }

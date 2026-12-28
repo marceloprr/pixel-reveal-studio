@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "manifestType": "pixel-reveal-batch",
+  "name": "Elephant — English Difficulty Comparison",
+  "baseDirectory": ".",
+  "outputRoot": ".",
+  "defaults": {
+    "languages": [
+      "en-US"
+    ],
+    "audience": "made-for-kids",
+    "category": "guess-the-animal",
+    "channelProfiles": {
+      "en-US": "Pixel Reveal"
+    },
+    "video": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "aspectRatio": "9:16"
+    },
+    "imageProcessing": {
+      "maxColors": 14,
+      "grid": {
+        "columns": 64,
+        "rows": 112
+      },
+      "preserveAspectRatio": true,
+      "dithering": false
+    },
+    "animation": {
+      "style": "pop",
+      "paintingOrder": "engagement-reveal",
+      "unpaintedCellColor": "#FFFFFF",
+      "randomSeed": 42
+    },
+    "palette": {
+      "maxVisibleSwatches": 6
+    },
+    "quiz": {
+      "enabled": true,
+      "countdownSeconds": 2
+    },
+    "finalReveal": {
+      "imageSource": "original",
+      "transition": "magical-reveal",
+      "transitionDurationSeconds": 1.0,
+      "displayDurationSeconds": 4.0,
+      "hidePalette": true,
+      "hideProgressBar": true,
+      "enlargeArtwork": true,
+      "sparkles": true,
+      "celebrationSound": true
+    },
+    "celebration": {
+      "confetti": true
+    },
+    "engagement": {
+      "enabled": true,
+      "allowCommentRequests": false
+    },
+    "audio": {
+      "soundtrack": {
+        "enabled": true,
+        "filePath": "audio/music/pixel-reveal-theme.wav",
+        "volume": 0.2,
+        "loop": true,
+        "fadeInSeconds": 0.3,
+        "fadeOutSeconds": 0.5,
+        "source": "local"
+      },
+      "painting": {
+        "sound": "bubble-pop",
+        "volume": 0.65,
+        "pitchVariation": true,
+        "throttleOverlappingEvents": true
+      },
+      "narration": {
+        "enabled": true,
+        "source": "local",
+        "filePath": "audio/narration/pixel-reveal-en-US.mp3",
+        "projectKey": "elephant"
+      },
+      "preventClipping": true
+    },
+    "export": {
+      "filenamePattern": "{projectId}-{locale}",
+      "thumbnail": true,
+      "publishingMetadata": true,
+      "contactSheet": true,
+      "overwriteExisting": false
+    }
+  },
+  "projects": [
+    {
+      "id": "elephant-easy",
+      "name": "Elephant Challenge — Easy",
+      "imagePath": "Elefante Feliz no Prado Ensolarado-3.png",
+      "outputDirectory": "elephant/easy",
+      "difficulty": "easy",
+      "video": {
+        "durationSeconds": 25
+      },
+      "animation": {
+        "revealMode": "color-by-number"
+      },
+      "quiz": {
+        "clueMilestonesPercent": [
+          15,
+          40
+        ]
+      },
+      "localizations": {
+        "en-US": {
+          "answer": "Elephant",
+          "question": "Can you guess the animal?",
+          "clues": [
+            "It has very big ears!",
+            "It has a long trunk!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] It has very big ears!",
+              "[playful] It has a long trunk!"
+            ],
+            "reveal": "[excited] It's an elephant!"
+          },
+          "congratulations": "Great job!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Guess the Animal — Easy Level | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "elephant-medium",
+      "name": "Elephant Challenge — Medium",
+      "imagePath": "Elefante Feliz no Prado Ensolarado-3.png",
+      "outputDirectory": "elephant/medium",
+      "difficulty": "medium",
+      "video": {
+        "durationSeconds": 30
+      },
+      "animation": {
+        "revealMode": "hidden-grid"
+      },
+      "quiz": {
+        "clueMilestonesPercent": [
+          20,
+          45
+        ]
+      },
+      "localizations": {
+        "en-US": {
+          "answer": "Elephant",
+          "question": "Can you guess the animal?",
+          "clues": [
+            "It has very big ears!",
+            "It has a long trunk!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] It has very big ears!",
+              "[playful] It has a long trunk!"
+            ],
+            "reveal": "[excited] It's an elephant!"
+          },
+          "congratulations": "Great job!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Guess the Animal — Medium Level | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "elephant-hard",
+      "name": "Elephant Challenge — Hard",
+      "imagePath": "Elefante Feliz no Prado Ensolarado-3.png",
+      "outputDirectory": "elephant/hard",
+      "difficulty": "hard",
+      "video": {
+        "durationSeconds": 35
+      },
+      "animation": {
+        "revealMode": "mystery-reveal"
+      },
+      "quiz": {
+        "clueMilestonesPercent": [
+          40,
+          70
+        ]
+      },
+      "localizations": {
+        "en-US": {
+          "answer": "Elephant",
+          "question": "Can you guess the animal?",
+          "clues": [
+            "It has very big ears!",
+            "It has a long trunk!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] It has very big ears!",
+              "[playful] It has a long trunk!"
+            ],
+            "reveal": "[excited] It's an elephant!"
+          },
+          "congratulations": "Great job!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Guess the Animal — Hard Level | Pixel Reveal"
+        }
+      }
+    }
+  ]
+}

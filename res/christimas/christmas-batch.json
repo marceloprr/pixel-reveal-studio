@@ -1,0 +1,1192 @@
+{
+  "schemaVersion": 1,
+  "manifestType": "pixel-reveal-batch",
+  "name": "Christmas Collection — 17 Mysteries",
+  "description": "Christmas campaign: one difficulty per illustration, en-US + pt-BR Shorts.",
+  "baseDirectory": "..",
+  "outputRoot": "..",
+  "defaults": {
+    "theme": "christmas",
+    "languages": ["en-US", "pt-BR"],
+    "audience": "made-for-kids",
+    "category": "Christmas Mystery",
+    "channelProfiles": {
+      "en-US": "Pixel Reveal",
+      "pt-BR": "Pixel Reveal Brasil"
+    },
+    "video": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "aspectRatio": "9:16",
+      "showDifficultyBadge": false
+    },
+    "imageProcessing": {
+      "maxColors": 14,
+      "grid": { "columns": 64, "rows": 112 },
+      "preserveAspectRatio": true,
+      "dithering": false
+    },
+    "animation": {
+      "style": "pop",
+      "paintingOrder": "engagement-reveal",
+      "unpaintedCellColor": "#FFFFFF",
+      "randomSeed": 42
+    },
+    "palette": {
+      "maxVisibleSwatches": 6
+    },
+    "quiz": {
+      "enabled": true,
+      "countdownSeconds": 2
+    },
+    "finalReveal": {
+      "imageSource": "original",
+      "transition": "magical-reveal",
+      "transitionDurationSeconds": 1,
+      "displayDurationSeconds": 4,
+      "hidePalette": true,
+      "hideProgressBar": true,
+      "enlargeArtwork": true,
+      "sparkles": true,
+      "celebrationSound": true,
+      "askFinalGuess": false,
+      "likePromptEnabled": false,
+      "letsRevealEnabled": false,
+      "separateCountdownClips": false
+    },
+    "celebration": {
+      "confetti": true
+    },
+    "engagement": {
+      "enabled": true,
+      "allowCommentRequests": false,
+      "likePromptEnabled": true
+    },
+    "audio": {
+      "soundtrack": {
+        "enabled": true,
+        "volume": 0.2,
+        "loop": true,
+        "fadeInSeconds": 0.3,
+        "fadeOutSeconds": 0.5,
+        "source": "local"
+      },
+      "painting": {
+        "sound": "soft-drop",
+        "volume": 0.18,
+        "pitchVariation": false,
+        "pitchVariationPercent": 0,
+        "volumeVariationPercent": 0,
+        "avoidConsecutiveRepeats": false,
+        "throttleOverlappingEvents": true,
+        "throttleMs": 150
+      },
+      "colorCompletion": {
+        "enabled": true
+      },
+      "celebration": {
+        "filePath": "audio/sfx/celebration.mp3",
+        "volume": 0.6
+      },
+      "finalReveal": {
+        "filePath": "audio/sfx/final-reveal.mp3",
+        "volume": 0.65
+      },
+      "narration": {
+        "enabled": true,
+        "source": "elevenlabs",
+        "libraryPath": "audio/narration"
+      },
+      "generation": {
+        "provider": "elevenlabs",
+        "enabled": true,
+        "mode": "auto-missing",
+        "generateMissingOnly": true,
+        "cacheLocalAssets": true,
+        "maxRequests": 180,
+        "narrationModel": "eleven_v4",
+        "sfxModel": "eleven_text_to_sound_v2",
+        "voices": {
+          "en-US": "cgSgspJ2msm6clMCkdW9",
+          "pt-BR": "cgSgspJ2msm6clMCkdW9"
+        }
+      },
+      "preventClipping": true
+    },
+    "export": {
+      "filenamePattern": "{projectId}-{locale}",
+      "thumbnail": true,
+      "publishingMetadata": true,
+      "contactSheet": true,
+      "overwriteExisting": true
+    }
+  },
+  "projects": [
+    {
+      "id": "christmas-santa",
+      "name": "Christmas Mystery — Santa Claus",
+      "imagePath": "christimas/01.png",
+      "outputDirectory": "christmas/santa",
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35 },
+      "imageProcessing": {
+        "maxColors": 16,
+        "grid": { "columns": 72, "rows": 124 }
+      },
+      "animation": { "revealMode": "mystery-reveal", "randomSeed": 101 },
+      "quiz": { "clueMilestonesPercent": [25, 55] },
+      "audio": { "narration": { "projectKey": "santa" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Santa Claus",
+          "question": "Can you guess this Christmas mystery?",
+          "clues": [
+            "He brings presents on a special night!",
+            "He has a big white beard and a red suit!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] He brings presents on a special night!",
+              "[playful] He has a big white beard and a red suit!"
+            ],
+            "reveal": "[excited] It's Santa Claus!",
+            "congratulations": "[excited] Merry Christmas! You got it!"
+          },
+          "congratulations": "Merry Christmas! You got it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Christmas Mystery Challenge | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Papai Noel",
+          "question": "Você consegue adivinhar este mistério de Natal?",
+          "clues": [
+            "Ele entrega presentes numa noite especial!",
+            "Tem uma barba branca bem grandona e um terno vermelho!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Ele entrega presentes numa noite especial!",
+              "[playful] Tem uma barba branca bem grandona e um terno vermelho!"
+            ],
+            "reveal": "[excited] É o Papai Noel!",
+            "congratulations": "[excited] Feliz Natal! Você acertou!"
+          },
+          "congratulations": "Feliz Natal! Você acertou!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Desafio Mistério de Natal | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "christmas-tree",
+      "name": "Christmas Mystery — Christmas Tree",
+      "imagePath": "christimas/02.png",
+      "outputDirectory": "christmas/tree",
+      "difficulty": "medium",
+      "video": { "durationSeconds": 30 },
+      "imageProcessing": {
+        "maxColors": 12,
+        "grid": { "columns": 56, "rows": 100 }
+      },
+      "animation": { "revealMode": "hidden-grid", "randomSeed": 102 },
+      "quiz": { "clueMilestonesPercent": [25, 55] },
+      "audio": { "narration": { "projectKey": "christmas-tree" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Christmas Tree",
+          "question": "Can you guess this Christmas mystery?",
+          "clues": [
+            "It stands tall and wears shiny decorations!",
+            "A bright star sparkles right on top!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] It stands tall and wears shiny decorations!",
+              "[playful] A bright star sparkles right on top!"
+            ],
+            "reveal": "[excited] It's a Christmas tree!",
+            "congratulations": "[excited] Great job! Merry Christmas!"
+          },
+          "congratulations": "Great job!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Guess the Christmas Surprise | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Árvore de Natal",
+          "question": "Você consegue adivinhar este mistério de Natal?",
+          "clues": [
+            "Fica bem altinha e usa enfeites brilhantes!",
+            "Tem uma estrelinha brilhando bem no topo!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Fica bem altinha e usa enfeites brilhantes!",
+              "[playful] Tem uma estrelinha brilhando bem no topo!"
+            ],
+            "reveal": "[excited] É uma árvore de Natal!",
+            "congratulations": "[excited] Muito bem! Feliz Natal!"
+          },
+          "congratulations": "Muito bem!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Adivinhe a Surpresa de Natal | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "christmas-reindeer",
+      "name": "Christmas Mystery — Reindeer",
+      "imagePath": "christimas/03.png",
+      "outputDirectory": "christmas/reindeer",
+      "difficulty": "medium",
+      "video": { "durationSeconds": 30 },
+      "imageProcessing": {
+        "maxColors": 12,
+        "grid": { "columns": 56, "rows": 100 }
+      },
+      "animation": { "revealMode": "hidden-grid", "randomSeed": 103 },
+      "quiz": { "clueMilestonesPercent": [25, 55] },
+      "audio": { "narration": { "projectKey": "reindeer" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Reindeer",
+          "question": "Can you guess this Christmas mystery?",
+          "clues": [
+            "It has antlers and loves the snow!",
+            "Its shiny red nose helps light the way!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] It has antlers and loves the snow!",
+              "[playful] Its shiny red nose helps light the way!"
+            ],
+            "reveal": "[excited] It's a reindeer!",
+            "congratulations": "[excited] Amazing! Merry Christmas!"
+          },
+          "congratulations": "Amazing!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Christmas Mystery Challenge | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Rena",
+          "question": "Você consegue adivinhar este mistério de Natal?",
+          "clues": [
+            "Tem chifres e adora a neve!",
+            "O nariz vermelhinho brilha pra iluminar o caminho!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Tem chifres e adora a neve!",
+              "[playful] O nariz vermelhinho brilha pra iluminar o caminho!"
+            ],
+            "reveal": "[excited] É uma rena!",
+            "congratulations": "[excited] Incrível! Feliz Natal!"
+          },
+          "congratulations": "Incrível!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Desafio Mistério de Natal | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "christmas-snowman",
+      "name": "Christmas Mystery — Snowman",
+      "imagePath": "christimas/04.png",
+      "outputDirectory": "christmas/snowman",
+      "difficulty": "medium",
+      "video": { "durationSeconds": 30 },
+      "imageProcessing": {
+        "maxColors": 12,
+        "grid": { "columns": 56, "rows": 100 }
+      },
+      "animation": { "revealMode": "hidden-grid", "randomSeed": 104 },
+      "quiz": { "clueMilestonesPercent": [25, 55] },
+      "audio": { "narration": { "projectKey": "snowman" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Snowman",
+          "question": "Can you guess this Christmas mystery?",
+          "clues": [
+            "It is built from fluffy white snowballs!",
+            "It wears a tall hat and a carrot for a nose!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] It is built from fluffy white snowballs!",
+              "[playful] It wears a tall hat and a carrot for a nose!"
+            ],
+            "reveal": "[excited] It's a snowman!",
+            "congratulations": "[excited] Awesome! Merry Christmas!"
+          },
+          "congratulations": "Awesome!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Guess the Christmas Surprise | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Boneco de Neve",
+          "question": "Você consegue adivinhar este mistério de Natal?",
+          "clues": [
+            "É feito de bolinhas de neve fofinhas!",
+            "Usa um chapéu alto e uma cenoura no nariz!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] É feito de bolinhas de neve fofinhas!",
+              "[playful] Usa um chapéu alto e uma cenoura no nariz!"
+            ],
+            "reveal": "[excited] É um boneco de neve!",
+            "congratulations": "[excited] Demais! Feliz Natal!"
+          },
+          "congratulations": "Demais!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Adivinhe a Surpresa de Natal | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "christmas-gingerbread",
+      "name": "Christmas Mystery — Gingerbread Man",
+      "imagePath": "christimas/05.png",
+      "outputDirectory": "christmas/gingerbread",
+      "difficulty": "medium",
+      "video": { "durationSeconds": 30 },
+      "imageProcessing": {
+        "maxColors": 14,
+        "grid": { "columns": 64, "rows": 112 }
+      },
+      "animation": { "revealMode": "hidden-grid", "randomSeed": 105 },
+      "quiz": { "clueMilestonesPercent": [25, 55] },
+      "audio": { "narration": { "projectKey": "gingerbread" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Gingerbread Man",
+          "question": "Can you guess this Christmas mystery?",
+          "clues": [
+            "It smells like warm cookies from the oven!",
+            "It has candy buttons and sweet icing!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] It smells like warm cookies from the oven!",
+              "[playful] It has candy buttons and sweet icing!"
+            ],
+            "reveal": "[excited] It's a gingerbread man!",
+            "congratulations": "[excited] Yummy job! Merry Christmas!"
+          },
+          "congratulations": "Yummy job!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Christmas Mystery Challenge | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Homem de Biscoito",
+          "question": "Você consegue adivinhar este mistério de Natal?",
+          "clues": [
+            "Cheira a bolacha quentinha saindo do forno!",
+            "Tem botões de doce e glacê bem docinho!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Cheira a bolacha quentinha saindo do forno!",
+              "[playful] Tem botões de doce e glacê bem docinho!"
+            ],
+            "reveal": "[excited] É o homem de biscoito!",
+            "congratulations": "[excited] Que delícia! Feliz Natal!"
+          },
+          "congratulations": "Que delícia!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Desafio Mistério de Natal | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "christmas-presents",
+      "name": "Christmas Mystery — Christmas Presents",
+      "imagePath": "christimas/06.png",
+      "outputDirectory": "christmas/presents",
+      "difficulty": "medium",
+      "video": { "durationSeconds": 30 },
+      "imageProcessing": {
+        "maxColors": 14,
+        "grid": { "columns": 64, "rows": 112 }
+      },
+      "animation": { "revealMode": "hidden-grid", "randomSeed": 106 },
+      "quiz": { "clueMilestonesPercent": [25, 55] },
+      "audio": { "narration": { "projectKey": "presents" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Christmas Presents",
+          "question": "Can you guess this Christmas mystery?",
+          "clues": [
+            "They hide under the tree on Christmas morning!",
+            "They are wrapped with bows and ribbons!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] They hide under the tree on Christmas morning!",
+              "[playful] They are wrapped with bows and ribbons!"
+            ],
+            "reveal": "[excited] It's Christmas presents!",
+            "congratulations": "[excited] You got it! Merry Christmas!"
+          },
+          "congratulations": "You got it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Guess the Christmas Surprise | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Presentes de Natal",
+          "question": "Você consegue adivinhar este mistério de Natal?",
+          "clues": [
+            "Ficam escondidos debaixo da árvore no Natal!",
+            "Vêm embrulhados com laços e fitas!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Ficam escondidos debaixo da árvore no Natal!",
+              "[playful] Vêm embrulhados com laços e fitas!"
+            ],
+            "reveal": "[excited] São os presentes de Natal!",
+            "congratulations": "[excited] Você acertou! Feliz Natal!"
+          },
+          "congratulations": "Você acertou!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Adivinhe a Surpresa de Natal | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "christmas-elf",
+      "name": "Christmas Mystery — Christmas Elf",
+      "imagePath": "christimas/07.png",
+      "outputDirectory": "christmas/elf",
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35 },
+      "imageProcessing": {
+        "maxColors": 16,
+        "grid": { "columns": 72, "rows": 124 }
+      },
+      "animation": { "revealMode": "mystery-reveal", "randomSeed": 107 },
+      "quiz": { "clueMilestonesPercent": [40, 70] },
+      "audio": { "narration": { "projectKey": "elf" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Christmas Elf",
+          "question": "Can you guess this Christmas mystery?",
+          "clues": [
+            "This little helper makes toys all year!",
+            "Pointy ears and a jingly hat give it away!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] This little helper makes toys all year!",
+              "[playful] Pointy ears and a jingly hat give it away!"
+            ],
+            "reveal": "[excited] It's a Christmas elf!",
+            "congratulations": "[excited] Super job! Merry Christmas!"
+          },
+          "congratulations": "Super job!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Hard Christmas Mystery | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Duende de Natal",
+          "question": "Você consegue adivinhar este mistério de Natal?",
+          "clues": [
+            "Esse ajudantezinho faz brinquedos o ano inteiro!",
+            "Orelhinhas pontudas e um chapéu com sininho!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Esse ajudantezinho faz brinquedos o ano inteiro!",
+              "[playful] Orelhinhas pontudas e um chapéu com sininho!"
+            ],
+            "reveal": "[excited] É um duende de Natal!",
+            "congratulations": "[excited] Mandou bem! Feliz Natal!"
+          },
+          "congratulations": "Mandou bem!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Mistério de Natal Difícil | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "christmas-candy-cane",
+      "name": "Christmas Mystery — Candy Cane",
+      "imagePath": "christimas/08.png",
+      "outputDirectory": "christmas/candy-cane",
+      "difficulty": "medium",
+      "video": { "durationSeconds": 30 },
+      "imageProcessing": {
+        "maxColors": 12,
+        "grid": { "columns": 56, "rows": 100 }
+      },
+      "animation": { "revealMode": "hidden-grid", "randomSeed": 108 },
+      "quiz": { "clueMilestonesPercent": [25, 55] },
+      "audio": { "narration": { "projectKey": "candy-cane" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Candy Cane",
+          "question": "Can you guess this Christmas mystery?",
+          "clues": [
+            "It is sweet and shaped like a shepherd's hook!",
+            "It has yummy red and white stripes!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] It is sweet and shaped like a shepherd's hook!",
+              "[playful] It has yummy red and white stripes!"
+            ],
+            "reveal": "[excited] It's a candy cane!",
+            "congratulations": "[excited] Sweet! Merry Christmas!"
+          },
+          "congratulations": "Sweet!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Guess the Christmas Surprise | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Bengala Doce",
+          "question": "Você consegue adivinhar este mistério de Natal?",
+          "clues": [
+            "É docinha e tem formato de gancho!",
+            "Tem listrinhas vermelhas e brancas gostosas!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] É docinha e tem formato de gancho!",
+              "[playful] Tem listrinhas vermelhas e brancas gostosas!"
+            ],
+            "reveal": "[excited] É uma bengala doce!",
+            "congratulations": "[excited] Que doce! Feliz Natal!"
+          },
+          "congratulations": "Que doce!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Adivinhe a Surpresa de Natal | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "christmas-sleigh",
+      "name": "Christmas Mystery — Santa's Sleigh",
+      "imagePath": "christimas/09.png",
+      "outputDirectory": "christmas/sleigh",
+      "difficulty": "medium",
+      "video": { "durationSeconds": 30 },
+      "imageProcessing": {
+        "maxColors": 14,
+        "grid": { "columns": 64, "rows": 112 }
+      },
+      "animation": { "revealMode": "hidden-grid", "randomSeed": 109 },
+      "quiz": { "clueMilestonesPercent": [25, 55] },
+      "audio": { "narration": { "projectKey": "sleigh" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Santa's Sleigh",
+          "question": "Can you guess this Christmas mystery?",
+          "clues": [
+            "It flies through the night sky with a big sack!",
+            "It slides on golden runners over the snow!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] It flies through the night sky with a big sack!",
+              "[playful] It slides on golden runners over the snow!"
+            ],
+            "reveal": "[excited] It's Santa's sleigh!",
+            "congratulations": "[excited] Fantastic! Merry Christmas!"
+          },
+          "congratulations": "Fantastic!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Christmas Mystery Challenge | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Trenó do Papai Noel",
+          "question": "Você consegue adivinhar este mistério de Natal?",
+          "clues": [
+            "Ele voa pela noite com um saco bem cheio!",
+            "Desliza na neve com corredores dourados!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Ele voa pela noite com um saco bem cheio!",
+              "[playful] Desliza na neve com corredores dourados!"
+            ],
+            "reveal": "[excited] É o trenó do Papai Noel!",
+            "congratulations": "[excited] Fantástico! Feliz Natal!"
+          },
+          "congratulations": "Fantástico!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Desafio Mistério de Natal | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "christmas-train",
+      "name": "Christmas Mystery — Christmas Train",
+      "imagePath": "christimas/10.png",
+      "outputDirectory": "christmas/train",
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35 },
+      "imageProcessing": {
+        "maxColors": 16,
+        "grid": { "columns": 72, "rows": 124 }
+      },
+      "animation": { "revealMode": "mystery-reveal", "randomSeed": 110 },
+      "quiz": { "clueMilestonesPercent": [40, 70] },
+      "audio": { "narration": { "projectKey": "christmas-train" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Christmas Train",
+          "question": "Can you guess this Christmas mystery?",
+          "clues": [
+            "It chugs along with wheels and a smoky chimney!",
+            "It carries colorful gifts through the snowy night!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] It chugs along with wheels and a smoky chimney!",
+              "[playful] It carries colorful gifts through the snowy night!"
+            ],
+            "reveal": "[excited] It's a Christmas train!",
+            "congratulations": "[excited] All aboard! Merry Christmas!"
+          },
+          "congratulations": "All aboard!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Hard Christmas Mystery | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Trem de Natal",
+          "question": "Você consegue adivinhar este mistério de Natal?",
+          "clues": [
+            "Ele anda nos trilhos com rodas e uma chaminé fumegante!",
+            "Leva presentes coloridos pela noite nevada!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Ele anda nos trilhos com rodas e uma chaminé fumegante!",
+              "[playful] Leva presentes coloridos pela noite nevada!"
+            ],
+            "reveal": "[excited] É um trem de Natal!",
+            "congratulations": "[excited] Embarque! Feliz Natal!"
+          },
+          "congratulations": "Embarque!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Mistério de Natal Difícil | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "christmas-village",
+      "name": "Christmas Mystery — Christmas Village",
+      "imagePath": "christimas/11.png",
+      "outputDirectory": "christmas/village",
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35, "showDifficultyBadge": false },
+      "imageProcessing": {
+        "maxColors": 16,
+        "grid": { "columns": 72, "rows": 124 }
+      },
+      "animation": {
+        "revealMode": "mystery-reveal",
+        "paintingOrder": "engagement-reveal",
+        "randomSeed": 111
+      },
+      "quiz": { "clueMilestonesPercent": [25, 50, 75] },
+      "audio": { "narration": { "projectKey": "christmas-village" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Christmas Village",
+          "question": "Can you guess this Christmas mystery?",
+          "clues": [
+            "Something magical is glowing in the snowy night!",
+            "Warm windows light up little houses!",
+            "Look for a decorated tree and a tall bell tower!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Something magical is glowing in the snowy night!",
+              "[playful] Warm windows light up little houses!",
+              "[enthusiastic] [suspenseful] Look for a decorated tree and a tall bell tower!"
+            ],
+            "reveal": "[excited] It's a Christmas village!",
+            "congratulations": "[excited] Merry Christmas! You got it!"
+          },
+          "congratulations": "Amazing! You did it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Hard Christmas Mystery | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Vila de Natal",
+          "question": "Você consegue adivinhar este mistério de Natal?",
+          "clues": [
+            "Tem algo mágico brilhando nesta noite de neve!",
+            "Janelinhas iluminadas acendem as casinhas!",
+            "Veja a árvore enfeitada e a torre!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Tem algo mágico brilhando nesta noite de neve!",
+              "[playful] Janelinhas iluminadas acendem as casinhas!",
+              "[enthusiastic] [suspenseful] Veja a árvore enfeitada e a torre!"
+            ],
+            "reveal": "[excited] É uma vila de Natal!",
+            "congratulations": "[excited] Feliz Natal! Você acertou!"
+          },
+          "congratulations": "Incrível! Você conseguiu!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Mistério de Natal Difícil | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "christmas-santas-workshop",
+      "name": "Christmas Mystery — Santa's Workshop",
+      "imagePath": "christimas/12.png",
+      "outputDirectory": "christmas/santas-workshop",
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35, "showDifficultyBadge": false },
+      "imageProcessing": {
+        "maxColors": 16,
+        "grid": { "columns": 72, "rows": 124 }
+      },
+      "animation": {
+        "revealMode": "mystery-reveal",
+        "paintingOrder": "engagement-reveal",
+        "randomSeed": 112
+      },
+      "quiz": { "clueMilestonesPercent": [25, 50, 75] },
+      "audio": { "narration": { "projectKey": "santas-workshop" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Santa's Workshop",
+          "question": "Can you guess this Christmas mystery?",
+          "clues": [
+            "It's a busy, cheerful place full of holiday surprises!",
+            "Little helpers make toys and presents!",
+            "Toys and gifts cover the wooden workbench!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] It's a busy, cheerful place full of holiday surprises!",
+              "[playful] Little helpers make toys and presents!",
+              "[enthusiastic] [suspenseful] Toys and gifts cover the wooden workbench!"
+            ],
+            "reveal": "[excited] It's Santa's workshop!",
+            "congratulations": "[excited] Merry Christmas! You got it!"
+          },
+          "congratulations": "Amazing! You did it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Hard Christmas Mystery | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Oficina do Papai Noel",
+          "question": "Você consegue adivinhar este mistério de Natal?",
+          "clues": [
+            "É um lugar animado e cheio de surpresas de Natal!",
+            "Ajudantes fazem brinquedos e presentes!",
+            "Presentes coloridos na bancada!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] É um lugar animado e cheio de surpresas de Natal!",
+              "[playful] Ajudantes fazem brinquedos e presentes!",
+              "[enthusiastic] [suspenseful] Presentes coloridos na bancada!"
+            ],
+            "reveal": "[excited] É a oficina do Papai Noel!",
+            "congratulations": "[excited] Feliz Natal! Você acertou!"
+          },
+          "congratulations": "Incrível! Você conseguiu!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Mistério de Natal Difícil | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "christmas-stocking",
+      "name": "Christmas Mystery — Christmas Stocking",
+      "imagePath": "christimas/13.png",
+      "outputDirectory": "christmas/stocking",
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35, "showDifficultyBadge": false },
+      "imageProcessing": {
+        "maxColors": 16,
+        "grid": { "columns": 72, "rows": 124 }
+      },
+      "animation": {
+        "revealMode": "mystery-reveal",
+        "paintingOrder": "engagement-reveal",
+        "randomSeed": 113
+      },
+      "quiz": { "clueMilestonesPercent": [25, 50, 75] },
+      "recognition": {
+        "subject": "Christmas Stocking",
+        "regions": [
+          { "name": "mantel garland and candles", "importance": 8, "x": 0.00, "y": 0.00, "w": 1.00, "h": 0.18 },
+          { "name": "left hanging ornament", "importance": 14, "x": 0.00, "y": 0.20, "w": 0.15, "h": 0.17 },
+          { "name": "right hanging ornament", "importance": 14, "x": 0.88, "y": 0.20, "w": 0.12, "h": 0.17 },
+          { "name": "fireplace and flames", "importance": 10, "x": 0.00, "y": 0.42, "w": 0.34, "h": 0.44 },
+          { "name": "brick wall", "importance": 10, "x": 0.80, "y": 0.32, "w": 0.20, "h": 0.40 },
+          { "name": "presents on the floor", "importance": 16, "x": 0.50, "y": 0.73, "w": 0.50, "h": 0.27 },
+          { "name": "rug and holly", "importance": 12, "x": 0.00, "y": 0.86, "w": 0.54, "h": 0.14 },
+          { "name": "stocking hanging loop", "importance": 90, "x": 0.54, "y": 0.13, "w": 0.19, "h": 0.17 },
+          { "name": "surprises in the stocking opening", "importance": 96, "x": 0.19, "y": 0.17, "w": 0.70, "h": 0.20 },
+          { "name": "stocking opening and white cuff", "importance": 100, "x": 0.24, "y": 0.31, "w": 0.65, "h": 0.17 },
+          { "name": "stocking body and silhouette", "importance": 100, "x": 0.08, "y": 0.45, "w": 0.75, "h": 0.41 }
+        ]
+      },
+      "audio": { "narration": { "projectKey": "christmas-stocking" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Christmas Stocking",
+          "question": "Can you guess this Christmas mystery?",
+          "clues": [
+            "I hide little surprises inside.",
+            "You might find me hanging near a fireplace.",
+            "Santa fills me with treats on Christmas Eve."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] I hide little surprises inside.",
+              "[playful] You might find me hanging near a fireplace.",
+              "[enthusiastic] [suspenseful] Santa fills me with treats on Christmas Eve."
+            ],
+            "reveal": "[excited] It's a Christmas stocking!",
+            "congratulations": "[excited] Merry Christmas! You got it!"
+          },
+          "congratulations": "Amazing! You did it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Hard Christmas Mystery | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Meia de Natal",
+          "question": "Você consegue adivinhar este mistério de Natal?",
+          "clues": [
+            "Eu escondo pequenas surpresas.",
+            "Eu fico pendurada perto da lareira.",
+            "O Papai Noel me enche de doces na noite de Natal."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Eu escondo pequenas surpresas.",
+              "[playful] Eu fico pendurada perto da lareira.",
+              "[enthusiastic] [suspenseful] O Papai Noel me enche de doces na noite de Natal."
+            ],
+            "reveal": "[excited] É uma meia de Natal!",
+            "congratulations": "[excited] Feliz Natal! Você acertou!"
+          },
+          "congratulations": "Incrível! Você conseguiu!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Mistério de Natal Difícil | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "christmas-family-dinner",
+      "name": "Christmas Mystery — Christmas Family Dinner",
+      "imagePath": "christimas/14.png",
+      "outputDirectory": "christmas/family-dinner",
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35, "showDifficultyBadge": false },
+      "imageProcessing": {
+        "maxColors": 16,
+        "grid": { "columns": 72, "rows": 124 }
+      },
+      "animation": {
+        "revealMode": "mystery-reveal",
+        "paintingOrder": "engagement-reveal",
+        "randomSeed": 114
+      },
+      "quiz": { "clueMilestonesPercent": [25, 50, 75] },
+      "recognition": {
+        "subject": "Christmas Family Dinner",
+        "regions": [
+          { "name": "window and snowy night", "importance": 6, "x": 0.08, "y": 0.08, "w": 0.43, "h": 0.34 },
+          { "name": "wreath above the window", "importance": 12, "x": 0.24, "y": 0.00, "w": 0.34, "h": 0.14 },
+          { "name": "left curtain", "importance": 6, "x": 0.00, "y": 0.00, "w": 0.13, "h": 0.43 },
+          { "name": "right curtain", "importance": 6, "x": 0.49, "y": 0.06, "w": 0.13, "h": 0.24 },
+          { "name": "christmas tree and decorations", "importance": 20, "x": 0.55, "y": 0.00, "w": 0.45, "h": 0.46 },
+          { "name": "family gathered at the table", "importance": 100, "x": 0.00, "y": 0.21, "w": 1.00, "h": 0.40 },
+          { "name": "father face and santa hat", "importance": 100, "x": 0.00, "y": 0.21, "w": 0.32, "h": 0.25 },
+          { "name": "mother face and santa hat", "importance": 100, "x": 0.66, "y": 0.25, "w": 0.34, "h": 0.25 },
+          { "name": "children faces", "importance": 100, "x": 0.02, "y": 0.35, "w": 0.96, "h": 0.27 },
+          { "name": "dining table and central christmas meal", "importance": 98, "x": 0.00, "y": 0.55, "w": 1.00, "h": 0.45 },
+          { "name": "roast turkey at the center of the table", "importance": 100, "x": 0.29, "y": 0.54, "w": 0.43, "h": 0.20 }
+        ]
+      },
+      "audio": { "narration": { "projectKey": "christmas-family-dinner" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Christmas Family Dinner",
+          "question": "Can you guess this Christmas mystery?",
+          "clues": [
+            "Everyone comes together for this special moment.",
+            "The table is filled with delicious food.",
+            "Families share this festive meal at Christmas."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Everyone comes together for this special moment.",
+              "[playful] The table is filled with delicious food.",
+              "[enthusiastic] [suspenseful] Families share this festive meal at Christmas."
+            ],
+            "reveal": "[excited] It's a Christmas family dinner!",
+            "congratulations": "[excited] Merry Christmas! You got it!"
+          },
+          "congratulations": "Amazing! You did it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Hard Christmas Mystery | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Ceia de Natal",
+          "question": "Você consegue adivinhar este mistério de Natal?",
+          "clues": [
+            "Todos se reúnem para este momento especial.",
+            "A mesa está cheia de comidas deliciosas.",
+            "As famílias compartilham esta refeição no Natal."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Todos se reúnem para este momento especial.",
+              "[playful] A mesa está cheia de comidas deliciosas.",
+              "[enthusiastic] [suspenseful] As famílias compartilham esta refeição no Natal."
+            ],
+            "reveal": "[excited] É a ceia de Natal!",
+            "congratulations": "[excited] Feliz Natal! Você acertou!"
+          },
+          "congratulations": "Incrível! Você conseguiu!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Mistério de Natal Difícil | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "christmas-chimney",
+      "name": "Christmas Mystery — Christmas Chimney",
+      "imagePath": "christimas/15.png",
+      "outputDirectory": "christmas/chimney",
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35, "showDifficultyBadge": false },
+      "imageProcessing": {
+        "maxColors": 16,
+        "grid": { "columns": 72, "rows": 124 }
+      },
+      "animation": {
+        "revealMode": "mystery-reveal",
+        "paintingOrder": "engagement-reveal",
+        "randomSeed": 115
+      },
+      "quiz": { "clueMilestonesPercent": [25, 50, 75] },
+      "recognition": {
+        "subject": "Christmas Chimney",
+        "regions": [
+          { "name": "night sky moon and stars", "importance": 5, "x": 0.00, "y": 0.00, "w": 1.00, "h": 0.30 },
+          { "name": "left snowy pines", "importance": 8, "x": 0.00, "y": 0.25, "w": 0.18, "h": 0.36 },
+          { "name": "right snowy pines", "importance": 8, "x": 0.81, "y": 0.24, "w": 0.19, "h": 0.36 },
+          { "name": "snowy rooftop and house", "importance": 6, "x": 0.00, "y": 0.56, "w": 1.00, "h": 0.44 },
+          { "name": "presents on the roof", "importance": 32, "x": 0.55, "y": 0.58, "w": 0.42, "h": 0.22 },
+          { "name": "santa boots and red trousers", "importance": 100, "x": 0.20, "y": 0.11, "w": 0.65, "h": 0.25 },
+          { "name": "left santa boot", "importance": 100, "x": 0.20, "y": 0.13, "w": 0.29, "h": 0.13 },
+          { "name": "right santa boot", "importance": 100, "x": 0.54, "y": 0.11, "w": 0.31, "h": 0.15 },
+          { "name": "snow on top of the chimney", "importance": 96, "x": 0.13, "y": 0.34, "w": 0.75, "h": 0.12 },
+          { "name": "chimney brick structure", "importance": 100, "x": 0.18, "y": 0.44, "w": 0.62, "h": 0.32 },
+          { "name": "chimney garland and bow", "importance": 94, "x": 0.17, "y": 0.47, "w": 0.64, "h": 0.14 }
+        ]
+      },
+      "audio": { "narration": { "projectKey": "christmas-chimney" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Christmas Chimney",
+          "question": "Can you guess this Christmas mystery?",
+          "clues": [
+            "You can find me high above the ground.",
+            "I help smoke escape from the house.",
+            "Santa uses me to enter on Christmas Eve."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] You can find me high above the ground.",
+              "[playful] I help smoke escape from the house.",
+              "[enthusiastic] [suspenseful] Santa uses me to enter on Christmas Eve."
+            ],
+            "reveal": "[excited] It's a Christmas chimney!",
+            "congratulations": "[excited] Merry Christmas! You got it!"
+          },
+          "congratulations": "Amazing! You did it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Hard Christmas Mystery | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Chaminé de Natal",
+          "question": "Você consegue adivinhar este mistério de Natal?",
+          "clues": [
+            "Você pode me encontrar bem no alto.",
+            "Eu ajudo a fumaça a sair da casa.",
+            "O Papai Noel me usa para entrar na noite de Natal."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Você pode me encontrar bem no alto.",
+              "[playful] Eu ajudo a fumaça a sair da casa.",
+              "[enthusiastic] [suspenseful] O Papai Noel me usa para entrar na noite de Natal."
+            ],
+            "reveal": "[excited] É uma chaminé de Natal!",
+            "congratulations": "[excited] Feliz Natal! Você acertou!"
+          },
+          "congratulations": "Incrível! Você conseguiu!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Mistério de Natal Difícil | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "christmas-kids-opening-presents",
+      "name": "Christmas Mystery — Kids Opening Christmas Presents",
+      "imagePath": "christimas/16.png",
+      "outputDirectory": "christmas/kids-opening-presents",
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35, "showDifficultyBadge": false },
+      "imageProcessing": {
+        "maxColors": 16,
+        "grid": { "columns": 72, "rows": 124 }
+      },
+      "animation": {
+        "revealMode": "mystery-reveal",
+        "paintingOrder": "engagement-reveal",
+        "randomSeed": 117
+      },
+      "quiz": { "clueMilestonesPercent": [25, 50, 75] },
+      "recognition": {
+        "subject": "Kids Opening Christmas Presents",
+        "regions": [
+          { "name": "window wreath and snowy view", "importance": 7, "x": 0.00, "y": 0.00, "w": 0.44, "h": 0.38 },
+          { "name": "left curtain", "importance": 6, "x": 0.00, "y": 0.00, "w": 0.10, "h": 0.40 },
+          { "name": "christmas tree and decorations", "importance": 18, "x": 0.42, "y": 0.00, "w": 0.44, "h": 0.42 },
+          { "name": "fireplace mantel and stocking", "importance": 10, "x": 0.82, "y": 0.00, "w": 0.18, "h": 0.42 },
+          { "name": "foreground wrapping paper and presents", "importance": 28, "x": 0.00, "y": 0.74, "w": 1.00, "h": 0.26 },
+          { "name": "children faces and expressions", "importance": 100, "x": 0.00, "y": 0.32, "w": 1.00, "h": 0.36 },
+          { "name": "gift opening actions", "importance": 98, "x": 0.20, "y": 0.54, "w": 0.76, "h": 0.25 }
+        ]
+      },
+      "audio": { "narration": { "projectKey": "christmas-kids-opening-presents" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Kids Opening Christmas Presents",
+          "question": "Can you guess this Christmas mystery?",
+          "clues": [
+            "Everyone has been waiting for this moment.",
+            "Colorful paper and ribbons are everywhere.",
+            "Children discover their Christmas surprises."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Everyone has been waiting for this moment.",
+              "[playful] Colorful paper and ribbons are everywhere.",
+              "[enthusiastic] [suspenseful] Children discover their Christmas surprises."
+            ],
+            "reveal": "[excited] It's kids opening Christmas presents!",
+            "congratulations": "[excited] Merry Christmas! You got it!"
+          },
+          "congratulations": "Amazing! You did it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Hard Christmas Mystery | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Crianças Abrindo Presentes de Natal",
+          "question": "Você consegue adivinhar este mistério de Natal?",
+          "clues": [
+            "Todos estavam esperando por este momento.",
+            "Há papéis coloridos e laços por toda parte.",
+            "As crianças descobrem suas surpresas de Natal."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Todos estavam esperando por este momento.",
+              "[playful] Há papéis coloridos e laços por toda parte.",
+              "[enthusiastic] [suspenseful] As crianças descobrem suas surpresas de Natal."
+            ],
+            "reveal": "[excited] São crianças abrindo presentes de Natal!",
+            "congratulations": "[excited] Feliz Natal! Você acertou!"
+          },
+          "congratulations": "Incrível! Você conseguiu!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Mistério de Natal Difícil | Pixel Reveal"
+        }
+      }
+    },
+    {
+      "id": "christmas-santas-delivery",
+      "name": "Christmas Mystery — Santa's Christmas Delivery",
+      "imagePath": "christimas/17.png",
+      "outputDirectory": "christmas/santas-delivery",
+      "difficulty": "hard",
+      "video": { "durationSeconds": 35, "showDifficultyBadge": false },
+      "imageProcessing": {
+        "maxColors": 16,
+        "grid": { "columns": 72, "rows": 124 }
+      },
+      "animation": {
+        "revealMode": "mystery-reveal",
+        "paintingOrder": "engagement-reveal",
+        "randomSeed": 117
+      },
+      "quiz": { "clueMilestonesPercent": [25, 50, 75] },
+      "recognition": {
+        "subject": "Santa's Christmas Delivery",
+        "regions": [
+          { "name": "fireplace wreath and stockings", "importance": 7, "x": 0.00, "y": 0.00, "w": 0.34, "h": 0.52 },
+          { "name": "window and night sky", "importance": 6, "x": 0.35, "y": 0.00, "w": 0.39, "h": 0.30 },
+          { "name": "curtains", "importance": 6, "x": 0.25, "y": 0.00, "w": 0.18, "h": 0.27 },
+          { "name": "christmas tree and decorations", "importance": 16, "x": 0.58, "y": 0.00, "w": 0.42, "h": 0.54 },
+          { "name": "cookies and milk", "importance": 18, "x": 0.47, "y": 0.78, "w": 0.53, "h": 0.22 },
+          { "name": "santa", "importance": 100, "x": 0.00, "y": 0.27, "w": 0.60, "h": 0.44 },
+          { "name": "elf beside the christmas tree", "importance": 100, "x": 0.68, "y": 0.47, "w": 0.32, "h": 0.34 },
+          { "name": "gift delivery action", "importance": 98, "x": 0.38, "y": 0.48, "w": 0.55, "h": 0.30 },
+          { "name": "santa gift sack", "importance": 78, "x": 0.00, "y": 0.68, "w": 0.49, "h": 0.32 }
+        ]
+      },
+      "audio": { "narration": { "projectKey": "christmas-santas-delivery" } },
+      "localizations": {
+        "en-US": {
+          "answer": "Santa's Christmas Delivery",
+          "question": "Can you guess this Christmas mystery?",
+          "clues": [
+            "Magic happens while everyone is asleep.",
+            "A little helper works by the Christmas tree.",
+            "Surprises are left before Christmas morning."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Magic happens while everyone is asleep.",
+              "[playful] A little helper works by the Christmas tree.",
+              "[enthusiastic] [suspenseful] Surprises are left before Christmas morning."
+            ],
+            "reveal": "[excited] It's Santa's Christmas delivery!",
+            "congratulations": "[excited] Merry Christmas! You got it!"
+          },
+          "congratulations": "Amazing! You did it!",
+          "outroMessage": "Don't forget to subscribe!",
+          "title": "Hard Christmas Mystery | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "A Entrega de Presentes do Papai Noel",
+          "question": "Você consegue adivinhar este mistério de Natal?",
+          "clues": [
+            "Algo mágico acontece enquanto todos dormem.",
+            "Um ajudante trabalha perto da árvore de Natal.",
+            "Surpresas chegam antes da manhã de Natal."
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Algo mágico acontece enquanto todos dormem.",
+              "[playful] Um ajudante trabalha perto da árvore de Natal.",
+              "[enthusiastic] [suspenseful] Surpresas chegam antes da manhã de Natal."
+            ],
+            "reveal": "[excited] É a entrega de presentes do Papai Noel!",
+            "congratulations": "[excited] Feliz Natal! Você acertou!"
+          },
+          "congratulations": "Incrível! Você conseguiu!",
+          "outroMessage": "Não esqueça de se inscrever!",
+          "title": "Mistério de Natal Difícil | Pixel Reveal"
+        }
+      }
+    }
+  ]
+}

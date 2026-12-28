@@ -1,5 +1,10 @@
 package com.pixelreveal.project;
 
+import com.pixelreveal.batch.BatchPathService;
+import com.pixelreveal.common.ApiException;
+import com.pixelreveal.rendering.OriginalArtworkService;
+import com.pixelreveal.narration.NarrationLibrary;
+import com.pixelreveal.project.model.ProjectModels.AudioSettings;
 import com.pixelreveal.project.model.ProjectModels.Challenge;
 import com.pixelreveal.project.model.ProjectModels.CreateProjectRequest;
 import com.pixelreveal.project.model.ProjectModels.Project;
@@ -10,11 +15,16 @@ import jakarta.validation.constraints.NotBlank;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.imageio.ImageIO;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
@@ -24,10 +34,17 @@ import java.util.Map;
 public class ProjectController {
     private final ProjectService projects;
     private final TimelineGenerator timelines;
+    private final NarrationLibrary narration;
+    private final OriginalArtworkService originals;
+    private final BatchPathService paths;
 
-    public ProjectController(ProjectService projects, TimelineGenerator timelines) {
+    public ProjectController(ProjectService projects, TimelineGenerator timelines, NarrationLibrary narration,
+                             OriginalArtworkService originals, BatchPathService paths) {
         this.projects = projects;
         this.timelines = timelines;
+        this.narration = narration;
+        this.originals = originals;
+        this.paths = paths;
     }
 
     @PostMapping
@@ -108,6 +125,58 @@ public class ProjectController {
     @GetMapping("/{id}/timeline")
     public Timeline timeline(@PathVariable String id, @RequestParam(defaultValue = "en-US") String language) {
         return timelines.generate(projects.get(id), language);
+    }
+
+    /** Local narration clip referenced by a {@code NARRATION_PLAYED} timeline event (same file the export mixes). */
+    @GetMapping(value = "/{id}/narration/{language}/{group}/{file}", produces = "audio/wav")
+    public ResponseEntity<Resource> narrationClip(@PathVariable String id, @PathVariable String language,
+                                                  @PathVariable String group, @PathVariable String file) {
+        Project project = projects.get(id);
+        AudioSettings audio = project.challenges.isEmpty() ? null : project.challenges.getFirst().audio;
+        if (!NarrationLibrary.usesLocal(audio)
+                || !("common".equals(group) || group.equals(audio.narrationProjectKey))) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "Narration clip not available");
+        }
+        var clip = narration.resolveClip(audio, language, group + "/" + file)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Narration clip not available"));
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CACHE_CONTROL, "no-cache")
+                .contentType(MediaType.parseMediaType("audio/wav"))
+                .body(new FileSystemResource(clip.file()));
+    }
+
+    /** Original artwork cropped to the pixel grid's content box (what the final reveal transforms into). */
+    @GetMapping(value = "/{id}/challenges/{challengeId}/original", produces = MediaType.IMAGE_PNG_VALUE)
+    public ResponseEntity<byte[]> originalArtwork(@PathVariable String id, @PathVariable String challengeId) throws IOException {
+        Project project = projects.get(id);
+        Challenge challenge = project.challenges.stream().filter(c -> c.id.equals(challengeId)).findFirst()
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Challenge not found"));
+        var art = originals.forChallenge(project, challenge)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Original artwork not available"));
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        ImageIO.write(art.image(), "PNG", out);
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CACHE_CONTROL, "no-cache")
+                .contentType(MediaType.IMAGE_PNG)
+                .body(out.toByteArray());
+    }
+
+    /** The local soundtrack file the export mixes (only files inside the trusted resource root). */
+    @GetMapping(value = "/{id}/soundtrack", produces = "audio/wav")
+    public ResponseEntity<Resource> soundtrack(@PathVariable String id) {
+        Project project = projects.get(id);
+        AudioSettings audio = project.challenges.isEmpty() ? null : project.challenges.getFirst().audio;
+        if (audio == null || audio.backgroundMusicFile == null || audio.backgroundMusicFile.isBlank()) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "No soundtrack file configured");
+        }
+        Path file = Path.of(audio.backgroundMusicFile).toAbsolutePath().normalize();
+        if (!paths.isWithinTrusted(file) || !Files.isRegularFile(file)) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "Soundtrack not available");
+        }
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CACHE_CONTROL, "no-cache")
+                .contentType(MediaType.parseMediaType("audio/wav"))
+                .body(new FileSystemResource(file));
     }
 
     @GetMapping("/{id}/export")

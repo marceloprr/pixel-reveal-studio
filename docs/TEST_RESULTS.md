@@ -6,38 +6,35 @@ Date: 2026-12-08
 
 ```text
 ./mvnw test
-Tests run: 8 (unit + FfmpegRenderIntegrationTest), Failures: 0, Errors: 0
 ```
 
 Validated:
 
-- Median-cut quantization
-- Deterministic painting order
-- Image → numbered grid
-- Procedural WAV generation
+- Median-cut quantization + crisp cartoon downsample
+- Non-paintable worksheet paper around subjects
+- ENGAGEMENT_REVEAL painting order
+- Deterministic timeline + short-form 25s pacing
+- Procedural WAV + kids BGM bed
 - Localization EN/PT-BR
 - Made for Kids engagement restrictions
 - FFmpeg MP4 encode + AAC mux + ffprobe
+- Offline deliverable render (`DinosaurChallengeDeliverableTest`)
 
 ## Frontend
 
 ```text
 npm test
-Test Files 1 passed
-```
-
-```text
 npm run build
-Production build succeeded
 ```
 
-## Sample dinosaur render
+## Kids-quality dinosaur deliverables
 
 | File | Resolution | FPS | Video | Audio | Duration |
 |------|------------|-----|-------|-------|----------|
-| dinosaur-challenge-en-US.mp4 | 1080×1920 | 30 | H.264 | AAC | ~38s |
-| dinosaur-challenge-pt-BR.mp4 | 1080×1920 | 30 | H.264 | AAC | ~38s |
+| samples/dinosaur-challenge/Dinosaur_Challenge-en-US.mp4 | 1080×1920 | 30 | H.264 | AAC | 25.0s |
+| samples/dinosaur-challenge/Dinosaur_Challenge-pt-BR.mp4 | 1080×1920 | 30 | H.264 | AAC | 25.0s |
+| samples/dinosaur-challenge/Dinosaur_Challenge-ContactSheet.png | contact sheet | — | — | — | 10 stage frames |
 
-Thumbnails and publishing metadata JSON also generated under `samples/dinosaur-challenge/`.
+Preset: `kids-shorts-25s` (ENGAGEMENT_REVEAL, quiz enabled, EN+PT).
 
-Duration exceeds the nominal 30s target because intro/clue pauses/outro are included; painting speed still adapts to the configured budget.
+Region-based SVG coloring remains a separate milestone: `docs/REGION_BASED_COLORING_PROPOSAL.md`.

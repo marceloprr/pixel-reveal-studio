@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "manifestType": "pixel-reveal-batch",
+  "name": "Christmas Mystery Sample — Dinosaur Easy",
+  "baseDirectory": ".",
+  "outputRoot": ".",
+  "defaults": {
+    "theme": "christmas",
+    "languages": [
+      "en-US",
+      "pt-BR"
+    ],
+    "audience": "made-for-kids",
+    "category": "guess-the-animal",
+    "channelProfiles": {
+      "en-US": "Pixel Reveal",
+      "pt-BR": "Pixel Reveal Brasil"
+    },
+    "video": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "aspectRatio": "9:16"
+    },
+    "imageProcessing": {
+      "maxColors": 14,
+      "grid": {
+        "columns": 64,
+        "rows": 112
+      },
+      "preserveAspectRatio": true,
+      "dithering": false
+    },
+    "animation": {
+      "style": "pop",
+      "paintingOrder": "engagement-reveal",
+      "unpaintedCellColor": "#FFFFFF",
+      "randomSeed": 42
+    },
+    "palette": {
+      "maxVisibleSwatches": 6
+    },
+    "quiz": {
+      "enabled": true,
+      "countdownSeconds": 2
+    },
+    "finalReveal": {
+      "imageSource": "original",
+      "transition": "magical-reveal",
+      "transitionDurationSeconds": 1,
+      "displayDurationSeconds": 4,
+      "hidePalette": true,
+      "hideProgressBar": true,
+      "enlargeArtwork": true,
+      "sparkles": true,
+      "celebrationSound": true,
+      "askFinalGuess": false,
+      "likePromptEnabled": false,
+      "letsRevealEnabled": false,
+      "separateCountdownClips": false
+    },
+    "celebration": {
+      "confetti": true
+    },
+    "engagement": {
+      "enabled": true,
+      "allowCommentRequests": false,
+      "likePromptEnabled": false
+    },
+    "audio": {
+      "soundtrack": {
+        "enabled": true,
+        "volume": 0.2,
+        "loop": true,
+        "fadeInSeconds": 0.3,
+        "fadeOutSeconds": 0.5,
+        "source": "local"
+      },
+      "painting": {
+        "sound": "magical-pop",
+        "volume": 0.65,
+        "pitchVariation": true,
+        "throttleOverlappingEvents": true
+      },
+      "colorCompletion": {
+        "enabled": true
+      },
+      "narration": {
+        "enabled": true,
+        "source": "local",
+        "filePath": "audio/narration/pixel-reveal-{locale}.mp3"
+      },
+      "generation": {
+        "provider": "elevenlabs",
+        "enabled": false,
+        "mode": "manual",
+        "generateMissingOnly": true,
+        "cacheLocalAssets": true
+      },
+      "preventClipping": true
+    },
+    "export": {
+      "filenamePattern": "{projectId}-{locale}",
+      "thumbnail": true,
+      "publishingMetadata": true,
+      "contactSheet": true,
+      "overwriteExisting": true
+    }
+  },
+  "projects": [
+    {
+      "id": "christmas-dinosaur-easy",
+      "name": "Christmas Mystery — Dinosaur Easy",
+      "imagePath": "Dinossauro Fofo na Selva Colorida-1.png",
+      "outputDirectory": "christmas/dinosaur-easy",
+      "difficulty": "easy",
+      "video": {
+        "durationSeconds": 25
+      },
+      "animation": {
+        "revealMode": "color-by-number"
+      },
+      "recognition": {
+        "analysisFile": "recognition/dinosaur.json"
+      },
+      "quiz": {
+        "clueMilestonesPercent": [
+          35,
+          70
+        ]
+      },
+      "audio": {
+        "narration": {
+          "projectKey": "dinosaur"
+        }
+      },
+      "localizations": {
+        "en-US": {
+          "answer": "Dinosaur",
+          "question": "Can you guess this Christmas mystery?",
+          "clues": [
+            "This animal lived a VERY long time ago!",
+            "Some were bigger than a school bus!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] This animal lived a VERY long time ago!",
+              "[excited] Some were bigger than a school bus!"
+            ],
+            "reveal": "[playful] [joyfully] It's a DINOSAUR!",
+            "congratulations": "[playful] [excited] WOW! AMAZING! Great job!"
+          },
+          "congratulations": "Great job!",
+          "outroMessage": "Merry Christmas!",
+          "title": "Christmas Mystery — Easy | Pixel Reveal"
+        },
+        "pt-BR": {
+          "answer": "Dinossauro",
+          "question": "Você consegue adivinhar este mistério de Natal?",
+          "clues": [
+            "Esse animal viveu há MUITO tempo!",
+            "Alguns eram maiores que um ônibus!"
+          ],
+          "narration": {
+            "clues": [
+              "[curious] Esse animal viveu há MUITO tempo!",
+              "[excited] Alguns eram maiores que um ônibus!"
+            ],
+            "reveal": "[playful] [joyfully] É um DINOSSAURO!",
+            "congratulations": "[playful] [excited] UAU! INCRÍVEL! Parabéns!"
+          },
+          "congratulations": "Parabéns!",
+          "outroMessage": "Feliz Natal!",
+          "title": "Mistério de Natal — Fácil | Pixel Reveal"
+        }
+      }
+    }
+  ]
+}

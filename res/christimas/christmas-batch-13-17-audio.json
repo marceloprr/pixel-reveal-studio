@@ -1,0 +1,944 @@
+{
+    "schemaVersion":  1,
+    "manifestType":  "pixel-reveal-batch",
+    "name":  "Christmas Collection — images 13-17 audio",
+    "baseDirectory":  "..",
+    "outputRoot":  "..",
+    "defaults":  {
+                     "theme":  "christmas",
+                     "languages":  [
+                                       "en-US",
+                                       "pt-BR"
+                                   ],
+                     "audience":  "made-for-kids",
+                     "category":  "Christmas Mystery",
+                     "channelProfiles":  {
+                                             "en-US":  "Pixel Reveal",
+                                             "pt-BR":  "Pixel Reveal Brasil"
+                                         },
+                     "video":  {
+                                   "width":  1080,
+                                   "height":  1920,
+                                   "fps":  30,
+                                   "aspectRatio":  "9:16",
+                                   "showDifficultyBadge":  false
+                               },
+                     "imageProcessing":  {
+                                             "maxColors":  14,
+                                             "grid":  {
+                                                          "columns":  64,
+                                                          "rows":  112
+                                                      },
+                                             "preserveAspectRatio":  true,
+                                             "dithering":  false
+                                         },
+                     "animation":  {
+                                       "style":  "pop",
+                                       "paintingOrder":  "engagement-reveal",
+                                       "unpaintedCellColor":  "#FFFFFF",
+                                       "randomSeed":  42
+                                   },
+                     "palette":  {
+                                     "maxVisibleSwatches":  6
+                                 },
+                     "quiz":  {
+                                  "enabled":  true,
+                                  "countdownSeconds":  2
+                              },
+                     "finalReveal":  {
+                                         "imageSource":  "original",
+                                         "transition":  "magical-reveal",
+                                         "transitionDurationSeconds":  1,
+                                         "displayDurationSeconds":  4,
+                                         "hidePalette":  true,
+                                         "hideProgressBar":  true,
+                                         "enlargeArtwork":  true,
+                                         "sparkles":  true,
+                                         "celebrationSound":  true,
+                                         "askFinalGuess":  false,
+                                         "likePromptEnabled":  false,
+                                         "letsRevealEnabled":  false,
+                                         "separateCountdownClips":  false
+                                     },
+                     "celebration":  {
+                                         "confetti":  true
+                                     },
+                     "engagement":  {
+                                        "enabled":  true,
+                                        "allowCommentRequests":  false,
+                                        "likePromptEnabled":  true
+                                    },
+                     "audio":  {
+                                   "soundtrack":  {
+                                                      "enabled":  true,
+                                                      "volume":  0.2,
+                                                      "loop":  true,
+                                                      "fadeInSeconds":  0.3,
+                                                      "fadeOutSeconds":  0.5,
+                                                      "source":  "local"
+                                                  },
+                                   "painting":  {
+                                                    "sound":  "soft-drop",
+                                                    "volume":  0.18,
+                                                    "pitchVariation":  false,
+                                                    "pitchVariationPercent":  0,
+                                                    "volumeVariationPercent":  0,
+                                                    "avoidConsecutiveRepeats":  false,
+                                                    "throttleOverlappingEvents":  true,
+                                                    "throttleMs":  150
+                                                },
+                                   "colorCompletion":  {
+                                                           "enabled":  true
+                                                       },
+                                   "celebration":  {
+                                                       "filePath":  "audio/sfx/celebration.mp3",
+                                                       "volume":  0.6
+                                                   },
+                                   "finalReveal":  {
+                                                       "filePath":  "audio/sfx/final-reveal.mp3",
+                                                       "volume":  0.65
+                                                   },
+                                   "narration":  {
+                                                     "enabled":  true,
+                                                     "source":  "elevenlabs",
+                                                     "libraryPath":  "audio/narration"
+                                                 },
+                                   "generation":  {
+                                                      "provider":  "elevenlabs",
+                                                      "enabled":  true,
+                                                      "mode":  "auto-missing",
+                                                      "generateMissingOnly":  true,
+                                                      "cacheLocalAssets":  true,
+                                                      "maxRequests":  180,
+                                                      "narrationModel":  "eleven_v4",
+                                                      "sfxModel":  "eleven_text_to_sound_v2",
+                                                      "voices":  {
+                                                                     "en-US":  "cgSgspJ2msm6clMCkdW9",
+                                                                     "pt-BR":  "cgSgspJ2msm6clMCkdW9"
+                                                                 }
+                                                  },
+                                   "preventClipping":  true
+                               },
+                     "export":  {
+                                    "filenamePattern":  "{projectId}-{locale}",
+                                    "thumbnail":  true,
+                                    "publishingMetadata":  true,
+                                    "contactSheet":  true,
+                                    "overwriteExisting":  true
+                                }
+                 },
+    "projects":  [
+                     {
+                         "id":  "christmas-stocking",
+                         "name":  "Christmas Mystery — Christmas Stocking",
+                         "imagePath":  "christimas/13.png",
+                         "outputDirectory":  "christmas/stocking",
+                         "difficulty":  "hard",
+                         "video":  {
+                                       "durationSeconds":  35,
+                                       "showDifficultyBadge":  false
+                                   },
+                         "imageProcessing":  {
+                                                 "maxColors":  16,
+                                                 "grid":  {
+                                                              "columns":  72,
+                                                              "rows":  124
+                                                          }
+                                             },
+                         "animation":  {
+                                           "revealMode":  "mystery-reveal",
+                                           "paintingOrder":  "engagement-reveal",
+                                           "randomSeed":  113
+                                       },
+                         "quiz":  {
+                                      "clueMilestonesPercent":  [
+                                                                    25,
+                                                                    50,
+                                                                    75
+                                                                ]
+                                  },
+                         "recognition":  {
+                                             "subject":  "Christmas Stocking",
+                                             "regions":  [
+                                                             {
+                                                                 "name":  "mantel garland and candles",
+                                                                 "importance":  8,
+                                                                 "x":  0.00,
+                                                                 "y":  0.00,
+                                                                 "w":  1.00,
+                                                                 "h":  0.18
+                                                             },
+                                                             {
+                                                                 "name":  "left hanging ornament",
+                                                                 "importance":  14,
+                                                                 "x":  0.00,
+                                                                 "y":  0.20,
+                                                                 "w":  0.15,
+                                                                 "h":  0.17
+                                                             },
+                                                             {
+                                                                 "name":  "right hanging ornament",
+                                                                 "importance":  14,
+                                                                 "x":  0.88,
+                                                                 "y":  0.20,
+                                                                 "w":  0.12,
+                                                                 "h":  0.17
+                                                             },
+                                                             {
+                                                                 "name":  "fireplace and flames",
+                                                                 "importance":  10,
+                                                                 "x":  0.00,
+                                                                 "y":  0.42,
+                                                                 "w":  0.34,
+                                                                 "h":  0.44
+                                                             },
+                                                             {
+                                                                 "name":  "brick wall",
+                                                                 "importance":  10,
+                                                                 "x":  0.80,
+                                                                 "y":  0.32,
+                                                                 "w":  0.20,
+                                                                 "h":  0.40
+                                                             },
+                                                             {
+                                                                 "name":  "presents on the floor",
+                                                                 "importance":  16,
+                                                                 "x":  0.50,
+                                                                 "y":  0.73,
+                                                                 "w":  0.50,
+                                                                 "h":  0.27
+                                                             },
+                                                             {
+                                                                 "name":  "rug and holly",
+                                                                 "importance":  12,
+                                                                 "x":  0.00,
+                                                                 "y":  0.86,
+                                                                 "w":  0.54,
+                                                                 "h":  0.14
+                                                             },
+                                                             {
+                                                                 "name":  "stocking hanging loop",
+                                                                 "importance":  90,
+                                                                 "x":  0.54,
+                                                                 "y":  0.13,
+                                                                 "w":  0.19,
+                                                                 "h":  0.17
+                                                             },
+                                                             {
+                                                                 "name":  "surprises in the stocking opening",
+                                                                 "importance":  96,
+                                                                 "x":  0.19,
+                                                                 "y":  0.17,
+                                                                 "w":  0.70,
+                                                                 "h":  0.20
+                                                             },
+                                                             {
+                                                                 "name":  "stocking opening and white cuff",
+                                                                 "importance":  100,
+                                                                 "x":  0.24,
+                                                                 "y":  0.31,
+                                                                 "w":  0.65,
+                                                                 "h":  0.17
+                                                             },
+                                                             {
+                                                                 "name":  "stocking body and silhouette",
+                                                                 "importance":  100,
+                                                                 "x":  0.08,
+                                                                 "y":  0.45,
+                                                                 "w":  0.75,
+                                                                 "h":  0.41
+                                                             }
+                                                         ]
+                                         },
+                         "audio":  {
+                                       "narration":  {
+                                                         "projectKey":  "christmas-stocking"
+                                                     }
+                                   },
+                         "localizations":  {
+                                               "en-US":  {
+                                                             "answer":  "Christmas Stocking",
+                                                             "question":  "Can you guess this Christmas mystery?",
+                                                             "clues":  [
+                                                                           "I hide little surprises inside.",
+                                                                           "You might find me hanging near a fireplace.",
+                                                                           "Santa fills me with treats on Christmas Eve."
+                                                                       ],
+                                                             "narration":  {
+                                                                               "clues":  [
+                                                                                             "[curious] I hide little surprises inside.",
+                                                                                             "[playful] You might find me hanging near a fireplace.",
+                                                                                             "[enthusiastic] [suspenseful] Santa fills me with treats on Christmas Eve."
+                                                                                         ],
+                                                                               "reveal":  "[excited] It\u0027s a Christmas stocking!",
+                                                                               "congratulations":  "[excited] Merry Christmas! You got it!"
+                                                                           },
+                                                             "congratulations":  "Amazing! You did it!",
+                                                             "outroMessage":  "Don\u0027t forget to subscribe!",
+                                                             "title":  "Hard Christmas Mystery | Pixel Reveal"
+                                                         },
+                                               "pt-BR":  {
+                                                             "answer":  "Meia de Natal",
+                                                             "question":  "Você consegue adivinhar este mistério de Natal?",
+                                                             "clues":  [
+                                                                           "Eu escondo pequenas surpresas.",
+                                                                           "Eu fico pendurada perto da lareira.",
+                                                                           "O Papai Noel me enche de doces na noite de Natal."
+                                                                       ],
+                                                             "narration":  {
+                                                                               "clues":  [
+                                                                                             "[curious] Eu escondo pequenas surpresas.",
+                                                                                             "[playful] Eu fico pendurada perto da lareira.",
+                                                                                             "[enthusiastic] [suspenseful] O Papai Noel me enche de doces na noite de Natal."
+                                                                                         ],
+                                                                               "reveal":  "[excited] É uma meia de Natal!",
+                                                                               "congratulations":  "[excited] Feliz Natal! Você acertou!"
+                                                                           },
+                                                             "congratulations":  "Incrível! Você conseguiu!",
+                                                             "outroMessage":  "Não esqueça de se inscrever!",
+                                                             "title":  "Mistério de Natal Difícil | Pixel Reveal"
+                                                         }
+                                           }
+                     },
+                     {
+                         "id":  "christmas-family-dinner",
+                         "name":  "Christmas Mystery — Christmas Family Dinner",
+                         "imagePath":  "christimas/14.png",
+                         "outputDirectory":  "christmas/family-dinner",
+                         "difficulty":  "hard",
+                         "video":  {
+                                       "durationSeconds":  35,
+                                       "showDifficultyBadge":  false
+                                   },
+                         "imageProcessing":  {
+                                                 "maxColors":  16,
+                                                 "grid":  {
+                                                              "columns":  72,
+                                                              "rows":  124
+                                                          }
+                                             },
+                         "animation":  {
+                                           "revealMode":  "mystery-reveal",
+                                           "paintingOrder":  "engagement-reveal",
+                                           "randomSeed":  114
+                                       },
+                         "quiz":  {
+                                      "clueMilestonesPercent":  [
+                                                                    25,
+                                                                    50,
+                                                                    75
+                                                                ]
+                                  },
+                         "recognition":  {
+                                             "subject":  "Christmas Family Dinner",
+                                             "regions":  [
+                                                             {
+                                                                 "name":  "window and snowy night",
+                                                                 "importance":  6,
+                                                                 "x":  0.08,
+                                                                 "y":  0.08,
+                                                                 "w":  0.43,
+                                                                 "h":  0.34
+                                                             },
+                                                             {
+                                                                 "name":  "wreath above the window",
+                                                                 "importance":  12,
+                                                                 "x":  0.24,
+                                                                 "y":  0.00,
+                                                                 "w":  0.34,
+                                                                 "h":  0.14
+                                                             },
+                                                             {
+                                                                 "name":  "left curtain",
+                                                                 "importance":  6,
+                                                                 "x":  0.00,
+                                                                 "y":  0.00,
+                                                                 "w":  0.13,
+                                                                 "h":  0.43
+                                                             },
+                                                             {
+                                                                 "name":  "right curtain",
+                                                                 "importance":  6,
+                                                                 "x":  0.49,
+                                                                 "y":  0.06,
+                                                                 "w":  0.13,
+                                                                 "h":  0.24
+                                                             },
+                                                             {
+                                                                 "name":  "christmas tree and decorations",
+                                                                 "importance":  20,
+                                                                 "x":  0.55,
+                                                                 "y":  0.00,
+                                                                 "w":  0.45,
+                                                                 "h":  0.46
+                                                             },
+                                                             {
+                                                                 "name":  "family gathered at the table",
+                                                                 "importance":  100,
+                                                                 "x":  0.00,
+                                                                 "y":  0.21,
+                                                                 "w":  1.00,
+                                                                 "h":  0.40
+                                                             },
+                                                             {
+                                                                 "name":  "father face and santa hat",
+                                                                 "importance":  100,
+                                                                 "x":  0.00,
+                                                                 "y":  0.21,
+                                                                 "w":  0.32,
+                                                                 "h":  0.25
+                                                             },
+                                                             {
+                                                                 "name":  "mother face and santa hat",
+                                                                 "importance":  100,
+                                                                 "x":  0.66,
+                                                                 "y":  0.25,
+                                                                 "w":  0.34,
+                                                                 "h":  0.25
+                                                             },
+                                                             {
+                                                                 "name":  "children faces",
+                                                                 "importance":  100,
+                                                                 "x":  0.02,
+                                                                 "y":  0.35,
+                                                                 "w":  0.96,
+                                                                 "h":  0.27
+                                                             },
+                                                             {
+                                                                 "name":  "dining table and central christmas meal",
+                                                                 "importance":  98,
+                                                                 "x":  0.00,
+                                                                 "y":  0.55,
+                                                                 "w":  1.00,
+                                                                 "h":  0.45
+                                                             },
+                                                             {
+                                                                 "name":  "roast turkey at the center of the table",
+                                                                 "importance":  100,
+                                                                 "x":  0.29,
+                                                                 "y":  0.54,
+                                                                 "w":  0.43,
+                                                                 "h":  0.20
+                                                             }
+                                                         ]
+                                         },
+                         "audio":  {
+                                       "narration":  {
+                                                         "projectKey":  "christmas-family-dinner"
+                                                     }
+                                   },
+                         "localizations":  {
+                                               "en-US":  {
+                                                             "answer":  "Christmas Family Dinner",
+                                                             "question":  "Can you guess this Christmas mystery?",
+                                                             "clues":  [
+                                                                           "Everyone comes together for this special moment.",
+                                                                           "The table is filled with delicious food.",
+                                                                           "Families share this festive meal at Christmas."
+                                                                       ],
+                                                             "narration":  {
+                                                                               "clues":  [
+                                                                                             "[curious] Everyone comes together for this special moment.",
+                                                                                             "[playful] The table is filled with delicious food.",
+                                                                                             "[enthusiastic] [suspenseful] Families share this festive meal at Christmas."
+                                                                                         ],
+                                                                               "reveal":  "[excited] It\u0027s a Christmas family dinner!",
+                                                                               "congratulations":  "[excited] Merry Christmas! You got it!"
+                                                                           },
+                                                             "congratulations":  "Amazing! You did it!",
+                                                             "outroMessage":  "Don\u0027t forget to subscribe!",
+                                                             "title":  "Hard Christmas Mystery | Pixel Reveal"
+                                                         },
+                                               "pt-BR":  {
+                                                             "answer":  "Ceia de Natal",
+                                                             "question":  "Você consegue adivinhar este mistério de Natal?",
+                                                             "clues":  [
+                                                                           "Todos se reúnem para este momento especial.",
+                                                                           "A mesa está cheia de comidas deliciosas.",
+                                                                           "As famílias compartilham esta refeição no Natal."
+                                                                       ],
+                                                             "narration":  {
+                                                                               "clues":  [
+                                                                                             "[curious] Todos se reúnem para este momento especial.",
+                                                                                             "[playful] A mesa está cheia de comidas deliciosas.",
+                                                                                             "[enthusiastic] [suspenseful] As famílias compartilham esta refeição no Natal."
+                                                                                         ],
+                                                                               "reveal":  "[excited] É a ceia de Natal!",
+                                                                               "congratulations":  "[excited] Feliz Natal! Você acertou!"
+                                                                           },
+                                                             "congratulations":  "Incrível! Você conseguiu!",
+                                                             "outroMessage":  "Não esqueça de se inscrever!",
+                                                             "title":  "Mistério de Natal Difícil | Pixel Reveal"
+                                                         }
+                                           }
+                     },
+                     {
+                         "id":  "christmas-chimney",
+                         "name":  "Christmas Mystery — Christmas Chimney",
+                         "imagePath":  "christimas/15.png",
+                         "outputDirectory":  "christmas/chimney",
+                         "difficulty":  "hard",
+                         "video":  {
+                                       "durationSeconds":  35,
+                                       "showDifficultyBadge":  false
+                                   },
+                         "imageProcessing":  {
+                                                 "maxColors":  16,
+                                                 "grid":  {
+                                                              "columns":  72,
+                                                              "rows":  124
+                                                          }
+                                             },
+                         "animation":  {
+                                           "revealMode":  "mystery-reveal",
+                                           "paintingOrder":  "engagement-reveal",
+                                           "randomSeed":  115
+                                       },
+                         "quiz":  {
+                                      "clueMilestonesPercent":  [
+                                                                    25,
+                                                                    50,
+                                                                    75
+                                                                ]
+                                  },
+                         "recognition":  {
+                                             "subject":  "Christmas Chimney",
+                                             "regions":  [
+                                                             {
+                                                                 "name":  "night sky moon and stars",
+                                                                 "importance":  5,
+                                                                 "x":  0.00,
+                                                                 "y":  0.00,
+                                                                 "w":  1.00,
+                                                                 "h":  0.30
+                                                             },
+                                                             {
+                                                                 "name":  "left snowy pines",
+                                                                 "importance":  8,
+                                                                 "x":  0.00,
+                                                                 "y":  0.25,
+                                                                 "w":  0.18,
+                                                                 "h":  0.36
+                                                             },
+                                                             {
+                                                                 "name":  "right snowy pines",
+                                                                 "importance":  8,
+                                                                 "x":  0.81,
+                                                                 "y":  0.24,
+                                                                 "w":  0.19,
+                                                                 "h":  0.36
+                                                             },
+                                                             {
+                                                                 "name":  "snowy rooftop and house",
+                                                                 "importance":  6,
+                                                                 "x":  0.00,
+                                                                 "y":  0.56,
+                                                                 "w":  1.00,
+                                                                 "h":  0.44
+                                                             },
+                                                             {
+                                                                 "name":  "presents on the roof",
+                                                                 "importance":  32,
+                                                                 "x":  0.55,
+                                                                 "y":  0.58,
+                                                                 "w":  0.42,
+                                                                 "h":  0.22
+                                                             },
+                                                             {
+                                                                 "name":  "santa boots and red trousers",
+                                                                 "importance":  100,
+                                                                 "x":  0.20,
+                                                                 "y":  0.11,
+                                                                 "w":  0.65,
+                                                                 "h":  0.25
+                                                             },
+                                                             {
+                                                                 "name":  "left santa boot",
+                                                                 "importance":  100,
+                                                                 "x":  0.20,
+                                                                 "y":  0.13,
+                                                                 "w":  0.29,
+                                                                 "h":  0.13
+                                                             },
+                                                             {
+                                                                 "name":  "right santa boot",
+                                                                 "importance":  100,
+                                                                 "x":  0.54,
+                                                                 "y":  0.11,
+                                                                 "w":  0.31,
+                                                                 "h":  0.15
+                                                             },
+                                                             {
+                                                                 "name":  "snow on top of the chimney",
+                                                                 "importance":  96,
+                                                                 "x":  0.13,
+                                                                 "y":  0.34,
+                                                                 "w":  0.75,
+                                                                 "h":  0.12
+                                                             },
+                                                             {
+                                                                 "name":  "chimney brick structure",
+                                                                 "importance":  100,
+                                                                 "x":  0.18,
+                                                                 "y":  0.44,
+                                                                 "w":  0.62,
+                                                                 "h":  0.32
+                                                             },
+                                                             {
+                                                                 "name":  "chimney garland and bow",
+                                                                 "importance":  94,
+                                                                 "x":  0.17,
+                                                                 "y":  0.47,
+                                                                 "w":  0.64,
+                                                                 "h":  0.14
+                                                             }
+                                                         ]
+                                         },
+                         "audio":  {
+                                       "narration":  {
+                                                         "projectKey":  "christmas-chimney"
+                                                     }
+                                   },
+                         "localizations":  {
+                                               "en-US":  {
+                                                             "answer":  "Christmas Chimney",
+                                                             "question":  "Can you guess this Christmas mystery?",
+                                                             "clues":  [
+                                                                           "You can find me high above the ground.",
+                                                                           "I help smoke escape from the house.",
+                                                                           "Santa uses me to enter on Christmas Eve."
+                                                                       ],
+                                                             "narration":  {
+                                                                               "clues":  [
+                                                                                             "[curious] You can find me high above the ground.",
+                                                                                             "[playful] I help smoke escape from the house.",
+                                                                                             "[enthusiastic] [suspenseful] Santa uses me to enter on Christmas Eve."
+                                                                                         ],
+                                                                               "reveal":  "[excited] It\u0027s a Christmas chimney!",
+                                                                               "congratulations":  "[excited] Merry Christmas! You got it!"
+                                                                           },
+                                                             "congratulations":  "Amazing! You did it!",
+                                                             "outroMessage":  "Don\u0027t forget to subscribe!",
+                                                             "title":  "Hard Christmas Mystery | Pixel Reveal"
+                                                         },
+                                               "pt-BR":  {
+                                                             "answer":  "Chaminé de Natal",
+                                                             "question":  "Você consegue adivinhar este mistério de Natal?",
+                                                             "clues":  [
+                                                                           "Você pode me encontrar bem no alto.",
+                                                                           "Eu ajudo a fumaça a sair da casa.",
+                                                                           "O Papai Noel me usa para entrar na noite de Natal."
+                                                                       ],
+                                                             "narration":  {
+                                                                               "clues":  [
+                                                                                             "[curious] Você pode me encontrar bem no alto.",
+                                                                                             "[playful] Eu ajudo a fumaça a sair da casa.",
+                                                                                             "[enthusiastic] [suspenseful] O Papai Noel me usa para entrar na noite de Natal."
+                                                                                         ],
+                                                                               "reveal":  "[excited] É uma chaminé de Natal!",
+                                                                               "congratulations":  "[excited] Feliz Natal! Você acertou!"
+                                                                           },
+                                                             "congratulations":  "Incrível! Você conseguiu!",
+                                                             "outroMessage":  "Não esqueça de se inscrever!",
+                                                             "title":  "Mistério de Natal Difícil | Pixel Reveal"
+                                                         }
+                                           }
+                     },
+                     {
+                         "id":  "christmas-kids-opening-presents",
+                         "name":  "Christmas Mystery — Kids Opening Christmas Presents",
+                         "imagePath":  "christimas/16.png",
+                         "outputDirectory":  "christmas/kids-opening-presents",
+                         "difficulty":  "hard",
+                         "video":  {
+                                       "durationSeconds":  35,
+                                       "showDifficultyBadge":  false
+                                   },
+                         "imageProcessing":  {
+                                                 "maxColors":  16,
+                                                 "grid":  {
+                                                              "columns":  72,
+                                                              "rows":  124
+                                                          }
+                                             },
+                         "animation":  {
+                                           "revealMode":  "mystery-reveal",
+                                           "paintingOrder":  "engagement-reveal",
+                                           "randomSeed":  116
+                                       },
+                         "quiz":  {
+                                      "clueMilestonesPercent":  [
+                                                                    25,
+                                                                    50,
+                                                                    75
+                                                                ]
+                                  },
+                         "recognition":  {
+                                             "subject":  "Kids Opening Christmas Presents",
+                                             "regions":  [
+                                                             {
+                                                                 "name":  "window wreath and snowy view",
+                                                                 "importance":  7,
+                                                                 "x":  0.00,
+                                                                 "y":  0.00,
+                                                                 "w":  0.44,
+                                                                 "h":  0.38
+                                                             },
+                                                             {
+                                                                 "name":  "left curtain",
+                                                                 "importance":  6,
+                                                                 "x":  0.00,
+                                                                 "y":  0.00,
+                                                                 "w":  0.10,
+                                                                 "h":  0.40
+                                                             },
+                                                             {
+                                                                 "name":  "christmas tree and decorations",
+                                                                 "importance":  18,
+                                                                 "x":  0.42,
+                                                                 "y":  0.00,
+                                                                 "w":  0.44,
+                                                                 "h":  0.42
+                                                             },
+                                                             {
+                                                                 "name":  "fireplace mantel and stocking",
+                                                                 "importance":  10,
+                                                                 "x":  0.82,
+                                                                 "y":  0.00,
+                                                                 "w":  0.18,
+                                                                 "h":  0.42
+                                                             },
+                                                             {
+                                                                 "name":  "foreground wrapping paper and presents",
+                                                                 "importance":  28,
+                                                                 "x":  0.00,
+                                                                 "y":  0.74,
+                                                                 "w":  1.00,
+                                                                 "h":  0.26
+                                                             },
+                                                             {
+                                                                 "name":  "children faces and expressions",
+                                                                 "importance":  100,
+                                                                 "x":  0.00,
+                                                                 "y":  0.32,
+                                                                 "w":  1.00,
+                                                                 "h":  0.36
+                                                             },
+                                                             {
+                                                                 "name":  "gift opening actions",
+                                                                 "importance":  98,
+                                                                 "x":  0.20,
+                                                                 "y":  0.54,
+                                                                 "w":  0.76,
+                                                                 "h":  0.25
+                                                             }
+                                                         ]
+                                         },
+                         "audio":  {
+                                       "narration":  {
+                                                         "projectKey":  "christmas-kids-opening-presents"
+                                                     }
+                                   },
+                         "localizations":  {
+                                               "en-US":  {
+                                                             "answer":  "Kids Opening Christmas Presents",
+                                                             "question":  "Can you guess this Christmas mystery?",
+                                                             "clues":  [
+                                                                           "Everyone has been waiting for this moment.",
+                                                                           "Colorful paper and ribbons are everywhere.",
+                                                                           "Children discover their Christmas surprises."
+                                                                       ],
+                                                             "narration":  {
+                                                                               "clues":  [
+                                                                                             "[curious] Everyone has been waiting for this moment.",
+                                                                                             "[playful] Colorful paper and ribbons are everywhere.",
+                                                                                             "[enthusiastic] [suspenseful] Children discover their Christmas surprises."
+                                                                                         ],
+                                                                               "reveal":  "[excited] It\u0027s kids opening Christmas presents!",
+                                                                               "congratulations":  "[excited] Merry Christmas! You got it!"
+                                                                           },
+                                                             "congratulations":  "Amazing! You did it!",
+                                                             "outroMessage":  "Don\u0027t forget to subscribe!",
+                                                             "title":  "Hard Christmas Mystery | Pixel Reveal"
+                                                         },
+                                               "pt-BR":  {
+                                                             "answer":  "Crianças Abrindo Presentes de Natal",
+                                                             "question":  "Você consegue adivinhar este mistério de Natal?",
+                                                             "clues":  [
+                                                                           "Todos estavam esperando por este momento.",
+                                                                           "Há papéis coloridos e laços por toda parte.",
+                                                                           "As crianças descobrem suas surpresas de Natal."
+                                                                       ],
+                                                             "narration":  {
+                                                                               "clues":  [
+                                                                                             "[curious] Todos estavam esperando por este momento.",
+                                                                                             "[playful] Há papéis coloridos e laços por toda parte.",
+                                                                                             "[enthusiastic] [suspenseful] As crianças descobrem suas surpresas de Natal."
+                                                                                         ],
+                                                                               "reveal":  "[excited] São crianças abrindo presentes de Natal!",
+                                                                               "congratulations":  "[excited] Feliz Natal! Você acertou!"
+                                                                           },
+                                                             "congratulations":  "Incrível! Você conseguiu!",
+                                                             "outroMessage":  "Não esqueça de se inscrever!",
+                                                             "title":  "Mistério de Natal Difícil | Pixel Reveal"
+                                                         }
+                                           }
+                     },
+                     {
+                         "id":  "christmas-santas-delivery",
+                         "name":  "Christmas Mystery — Santa\u0027s Christmas Delivery",
+                         "imagePath":  "christimas/17.png",
+                         "outputDirectory":  "christmas/santas-delivery",
+                         "difficulty":  "hard",
+                         "video":  {
+                                       "durationSeconds":  35,
+                                       "showDifficultyBadge":  false
+                                   },
+                         "imageProcessing":  {
+                                                 "maxColors":  16,
+                                                 "grid":  {
+                                                              "columns":  72,
+                                                              "rows":  124
+                                                          }
+                                             },
+                         "animation":  {
+                                           "revealMode":  "mystery-reveal",
+                                           "paintingOrder":  "engagement-reveal",
+                                           "randomSeed":  117
+                                       },
+                         "quiz":  {
+                                      "clueMilestonesPercent":  [
+                                                                    25,
+                                                                    50,
+                                                                    75
+                                                                ]
+                                  },
+                         "recognition":  {
+                                             "subject":  "Santa\u0027s Christmas Delivery",
+                                             "regions":  [
+                                                             {
+                                                                 "name":  "fireplace wreath and stockings",
+                                                                 "importance":  7,
+                                                                 "x":  0.00,
+                                                                 "y":  0.00,
+                                                                 "w":  0.34,
+                                                                 "h":  0.52
+                                                             },
+                                                             {
+                                                                 "name":  "window and night sky",
+                                                                 "importance":  6,
+                                                                 "x":  0.35,
+                                                                 "y":  0.00,
+                                                                 "w":  0.39,
+                                                                 "h":  0.30
+                                                             },
+                                                             {
+                                                                 "name":  "curtains",
+                                                                 "importance":  6,
+                                                                 "x":  0.25,
+                                                                 "y":  0.00,
+                                                                 "w":  0.18,
+                                                                 "h":  0.27
+                                                             },
+                                                             {
+                                                                 "name":  "christmas tree and decorations",
+                                                                 "importance":  16,
+                                                                 "x":  0.58,
+                                                                 "y":  0.00,
+                                                                 "w":  0.42,
+                                                                 "h":  0.54
+                                                             },
+                                                             {
+                                                                 "name":  "cookies and milk",
+                                                                 "importance":  18,
+                                                                 "x":  0.47,
+                                                                 "y":  0.78,
+                                                                 "w":  0.53,
+                                                                 "h":  0.22
+                                                             },
+                                                             {
+                                                                 "name":  "santa",
+                                                                 "importance":  100,
+                                                                 "x":  0.00,
+                                                                 "y":  0.27,
+                                                                 "w":  0.60,
+                                                                 "h":  0.44
+                                                             },
+                                                             {
+                                                                 "name":  "elf beside the christmas tree",
+                                                                 "importance":  100,
+                                                                 "x":  0.68,
+                                                                 "y":  0.47,
+                                                                 "w":  0.32,
+                                                                 "h":  0.34
+                                                             },
+                                                             {
+                                                                 "name":  "gift delivery action",
+                                                                 "importance":  98,
+                                                                 "x":  0.38,
+                                                                 "y":  0.48,
+                                                                 "w":  0.55,
+                                                                 "h":  0.30
+                                                             },
+                                                             {
+                                                                 "name":  "santa gift sack",
+                                                                 "importance":  78,
+                                                                 "x":  0.00,
+                                                                 "y":  0.68,
+                                                                 "w":  0.49,
+                                                                 "h":  0.32
+                                                             }
+                                                         ]
+                                         },
+                         "audio":  {
+                                       "narration":  {
+                                                         "projectKey":  "christmas-santas-delivery"
+                                                     }
+                                   },
+                         "localizations":  {
+                                               "en-US":  {
+                                                             "answer":  "Santa\u0027s Christmas Delivery",
+                                                             "question":  "Can you guess this Christmas mystery?",
+                                                             "clues":  [
+                                                                           "Magic happens while everyone is asleep.",
+                                                                           "A little helper works by the Christmas tree.",
+                                                                           "Surprises are left before Christmas morning."
+                                                                       ],
+                                                             "narration":  {
+                                                                               "clues":  [
+                                                                                             "[curious] Magic happens while everyone is asleep.",
+                                                                                             "[playful] A little helper works by the Christmas tree.",
+                                                                                             "[enthusiastic] [suspenseful] Surprises are left before Christmas morning."
+                                                                                         ],
+                                                                               "reveal":  "[excited] It\u0027s Santa\u0027s Christmas delivery!",
+                                                                               "congratulations":  "[excited] Merry Christmas! You got it!"
+                                                                           },
+                                                             "congratulations":  "Amazing! You did it!",
+                                                             "outroMessage":  "Don\u0027t forget to subscribe!",
+                                                             "title":  "Hard Christmas Mystery | Pixel Reveal"
+                                                         },
+                                               "pt-BR":  {
+                                                             "answer":  "A Entrega de Presentes do Papai Noel",
+                                                             "question":  "Você consegue adivinhar este mistério de Natal?",
+                                                             "clues":  [
+                                                                           "Algo mágico acontece enquanto todos dormem.",
+                                                                           "Um ajudante trabalha perto da árvore de Natal.",
+                                                                           "Surpresas chegam antes da manhã de Natal."
+                                                                       ],
+                                                             "narration":  {
+                                                                               "clues":  [
+                                                                                             "[curious] Algo mágico acontece enquanto todos dormem.",
+                                                                                             "[playful] Um ajudante trabalha perto da árvore de Natal.",
+                                                                                             "[enthusiastic] [suspenseful] Surpresas chegam antes da manhã de Natal."
+                                                                                         ],
+                                                                               "reveal":  "[excited] É a entrega de presentes do Papai Noel!",
+                                                                               "congratulations":  "[excited] Feliz Natal! Você acertou!"
+                                                                           },
+                                                             "congratulations":  "Incrível! Você conseguiu!",
+                                                             "outroMessage":  "Não esqueça de se inscrever!",
+                                                             "title":  "Mistério de Natal Difícil | Pixel Reveal"
+                                                         }
+                                           }
+                     }
+                 ]
+}

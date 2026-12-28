@@ -20,7 +20,7 @@ public class ChannelProfile {
     public String watermarkAssetId;
     public String primaryColor = "#38BDF8";
     public String secondaryColor = "#F472B6";
-    public String fontFamily = "Nunito";
+    public String fontFamily = "Fredoka";
     public Audience audience = Audience.GENERAL;
     public AspectRatio defaultAspectRatio = AspectRatio.VERTICAL_9_16;
     public SoundType defaultSound = SoundType.BUBBLE_POP;

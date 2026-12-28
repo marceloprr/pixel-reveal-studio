@@ -5,7 +5,6 @@ import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.codec.ServerSentEvent;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
@@ -13,7 +12,6 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.Executors;
 
 @RestController
 @RequestMapping("/api/v1/renders")
@@ -44,29 +42,73 @@ public class RenderingController {
     public SseEmitter events(@PathVariable String id) {
         RenderJob job = rendering.get(id);
         SseEmitter emitter = new SseEmitter(30 * 60 * 1000L);
-        RenderJob.ProgressListener listener = j -> {
+        RenderJob.ProgressListener[] holder = new RenderJob.ProgressListener[1];
+        holder[0] = j -> {
+            RenderJob.ProgressListener self = holder[0];
             try {
-                emitter.send(SseEmitter.event().name("progress").data(Map.of(
-                        "id", j.id,
-                        "status", j.status.name(),
-                        "stage", j.stage.name(),
-                        "progress", j.progress,
-                        "message", j.message == null ? "" : j.message,
-                        "error", j.error == null ? "" : j.error,
-                        "language", j.language == null ? "" : j.language,
-                        "childJobIds", j.childJobIds
-                )));
-                if (j.status == RenderJob.Status.COMPLETED || j.status == RenderJob.Status.FAILED || j.status == RenderJob.Status.CANCELLED) {
+                Map<String, Object> payload = new java.util.LinkedHashMap<>();
+                payload.put("id", j.id);
+                payload.put("status", j.status.name());
+                payload.put("stage", j.stage.name());
+                payload.put("progress", j.progress);
+                payload.put("message", j.message == null ? "" : j.message);
+                payload.put("error", j.error == null ? "" : j.error);
+                payload.put("language", j.language == null ? "" : j.language);
+                payload.put("childJobIds", List.copyOf(j.childJobIds));
+                if (!j.childJobIds.isEmpty()) {
+                    List<Map<String, Object>> children = new java.util.ArrayList<>();
+                    for (String childId : j.childJobIds) {
+                        try {
+                            RenderJob child = rendering.get(childId);
+                            Map<String, Object> c = new java.util.LinkedHashMap<>();
+                            c.put("id", child.id);
+                            c.put("language", child.language == null ? "" : child.language);
+                            c.put("status", child.status.name());
+                            c.put("stage", child.stage.name());
+                            c.put("progress", child.progress);
+                            c.put("message", child.message == null ? "" : child.message);
+                            c.put("error", child.error == null ? "" : child.error);
+                            children.add(c);
+                        } catch (Exception ignored) {
+                        }
+                    }
+                    payload.put("children", children);
+                }
+                emitter.send(SseEmitter.event().name("progress").data(payload));
+                if (j.status == RenderJob.Status.COMPLETED
+                        || j.status == RenderJob.Status.FAILED
+                        || j.status == RenderJob.Status.CANCELLED) {
                     emitter.complete();
                 }
             } catch (IOException e) {
-                emitter.completeWithError(e);
+                // Client disconnected — don't completeWithError (triggers broken ProblemDetail/SSE write).
+                job.listeners.remove(self);
+                try {
+                    emitter.complete();
+                } catch (Exception ignored) {
+                }
+            } catch (Exception e) {
+                job.listeners.remove(self);
+                try {
+                    emitter.complete();
+                } catch (Exception ignored) {
+                }
             }
         };
+        RenderJob.ProgressListener listener = holder[0];
         job.listeners.add(listener);
-        listener.onProgress(job);
         emitter.onCompletion(() -> job.listeners.remove(listener));
-        emitter.onTimeout(() -> job.listeners.remove(listener));
+        emitter.onTimeout(() -> {
+            job.listeners.remove(listener);
+            emitter.complete();
+        });
+        emitter.onError(ex -> job.listeners.remove(listener));
+        try {
+            listener.onProgress(job);
+        } catch (Exception e) {
+            job.listeners.remove(listener);
+            emitter.completeWithError(e);
+        }
         return emitter;
     }
 
